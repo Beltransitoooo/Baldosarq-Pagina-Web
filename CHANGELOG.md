@@ -1,6 +1,6 @@
 # Changelog
 
-## [Sin publicar]
+## [v0.5-publicacion] — 18/12/2026
 ### Añadido
 - Fase 5: leyenda "IMAGEN DE PRUEBA · PRESENTACIÓN VISUAL TEMPORAL" en cada foto y aviso de prototipo en todas las páginas.
 - Fase 5: imágenes incluidas en el repo y configuración para Vercel (`vercel.json`, `.vercelignore`, `robots.txt`, `noindex`).
