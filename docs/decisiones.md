@@ -13,3 +13,9 @@
 | 18/12/2026 | Tratar al cliente de "tú" en todo el sitio. | Es la forma más usada en el sitio actual; se corrigen los textos en "usted". |
 | 18/12/2026 | Naranja #ff6500 y rojo #e02b20 tomados del CSS del sitio; amarillo #f2d600 aproximado. | El amarillo no aparece en el CSS; falta el código oficial (ver pendientes). |
 | 18/12/2026 | Acordeón con `<details>` nativo y enlaces a Maps por búsqueda de dirección. | Funciona sin JS y es fácil de pasar a Divi; las fichas de Google de cada sucursal no se han confirmado. |
+| 18/12/2026 | Portada con hero de foto, categorías, ambientes, destacados, proceso, testimonios, sucursales y cierre. | Alcance de la fase 2; cada sección responde a un hallazgo o a llevar a cotizar. |
+| 18/12/2026 | Paleta suavizada: amarillo #f5cf3a, naranja #ef6a1f, rojo #cf3b2b, tinta #1c1b19, fondos blanco y crema. | Más aire y menos saturación, sin perder la identidad. El rojo con texto blanco cumple el contraste AA. |
+| 18/12/2026 | CTA fijo: barra inferior en celular y botón flotante en computadora, visible solo cuando el hero sale de pantalla. | Cotizar siempre a la mano sin duplicar botones en la primera pantalla. |
+| 18/12/2026 | Franja de promoción que se oculta sola al pasar su fecha de fin. | Evita que se repita el hallazgo 1 (promoción vencida). |
+| 18/12/2026 | Texturas CSS como marcadores de foto; testimonios como espacios marcados "pendiente". | No usar fotos sin autorización ni inventar testimonios. |
+| 18/12/2026 | Destacados con 4 productos reales del catálogo actual. | Datos verificados en el sitio (formato y acabado). |

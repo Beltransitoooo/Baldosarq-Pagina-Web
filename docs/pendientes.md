@@ -11,3 +11,6 @@
 - [ ] ¿Usan Google Analytics u otra herramienta para medir visitas?
 - [ ] ¿Hay alguna promoción vigente para el hero? ¿Hasta qué fecha?
 - [ ] Horarios de cada sucursal y enlace a su ficha de Google Maps, si existe.
+- [ ] Fotos de proyectos instalados para hero, categorías y ambientes (sala, cocina, baño, exterior, negocio).
+- [ ] ¿Qué productos quieren destacar en la portada?
+- [ ] ¿Tienen reseñas en Google u otro lugar que podamos usar como testimonios?
