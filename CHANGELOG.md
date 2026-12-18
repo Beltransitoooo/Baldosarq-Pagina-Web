@@ -5,6 +5,7 @@
 - Fase 6, paso 1: proyecto base de Astro en `sitio/` (TypeScript estricto, Prettier, script `verificar`, configuración de Vercel sin indexar).
 - Fase 6, paso 2: diseño común (tokens, estilos base, encabezado con menú, pie, aviso de prototipo, acceso fijo a WhatsApp, iconos y tipografías autoalojadas).
 - Fase 6, paso 3: datos con esquema (19 modelos, marcas, catálogos, sucursales, formatos, promociones y aviso de privacidad) y franja de promoción que se oculta sola.
+- Fase 6, paso 4: 210 fotos de prueba con leyenda y 34 piezas del visualizador; componente `Foto` con AVIF y WebP en varios anchos; el build valida que cada imagen exista.
 ### Retirado
 - Prototipo estático, generador y configuración de Vercel de la raíz (referencia en `v0.5-publicacion`).
 

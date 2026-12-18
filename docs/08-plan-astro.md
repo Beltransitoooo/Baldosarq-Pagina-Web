@@ -8,7 +8,7 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 | 1. Proyecto base | ✅ Hecho | 18/12/2026 |
 | 2. Diseño común | ✅ Hecho | 18/12/2026 |
 | 3. Datos con esquema | ✅ Hecho | 18/12/2026 |
-| 4. Imágenes | Pendiente | — |
+| 4. Imágenes | ✅ Hecho | 18/12/2026 |
 | 5. Páginas | Pendiente | — |
 | 6. Interacción | Pendiente | — |
 | 7. Paridad y pruebas | Pendiente | — |
@@ -53,6 +53,22 @@ indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
   el build; una promoción vigente aparece y una vencida no. Las 211 fotos y 34 piezas que
   nombran los datos existen en `v0.5-publicacion`. Las imágenes se validan con `image()`
   en el paso 4, cuando estén en `src/assets/img/`.
+
+**Paso 4, qué quedó:**
+- 210 fotos con leyenda en `src/assets/img/` (la versión de 1600 px del prototipo; la
+  leyenda es proporcional al ancho y sigue legible al reducirla, así que ya no hacen
+  falta las versiones `mini/`). 34 piezas del visualizador en `public/img/visualizador/`.
+- `Foto.astro`: `<Picture>` con AVIF y WebP en anchos de 400 a 1600 px (sin ampliar) y
+  JPG de respaldo; `prioridad` para la foto principal. `<picture>` usa
+  `display: contents` para que los estilos del prototipo, escritos para `<img>`, sigan
+  igual.
+- El esquema comprueba que cada foto y pieza nombrada en los datos exista; si no, el
+  build se detiene y dice cuál falta.
+- `herramientas/procesar_imagen.swift` (solo estampar la leyenda) con su guía en
+  `herramientas/README.md`.
+- Medido: el primer build procesa las 210 fotos en unos 2 min 15 s; con caché tarda
+  unos 10 s. AVIF pesa cerca de la mitad que WebP. Probado en Chrome: las 210 fotos
+  cargan en AVIF, con ancho y alto, sin roturas.
 
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi
