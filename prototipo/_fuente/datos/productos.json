@@ -1,0 +1,480 @@
+[
+ {
+  "slug": "dolomiti",
+  "marca": "Castel",
+  "nombre": "Dolomiti Black / Grey / Ivory",
+  "formato": "60 × 60 cm",
+  "rectificado": "No",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Negro / Gris / Marfil",
+  "apariencia": "Piedra",
+  "textura": "Semi-antiderrapante",
+  "uso": "Piso y muro",
+  "tarjeta": "dolomiti.jpg",
+  "ambientes": [
+   "ambiente-dolomitti-grey-60x60-min.jpg",
+   "ambiente-dolomitti-black-60x60-min.jpg"
+  ],
+  "piezas": [
+   "pza-dolomitti-black-60x60-min.jpg",
+   "pza-dolomitti-grey-60x60-min.jpg",
+   "pza-dolomitti-ivory-60x60-min.jpg"
+  ],
+  "textura_img": "tx-dolomitti-ivory-60x60-4-pzas-min.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/05/TX-Dolomitti.zip"
+ },
+ {
+  "slug": "brina",
+  "marca": "Castel",
+  "nombre": "Brina Brillo / Satín",
+  "formato": "60 × 60 cm",
+  "rectificado": "No",
+  "acabado": "Esmaltado Brillante / Esmaltado Satín",
+  "acabado_corto": "Brillante / Satín",
+  "color": "Blanco",
+  "apariencia": "Mármol",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "brina.jpg",
+  "ambientes": [
+   "ambiente-brina-white-satin-60x60-1.jpg"
+  ],
+  "piezas": [
+   "pza-1-brina-white-60x60-1.jpg",
+   "pza-2-brina-white-60x60-2.jpg",
+   "pza-3-brina-white-60x60-1.jpg",
+   "pza-4-brina-white-60x60-1.jpg"
+  ],
+  "textura_img": "tx-brina-white-60x60-9-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/05/TX-Brina-white-60x60-9-pzas.zip"
+ },
+ {
+  "slug": "amani",
+  "marca": "Castel",
+  "nombre": "Amani Grey / White",
+  "formato": "60 × 120 cm",
+  "rectificado": "Sí",
+  "acabado": "Vitrificado Pulido",
+  "acabado_corto": "Brillante",
+  "color": "Blanco Ostión / Gris",
+  "apariencia": "Mármol",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "amani.jpg",
+  "ambientes": [
+   "ambiente-amani-white-60x120.jpg"
+  ],
+  "piezas": [
+   "pza-amani-grey-60x120.jpg",
+   "pza-amani-white-60x120.jpg"
+  ],
+  "textura_img": "tx-amani-white-60x120-4-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/05/TX-Amani.zip"
+ },
+ {
+  "slug": "carrara-polaris",
+  "marca": "Castel",
+  "nombre": "Carrara Polaris Pulido / Estructurado",
+  "formato": "60 × 120 cm",
+  "rectificado": "Sí",
+  "acabado": "Vitrificado pulido / estructurado mate",
+  "acabado_corto": "Brillante / Mate estructurado",
+  "color": "Blanco",
+  "apariencia": "Mármol",
+  "textura": "Liso / Relieve o estructurado",
+  "uso": "Piso y muro",
+  "tarjeta": "carrara-polaris.jpg",
+  "ambientes": [
+   "ambiente-carrara-polaris-pulido-60x120-1.jpg"
+  ],
+  "piezas": [
+   "pza-2-carrara-polaris-60x120-1.jpg",
+   "pza-1-carrara-polaris-60x120.jpg"
+  ],
+  "textura_img": "tx-carrara-polaris-60x120-4-pzas-scaled.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-CARRARA-POLARIS-60x120-4-pzas-3.zip"
+ },
+ {
+  "slug": "diamond-carrara",
+  "marca": "Castel",
+  "nombre": "Diamond Carrara",
+  "formato": "60 × 60 cm",
+  "rectificado": "Sí",
+  "acabado": "Vitrificado pulido",
+  "acabado_corto": "Brillante",
+  "color": "Blanco",
+  "apariencia": "Mármol",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "diamon-carrara.jpg",
+  "ambientes": [
+   "ambiente-diamond-carrara-60x60-1.jpg"
+  ],
+  "piezas": [
+   "pza-diamond-carrara-60x60-1.jpg"
+  ],
+  "textura_img": "tx-diamond-carrara-60x60-4-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Diamond-carrara.zip"
+ },
+ {
+  "slug": "dom-white",
+  "marca": "Castel",
+  "nombre": "Dom White Brillo / Satín",
+  "formato": "60 × 60 cm",
+  "rectificado": "No",
+  "acabado": "Esmaltado Brillante/ Esmaltado Satín",
+  "acabado_corto": "Brillante / Satín",
+  "color": "Blanco",
+  "apariencia": "Mármol",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "dom-white.jpg",
+  "ambientes": [
+   "ambiente-dom-white-brillo-60x60-1.jpg"
+  ],
+  "piezas": [
+   "pza-dom-white-60x60-1.jpg"
+  ],
+  "textura_img": "tx-dom-white-60x60-4-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Dom-white.zip"
+ },
+ {
+  "slug": "frankfurt-grey",
+  "marca": "Arko",
+  "nombre": "Frankfurt Grey",
+  "formato": "59.6 × 119.4 cm",
+  "rectificado": "Sí",
+  "acabado": "Semi-Mate",
+  "acabado_corto": "Semimate",
+  "color": "Gris",
+  "apariencia": "Cemento",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "frankfurt.jpg",
+  "ambientes": [
+   "ambiente-frankfurt-grey-59.6x119.4.jpg"
+  ],
+  "piezas": [
+   "pza-frankfurt-grey-59.6x119.4-1.jpg"
+  ],
+  "textura_img": "tx-frankfurt-grey-59.6x119.4-4-pzas-1.jpg",
+  "otras": [
+   "5-min-2-1.jpg"
+  ],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/04/Catalogo-Arko-2021-2.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Frankfurt-grey.zip"
+ },
+ {
+  "slug": "fresno",
+  "marca": "Castel",
+  "nombre": "Fresno Cherry / Gris",
+  "formato": "22.5 × 60 cm",
+  "rectificado": "No",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Cherry / Gris",
+  "apariencia": "Madera",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "fresno.jpg",
+  "ambientes": [
+   "ambiente-fresno-cherry-22.5x60.jpg",
+   "ambiente-fresno-gris-22.5x60.jpg"
+  ],
+  "piezas": [
+   "pza-fresno-cherry-22.5x60.jpg",
+   "pza-fresno-gris-22.5x60.jpg"
+  ],
+  "textura_img": "tx-fresno-cherry-22.5x60-espina-de-pescado-scaled.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Fresno-Cherry-y-Gris-1.zip"
+ },
+ {
+  "slug": "lancelot",
+  "marca": "Castel",
+  "nombre": "Lancelot",
+  "formato": "60 × 120 cm",
+  "rectificado": "Sí",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Blanco",
+  "apariencia": "Mármol",
+  "textura": "Relieve o Estructurado",
+  "uso": "Piso y muro",
+  "tarjeta": "lancelot-2.jpg",
+  "ambientes": [],
+  "piezas": [
+   "pza-lancelot-60x120-1.jpg"
+  ],
+  "textura_img": "tx-lancelot-60x120-9-pzas.jpg",
+  "otras": [
+   "lancelot-60x120-1.jpg"
+  ],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Lancelot.zip"
+ },
+ {
+  "slug": "marmo",
+  "marca": "Castel",
+  "nombre": "Marmo Royal Black / Crema Marfil",
+  "formato": "60 × 120 cm",
+  "rectificado": "Sí",
+  "acabado": "Vitrificado Pulido",
+  "acabado_corto": "Brillante",
+  "color": "Negro / Marfil",
+  "apariencia": "Mármol",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "marmo.jpg",
+  "ambientes": [
+   "ambiente-marmo-royal-black-60x120-1.jpg"
+  ],
+  "piezas": [
+   "pza-marmo-crema-marfil-60x120-1.jpg",
+   "pza-marmo-royal-black-60x120-1.jpg"
+  ],
+  "textura_img": "tx-marmo-royal-black-60x120-4-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Marmo.zip"
+ },
+ {
+  "slug": "myst",
+  "marca": "Castel",
+  "nombre": "Myst Black / Grey",
+  "formato": "60 × 60 cm",
+  "rectificado": "No",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Negro / Gris",
+  "apariencia": "Piedra",
+  "textura": "Relieve o Estructurado",
+  "uso": "Piso y muro",
+  "tarjeta": "myst.jpg",
+  "ambientes": [
+   "ambiente-myst-black-60x60-1.jpg",
+   "ambiente-myst-grey-60x60-1.jpg"
+  ],
+  "piezas": [
+   "pza-myst-black-60x60-1.jpg",
+   "pza-myst-grey-60x60-1.jpg"
+  ],
+  "textura_img": "tx-myst-black-60x60-4-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Myst.zip"
+ },
+ {
+  "slug": "northstone",
+  "marca": "Castel",
+  "nombre": "Northstone Gray / Black",
+  "formato": "60 × 120 cm",
+  "rectificado": "Sí",
+  "acabado": "Vitrificado Pulido",
+  "acabado_corto": "Brillante",
+  "color": "Negro / Gris",
+  "apariencia": "Piedra",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "northstone.jpg",
+  "ambientes": [
+   "ambiente-northstone-black-60x120-1.jpg"
+  ],
+  "piezas": [
+   "pza-northstone-black-60x120-1.jpg",
+   "pza-northstone-gray-60x120-1.jpg"
+  ],
+  "textura_img": "tx-northstone-black-60x120-4-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Northstone.zip"
+ },
+ {
+  "slug": "tanger-roble",
+  "marca": "Castel",
+  "nombre": "Tanger Roble",
+  "formato": "22.5 × 60 cm",
+  "rectificado": "No",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Roble",
+  "apariencia": "Madera",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "tanger.jpg",
+  "ambientes": [
+   "ambiente-tanger-roble-22.5x60.jpg"
+  ],
+  "piezas": [
+   "pza-tanger-roble-22.5x60.jpg"
+  ],
+  "textura_img": "tx-tanger-roble-22.5x60-lineal-scaled.jpg",
+  "otras": [
+   "tanger-roble-22.5x60-espina-de-pescado-scaled.jpg"
+  ],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Tanger-Roble.zip"
+ },
+ {
+  "slug": "thassos",
+  "marca": "Castel",
+  "nombre": "Thassos",
+  "formato": "60 × 60 cm",
+  "rectificado": "Sí",
+  "acabado": "Vitrificado Pulido",
+  "acabado_corto": "Brillante",
+  "color": "Blanco",
+  "apariencia": "Blanco Total",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "thassos.jpg",
+  "ambientes": [
+   "ambiente-thassos-60x60-1.jpg"
+  ],
+  "piezas": [],
+  "textura_img": "tx-thassos-60x60-1-pza.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Thassos.zip"
+ },
+ {
+  "slug": "tivoli",
+  "marca": "Castel",
+  "nombre": "Tivoli",
+  "formato": "60 × 120 cm",
+  "rectificado": "Sí",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Beige",
+  "apariencia": "Mármol Travertino",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "tivoli.jpg",
+  "ambientes": [
+   "ambiente-tivoli-mt-60x120.jpg"
+  ],
+  "piezas": [
+   "pza-1-tivoli-mt-60x120.jpg",
+   "pza-2-tivoli-mt-60x120.jpg"
+  ],
+  "textura_img": "tx-tivoli-mt-60x120-4-pzas-scaled.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Tivoli-mt-60X120-4pzas.zip"
+ },
+ {
+  "slug": "toreo-antracita",
+  "marca": "Arko",
+  "nombre": "Toreo Antracita",
+  "formato": "59.6 × 119.4 cm",
+  "rectificado": "Sí",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Gris Antracita",
+  "apariencia": "Piedra",
+  "textura": "Antiderrapante / Granulado",
+  "uso": "Piso y muro",
+  "tarjeta": "toreo.jpg",
+  "ambientes": [
+   "ambiente-toreo-antracita-59.6x119.4.jpg"
+  ],
+  "piezas": [
+   "pza-1-toreo-mt-antracita-59.6x119.4.jpg",
+   "pza-2-toreo-mt-antracita-59.6x119.4.jpg",
+   "pza-3-toreo-mt-antracita-59.6x119.4.jpg",
+   "pza-4-toreo-mt-antracita-59.6x119.4.jpg"
+  ],
+  "textura_img": "tx-toreo-antracita-59.6x119.4-4-pzas-scaled.jpg",
+  "otras": [
+   "5-min-2-1.jpg"
+  ],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/04/Catalogo-Arko-2021-2.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Toreo-antracita.zip"
+ },
+ {
+  "slug": "toronto-grey",
+  "marca": "Castel",
+  "nombre": "Toronto Grey",
+  "formato": "60 × 120 cm",
+  "rectificado": "Sí",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Gris",
+  "apariencia": "Cemento",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "toronto.jpg",
+  "ambientes": [
+   "ambiente-toronto-grey-60x120-1.jpg"
+  ],
+  "piezas": [
+   "pza-toronto-grey-60x120-1.jpg"
+  ],
+  "textura_img": "tx-toronto-grey-60x120-4-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Toronto-grey-60x120-4pzas.zip"
+ },
+ {
+  "slug": "volcanic-black",
+  "marca": "Castel",
+  "nombre": "Volcanic Black",
+  "formato": "60 × 120 cm",
+  "rectificado": "Sí",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Negro",
+  "apariencia": "Piedra",
+  "textura": "Relieve o Estructurado",
+  "uso": "Piso y muro",
+  "tarjeta": "volcanic.jpg",
+  "ambientes": [
+   "ambiente-volcanic-black-60x120.jpg"
+  ],
+  "piezas": [
+   "pza-volcanic-black-60x120.jpg"
+  ],
+  "textura_img": "volcanic-black-60x120-4-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-VOLCANIC-BLACK.zip"
+ },
+ {
+  "slug": "voss-grey",
+  "marca": "Castel",
+  "nombre": "Voss Grey",
+  "formato": "60 × 60 cm",
+  "rectificado": "No",
+  "acabado": "Mate",
+  "acabado_corto": "Mate",
+  "color": "Gris",
+  "apariencia": "Cemento",
+  "textura": "Liso",
+  "uso": "Piso y muro",
+  "tarjeta": "voss.jpg",
+  "ambientes": [
+   "ambiente-voss-grey-60x60-1.jpg"
+  ],
+  "piezas": [
+   "pza-voss-grey-60x60-1.jpg"
+  ],
+  "textura_img": "tx-voss-grey-60x60-4-pzas.jpg",
+  "otras": [],
+  "catalogo_pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+  "textura3d_zip": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Voss-Grey-1.zip"
+ }
+]

@@ -1,2 +1,4 @@
 .DS_Store
 .playwright-mcp/
+# Material del sitio del cliente: solo local, no se publica en el repo público
+prototipo/img/sitio/

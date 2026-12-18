@@ -29,7 +29,7 @@ y documento de propuesta por fases. NO se modifica el sitio real.
 1. Arreglos rápidos (promo, celular, ortografía, mapas, año).
 2. Rediseño de portada (hero con foto, categorías, ambientes, testimonios, CTA WhatsApp fijo).
 3. Interacción (animaciones al hacer scroll, galerías con zoom, visualizador de pisos opcional).
-4. Captación (formulario de cotización: m², tipo de espacio, sucursal; catálogos dentro del sitio).
+4. Sitio completo y captación (todas las páginas con material real; formulario de cotización: m², tipo de espacio, sucursal; catálogos dentro del sitio).
 
 ## Reglas del prototipo
 - HTML, CSS y JS sin frameworks, para que sea fácil de abrir y luego pasar a Divi.

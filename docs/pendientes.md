@@ -14,3 +14,9 @@
 - [ ] Fotos de proyectos instalados para hero, categorías y ambientes (sala, cocina, baño, exterior, negocio).
 - [ ] ¿Qué productos quieren destacar en la portada?
 - [ ] ¿Tienen reseñas en Google u otro lugar que podamos usar como testimonios?
+- [ ] ¿La sucursal Mazatlán (Av. Óscar Pérez Escobosa 2600, int. 4) sigue operando? ¿Su WhatsApp es el 669 139 1661?
+- [ ] Marmo Royal Black: ¿el formato es 60 × 120 cm (ficha) o 20 × 120 cm (listado)?
+- [ ] ¿Las ~80 páginas de aterrizaje por formato se usan en campañas de Google Ads? (definen si se conservan o se integran al catálogo).
+- [ ] ¿Se puede retirar la página /disenos/ (contenido de plantilla)?
+- [ ] Autorización para usar en el sitio nuevo las fotos de ambiente y de piezas del sitio actual.
+- [ ] Horarios de atención de cada sucursal.

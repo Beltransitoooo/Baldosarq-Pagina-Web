@@ -2,6 +2,14 @@
 
 ## [Sin publicar]
 ### Añadido
+- Fase 4: sitio completo de 31 páginas con fotos y textos reales (docs/06-sitio-completo.md).
+- Fase 4: formulario de cotización por WhatsApp, catálogos dentro del sitio, sucursales con mapa y aviso de privacidad.
+- Herramientas: generador de páginas (`construir.py`) y descarga de imágenes (`descargar_imagenes.py`).
+### Cambiado
+- La portada ahora usa fotos reales, logotipos de marcas y la sucursal Mazatlán; sin testimonios hasta tener reales.
+
+## [v0.3-interaccion] — 18/12/2026
+### Añadido
 - Fase 3: aparición al hacer scroll, galería con zoom y visualizador de pisos (docs/05-fase-3-interaccion.md).
 
 ## [v0.2-portada] — 18/12/2026
