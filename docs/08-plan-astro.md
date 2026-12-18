@@ -7,7 +7,7 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 |---|---|---|
 | 1. Proyecto base | ✅ Hecho | 18/12/2026 |
 | 2. Diseño común | ✅ Hecho | 18/12/2026 |
-| 3. Datos con esquema | Pendiente | — |
+| 3. Datos con esquema | ✅ Hecho | 18/12/2026 |
 | 4. Imágenes | Pendiente | — |
 | 5. Páginas | Pendiente | — |
 | 6. Interacción | Pendiente | — |
@@ -35,6 +35,24 @@ indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
   propio sitio (solo los pesos que se usan).
 - Probado en Chrome a 1366 y 390 px: sin desborde; menú abre, cierra con Esc y devuelve
   el foco; submenú visible con teclado; tipografías cargadas.
+
+**Paso 3, qué quedó:**
+- `src/content.config.ts`: colecciones `productos` (un JSON por modelo), `marcas`,
+  `catalogos`, `sucursales` y `formatos`, con objetos estrictos (un campo mal escrito
+  detiene el build), listas cerradas de apariencias y tipos de acabado, y referencias a
+  marcas que también detienen el build si la marca no existe.
+- Datos portados del prototipo, con textos normalizados (mayúscula solo al inicio) y las
+  variantes del visualizador escritas en cada modelo en lugar de deducirlas del nombre de
+  archivo. La medida se guarda como números; el texto "60 × 120 cm" se calcula.
+- `src/data/promociones.json` (vacío) validado en `src/lib/promociones.ts`; la franja de
+  promoción ya está en el layout y se oculta sola al vencer.
+- `src/data/aviso-de-privacidad.md` (texto del sitio actual, sin cambios).
+- `src/lib/datos.ts` (consultas ya ordenadas) y `src/lib/formato.ts` (medida, teléfono,
+  mapa).
+- Probado: marca inexistente, campo mal escrito y promoción con fechas al revés detienen
+  el build; una promoción vigente aparece y una vencida no. Las 211 fotos y 34 piezas que
+  nombran los datos existen en `v0.5-publicacion`. Las imágenes se validan con `image()`
+  en el paso 4, cuando estén en `src/assets/img/`.
 
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi
@@ -81,7 +99,7 @@ sitio/
     │   ├── sucursales.json
     │   ├── catalogos.json
     │   ├── marcas.json
-    │   ├── promo.json            ← promoción con fecha de fin (se oculta sola)
+    │   ├── promociones.json      ← promociones con inicio y fin (se ocultan solas)
     │   └── aviso-de-privacidad.md
     ├── assets/img/              ← fotos con leyenda; Astro genera los tamaños
     ├── layouts/Base.astro       ← head, aviso de prototipo, encabezado, pie, CTA fijo, galería
@@ -154,7 +172,7 @@ Cada paso es un commit (o varios) en `fase-6-astro`.
 | Cambio | Qué se edita |
 |---|---|
 | Agregar o quitar un modelo | `src/data/productos/<slug>.json` + sus fotos |
-| Promoción | `src/data/promo.json` (texto, enlace y fecha de fin) |
+| Promoción | `src/data/promociones.json` (texto, enlace, inicio y fin) |
 | Sucursal, teléfono o WhatsApp | `src/data/sucursales.json` |
 | Catálogo nuevo | `src/data/catalogos.json` |
 | Textos de una página | La página en `src/pages/` |

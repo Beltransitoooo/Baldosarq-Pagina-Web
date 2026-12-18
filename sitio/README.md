@@ -27,6 +27,24 @@ Desde esta carpeta (`sitio/`):
   línea. Si un enlace va después de un texto en otra línea, escribe `{' '}` al final del
   texto para conservar el espacio.
 
+## Contenido
+
+Los datos viven en `src/data/` y se validan al hacer el build (`src/content.config.ts`).
+Si algo está mal, el build se detiene y dice en qué archivo.
+
+| Cambio                             | Archivo                                                                                                  |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Agregar o editar un modelo de piso | `src/data/productos/<slug>.json` (el nombre es su URL)                                                   |
+| Modelos destacados de la portada   | Campo `destacado` (1 a 8) en el modelo                                                                   |
+| Promoción                          | `src/data/promociones.json`: `texto`, `inicio` y `fin` (AAAA-MM-DD), y opcional `enlace` + `textoEnlace` |
+| Sucursal, teléfono o WhatsApp      | `src/data/sucursales.json`                                                                               |
+| Catálogo PDF                       | `src/data/catalogos.json`                                                                                |
+| Marca                              | `src/data/marcas.json`                                                                                   |
+| Aviso de privacidad                | `src/data/aviso-de-privacidad.md`                                                                        |
+
+Una apariencia o un tipo de acabado nuevo se agrega primero en las listas de
+`src/content.config.ts`.
+
 ## Despliegue
 
 En Vercel: proyecto con _Root Directory_ `sitio` y preset **Astro**. `vercel.json` agrega
