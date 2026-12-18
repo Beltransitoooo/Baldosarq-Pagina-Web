@@ -21,6 +21,12 @@ Desde esta carpeta (`sitio/`):
 | `npm run format`    | Da formato a todo el código con Prettier.                  |
 | `npm run verificar` | Formato + revisión + build: correrlo antes de cada commit. |
 
+## Notas de código
+
+- Al compactar el HTML, Astro elimina el salto de línea entre un texto y una etiqueta en
+  línea. Si un enlace va después de un texto en otra línea, escribe `{' '}` al final del
+  texto para conservar el espacio.
+
 ## Despliegue
 
 En Vercel: proyecto con _Root Directory_ `sitio` y preset **Astro**. `vercel.json` agrega
