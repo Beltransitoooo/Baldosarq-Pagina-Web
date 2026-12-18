@@ -1,0 +1,3 @@
+# Prototipo de propuesta: no se indexa hasta el lanzamiento.
+User-agent: *
+Disallow: /
