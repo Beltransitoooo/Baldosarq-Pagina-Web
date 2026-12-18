@@ -1,0 +1,48 @@
+---
+/**
+ * Franja de promoción arriba del encabezado. Solo existe si hay una promoción vigente
+ * al hacer el build, y el navegador la oculta al pasar su fecha de fin.
+ */
+import { promocionVigente } from '../../lib/promociones';
+
+const promocion = promocionVigente();
+
+// Fin incluido: la franja se quita al empezar el día siguiente a `fin`, en la hora del
+// visitante. Se escribe en línea para que solo se incluya cuando hay promoción.
+const ocultarAlVencer = `{
+  const franja = document.querySelector('[data-promo-fin]');
+  if (franja && new Date() > new Date(franja.dataset.promoFin + 'T23:59:59')) franja.remove();
+}`;
+---
+
+{promocion && (
+  <>
+    <div class="promo" data-promo-fin={promocion.fin}>
+      <p class="contenedor">
+        {promocion.texto}
+        {promocion.enlace && (
+          <>
+            {' '}
+            <a href={promocion.enlace}>{promocion.textoEnlace}</a>
+          </>
+        )}
+      </p>
+    </div>
+    <script is:inline set:html={ocultarAlVencer} />
+  </>
+)}
+
+<style>
+  .promo {
+    background: var(--tinta);
+    color: var(--blanco);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 0.5rem 0;
+  }
+
+  .promo a {
+    color: var(--amarillo);
+    font-weight: 600;
+  }
+</style>
