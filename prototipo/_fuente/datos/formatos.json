@@ -1,0 +1,220 @@
+[
+ {
+  "formato": "10 × 20 cm",
+  "modelos": [
+   {
+    "nombre": "Metro",
+    "img": "piso-10x20-metro-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "15 × 15 cm",
+  "modelos": [
+   {
+    "nombre": "Gamma",
+    "img": "piso-15x15-gamma-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "30 × 30 cm",
+  "modelos": [
+   {
+    "nombre": "Cubic",
+    "img": "piso-30x30-cubic-ambiente.jpg"
+   },
+   {
+    "nombre": "Stick Hexa",
+    "img": "piso-30x30-stick-hexa-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "33 × 33 cm",
+  "modelos": [
+   {
+    "nombre": "Mosaico Veneciano",
+    "img": "piso-33x33-mosaico-veneciano-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "20 × 60 cm",
+  "modelos": [
+   {
+    "nombre": "Velvet",
+    "img": "piso-20x60-velvet-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "30 × 60 cm",
+  "modelos": [
+   {
+    "nombre": "Artico",
+    "img": "piso-30x60-artico-ambiente.jpg"
+   },
+   {
+    "nombre": "Black Beauty",
+    "img": "piso-30x60-black-beauty-ambiente.jpg"
+   },
+   {
+    "nombre": "Drake",
+    "img": "piso-30x60-drake-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "20 × 120 cm",
+  "modelos": [
+   {
+    "nombre": "Ebano",
+    "img": "piso-20x120-ebano-ambiente.jpg"
+   },
+   {
+    "nombre": "Nebraska",
+    "img": "piso-20x120-nebraska-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "30 × 90 cm",
+  "modelos": [
+   {
+    "nombre": "Cardiff",
+    "img": "piso-30x90-cardiff-ambiente.jpg"
+   },
+   {
+    "nombre": "Malibu",
+    "img": "piso-30x90-malibu-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "60 × 60 cm",
+  "modelos": [
+   {
+    "nombre": "City",
+    "img": "piso-60x60-city-ambiente.jpg"
+   },
+   {
+    "nombre": "Dumas",
+    "img": "piso-60x60-dumas-ambiente.jpg"
+   },
+   {
+    "nombre": "Statuario",
+    "img": "piso-60x60-statuario-ambiente.jpg"
+   },
+   {
+    "nombre": "Architech",
+    "img": "piso-porcelanato-60x60-architech-ambiente.jpg"
+   },
+   {
+    "nombre": "Urbantek",
+    "img": "piso-porcelanato-60x60-urbantek-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "80 × 80 cm",
+  "modelos": [
+   {
+    "nombre": "Toscana 80 Plus",
+    "img": "piso-80x80-toscana-80-plus-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "60 × 120 cm",
+  "modelos": [
+   {
+    "nombre": "Calpe",
+    "img": "pisos-60x120-calpe-ambiente.jpg"
+   },
+   {
+    "nombre": "Cantabria",
+    "img": "pisos-60x120-cantabria-ambiente.jpg"
+   },
+   {
+    "nombre": "Ibiza",
+    "img": "pisos-60x120-ibiza-ambiente.jpg"
+   },
+   {
+    "nombre": "Aveiro",
+    "img": "porcelanato-60x120-aveiro-ambiente.jpg"
+   },
+   {
+    "nombre": "Budapest",
+    "img": "porcelanato-60x120-budapest-ambiente.jpg"
+   },
+   {
+    "nombre": "Burlington",
+    "img": "porcelanato-60x120-burlington-ambiente.jpg"
+   },
+   {
+    "nombre": "Carrara Gold",
+    "img": "porcelanato-60x120-carrara-gold-ambiente.jpg"
+   },
+   {
+    "nombre": "Busan",
+    "img": "porcelanato-60x120-marmolizado-busan-ambiente.jpg"
+   },
+   {
+    "nombre": "Carrara Polaris",
+    "img": "porcelanato-60x120-marmolizado-carrara-polaris-ambiente.jpg"
+   },
+   {
+    "nombre": "Thassos 120",
+    "img": "vitropiso-60x120-thassos-120-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "80 × 160 cm",
+  "modelos": [
+   {
+    "nombre": "Denali",
+    "img": "piso-80x160-denali-ambiente.jpg"
+   },
+   {
+    "nombre": "Milos",
+    "img": "piso-80x160-milos-ambiente.jpg"
+   },
+   {
+    "nombre": "Rockstone",
+    "img": "piso-80x160-rockstone-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "120 × 120 cm",
+  "modelos": [
+   {
+    "nombre": "Dove",
+    "img": "piso-120x120-dove-ambiente.jpg"
+   },
+   {
+    "nombre": "Ettiene",
+    "img": "piso-120x120-ettiene-ambiente.jpg"
+   },
+   {
+    "nombre": "Opera",
+    "img": "piso-120x120-opera-ambiente.jpg"
+   }
+  ]
+ },
+ {
+  "formato": "120 × 240 cm",
+  "modelos": [
+   {
+    "nombre": "Dove",
+    "img": "piso-120x240-dove-ambiente.jpg"
+   },
+   {
+    "nombre": "Opera",
+    "img": "piso-120x240-opera-ambiente.jpg"
+   }
+  ]
+ }
+]
