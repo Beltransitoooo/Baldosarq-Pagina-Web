@@ -35,6 +35,10 @@ Leyenda de estado: ✅ confirmado · ⚠️ confirmado con matices · 🆕 halla
 | 14 | 🆕 | En Productos y Servicios aparece un "$" suelto junto a cada categoría ("Pisos y Azulejos $"). | Ambas | 1 | — |
 | 15 | 🆕 | En la portada, los títulos del acordeón están redactados como problemas ("No visualizar el resultado final", "Costos y presupuestos") sin decir cómo los resuelve Baldosarq; 4 de 6 están cerrados. | Ambas | 2 | inicio_computadora |
 | 16 | 🆕 | El producto Dolomiti enlaza a /productos/dolomitti/ (con redirección y nombre mal escrito); los otros 18 usan /producto/…. Todos los enlaces de producto y PDF responden 200. | Ambas | 1 | — |
+| 17 | 🆕 | La página /disenos/ es pública y muestra contenido de plantilla en latín ("Lorem ipsum", "Beauty & Cosmetic Products"). Aparece en el mapa del sitio, así que buscadores la pueden indexar. | Ambas | 1 | — |
+| 18 | 🆕 | El mapa del sitio tiene unas 80 páginas de aterrizaje para Culiacán y Mazatlán (una por formato o modelo) que no se enlazan desde el menú. Tienen fotos de ambiente y un formulario de contacto propio. | Ambas | 4 | — |
+| 19 | 🆕 | Esas páginas mencionan una sucursal en Mazatlán (Av. Óscar Pérez Escobosa 2600) con su propio WhatsApp, que no aparece en el menú ni en "Sucursales". | Ambas | 1 | — |
+| 20 | 🆕 | Inconsistencias en los datos de producto: Amani dice acabado "Verificado" (debe ser "Vitrificado"); Marmo Royal Black aparece como 20 × 120 cm en el listado y 60 × 120 cm en su ficha. | Ambas | 1 | — |
 
 ## Lo que funciona
 - Todas las páginas del menú cargan (200) y los 19 productos y 9 PDF responden.
