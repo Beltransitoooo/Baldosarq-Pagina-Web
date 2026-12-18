@@ -1,0 +1,842 @@
+{
+"11-min.jpg": [
+300,
+300
+],
+"14.jpg": [
+300,
+300
+],
+"17-min.jpg": [
+300,
+300
+],
+"2-min.jpg": [
+300,
+300
+],
+"5-min-2-1.jpg": [
+240,
+119
+],
+"amani.jpg": [
+600,
+467
+],
+"ambiente-amani-white-60x120.jpg": [
+1600,
+1038
+],
+"ambiente-brina-white-satin-60x60-1.jpg": [
+500,
+500
+],
+"ambiente-carrara-polaris-pulido-60x120-1.jpg": [
+500,
+500
+],
+"ambiente-diamond-carrara-60x60-1.jpg": [
+700,
+1067
+],
+"ambiente-dolomitti-black-60x60-min.jpg": [
+1106,
+767
+],
+"ambiente-dolomitti-grey-60x60-min.jpg": [
+1388,
+1104
+],
+"ambiente-dom-white-brillo-60x60-1.jpg": [
+500,
+500
+],
+"ambiente-frankfurt-grey-59.6x119.4.jpg": [
+949,
+1076
+],
+"ambiente-fresno-cherry-22.5x60.jpg": [
+500,
+500
+],
+"ambiente-fresno-gris-22.5x60.jpg": [
+500,
+500
+],
+"ambiente-marmo-royal-black-60x120-1.jpg": [
+1000,
+750
+],
+"ambiente-myst-black-60x60-1.jpg": [
+1000,
+800
+],
+"ambiente-myst-grey-60x60-1.jpg": [
+1104,
+767
+],
+"ambiente-northstone-black-60x120-1.jpg": [
+500,
+500
+],
+"ambiente-tanger-roble-22.5x60.jpg": [
+1068,
+1168
+],
+"ambiente-thassos-60x60-1.jpg": [
+1000,
+750
+],
+"ambiente-tivoli-mt-60x120.jpg": [
+1000,
+791
+],
+"ambiente-toreo-antracita-59.6x119.4.jpg": [
+978,
+855
+],
+"ambiente-toronto-grey-60x120-1.jpg": [
+500,
+500
+],
+"ambiente-volcanic-black-60x120.jpg": [
+1000,
+899
+],
+"ambiente-voss-grey-60x60-1.jpg": [
+500,
+500
+],
+"armavico.jpg": [
+300,
+300
+],
+"baldosarq-instalaciones.jpg": [
+300,
+300
+],
+"banera-1-min.jpg": [
+696,
+900
+],
+"banera-2-min.jpg": [
+704,
+900
+],
+"brina.jpg": [
+600,
+467
+],
+"carrara-polaris.jpg": [
+600,
+467
+],
+"diamon-carrara.jpg": [
+600,
+467
+],
+"diseno-baldosarq.jpg": [
+500,
+353
+],
+"diseno-profesional-baldosarq.jpg": [
+350,
+500
+],
+"disenos-baldosarq.jpg": [
+667,
+1000
+],
+"dolomiti.jpg": [
+600,
+467
+],
+"dom-white.jpg": [
+600,
+467
+],
+"frankfurt.jpg": [
+600,
+467
+],
+"fresno.jpg": [
+600,
+467
+],
+"i.jpg": [
+428,
+950
+],
+"instalaciones-baldosarq.jpg": [
+400,
+599
+],
+"instalaciones-profesionales-baldosarq.jpg": [
+1500,
+1000
+],
+"lancelot-2.jpg": [
+600,
+467
+],
+"lancelot-60x120-1.jpg": [
+1000,
+707
+],
+"lavabo-2-min.jpg": [
+800,
+638
+],
+"marmo.jpg": [
+600,
+467
+],
+"maximus-versace.jpg": [
+300,
+300
+],
+"mezcladoras-1-min.jpg": [
+753,
+800
+],
+"mezcladoras-2-min.jpg": [
+560,
+800
+],
+"mezcladoras-3-min.jpg": [
+598,
+800
+],
+"monomando-1-min.jpg": [
+600,
+600
+],
+"myst.jpg": [
+600,
+467
+],
+"northstone.jpg": [
+600,
+467
+],
+"piso-10x20-metro-ambiente.jpg": [
+1080,
+720
+],
+"piso-120x120-dove-ambiente.jpg": [
+1500,
+1573
+],
+"piso-120x120-ettiene-ambiente.jpg": [
+1600,
+1012
+],
+"piso-120x120-opera-ambiente.jpg": [
+1500,
+1585
+],
+"piso-120x240-dove-ambiente.jpg": [
+1500,
+1573
+],
+"piso-120x240-opera-ambiente.jpg": [
+1500,
+1585
+],
+"piso-15x15-gamma-ambiente.jpg": [
+1500,
+1093
+],
+"piso-20x120-ebano-ambiente.jpg": [
+1500,
+1511
+],
+"piso-20x120-nebraska-ambiente.jpg": [
+1500,
+1511
+],
+"piso-20x60-velvet-ambiente.jpg": [
+1000,
+666
+],
+"piso-30x30-cubic-ambiente.jpg": [
+1500,
+1396
+],
+"piso-30x30-stick-hexa-ambiente.jpg": [
+1159,
+1500
+],
+"piso-30x60-artico-ambiente.jpg": [
+1500,
+1261
+],
+"piso-30x60-black-beauty-ambiente.jpg": [
+1500,
+1341
+],
+"piso-30x60-drake-ambiente.jpg": [
+1500,
+1294
+],
+"piso-30x90-cardiff-ambiente.jpg": [
+1000,
+695
+],
+"piso-30x90-malibu-ambiente.jpg": [
+1000,
+1333
+],
+"piso-33x33-mosaico-veneciano-ambiente.jpg": [
+1500,
+1466
+],
+"piso-60x60-city-ambiente.jpg": [
+1500,
+1294
+],
+"piso-60x60-dumas-ambiente.jpg": [
+1500,
+1294
+],
+"piso-60x60-statuario-ambiente.jpg": [
+1500,
+1383
+],
+"piso-80x160-denali-ambiente.jpg": [
+1500,
+1255
+],
+"piso-80x160-milos-ambiente.jpg": [
+1500,
+1383
+],
+"piso-80x160-rockstone-ambiente.jpg": [
+1500,
+1377
+],
+"piso-80x80-toscana-80-plus-ambiente.jpg": [
+1500,
+1110
+],
+"piso-castel-60x60-sg6060dolomgremn1-ambiente.jpg": [
+500,
+500
+],
+"piso-castel-60x60-sg6060vossgremn1-ambiente.jpg": [
+500,
+500
+],
+"piso-ceramico-tipo-marmol-amon60x60genova-ambiente.jpg": [
+500,
+500
+],
+"piso-ceramico-tipo-marmol-oporto-ambiente.jpg": [
+1000,
+714
+],
+"piso-ceramico-tipo-marmol-pulpis-ambiente.jpg": [
+1000,
+750
+],
+"piso-de-ceramica-imitacion-madera-brooklyn-ambiente.jpg": [
+1000,
+750
+],
+"piso-de-ceramica-imitacion-madera-ebano-ambiente.jpg": [
+1000,
+700
+],
+"piso-de-ceramica-imitacion-madera-vaggio-ambiente.jpg": [
+1000,
+631
+],
+"piso-dom-white-castel-ambiente.jpg": [
+500,
+500
+],
+"piso-imitacion-marmol-pulpis-ambiente.jpg": [
+1000,
+750
+],
+"piso-imitacion-marmol-sg6060domwhtbn1-ambiente.jpg": [
+500,
+500
+],
+"piso-imitacion-marmol-sivec-ambiente.jpg": [
+1000,
+700
+],
+"piso-porcelanato-60x60-architech-ambiente.jpg": [
+1500,
+1511
+],
+"piso-porcelanato-60x60-urbantek-ambiente.jpg": [
+1500,
+1339
+],
+"piso-porcelanato-80x160-denali-ambiente.jpg": [
+1500,
+1255
+],
+"piso-porcelanato-80x160-milos-ambiente.jpg": [
+1500,
+1383
+],
+"piso-porcelanato-80x160-rockstone-ambiente.jpg": [
+1500,
+1377
+],
+"piso-rectificado-60x60-architech-ambiente.jpg": [
+1500,
+1511
+],
+"piso-rectificado-60x60-urbantek-ambiente.jpg": [
+1500,
+1339
+],
+"piso-rectificado-60x60-vitrificados-pulidos-ambiente.jpg": [
+1159,
+1500
+],
+"piso-tipo-madera-para-exterior-cypress-150-ambiente.jpg": [
+1000,
+667
+],
+"piso-tipo-madera-para-exterior-kallu-ambiente.jpg": [
+1000,
+818
+],
+"piso-tipo-madera-para-exterior-nebraska-ambiente.jpg": [
+1000,
+726
+],
+"piso-tipo-madera-para-exterior-tree-ambiente.jpg": [
+1000,
+750
+],
+"piso-tipo-marmol-blanco-avtr60x120carrpp-ambiente.jpg": [
+500,
+500
+],
+"piso-tipo-marmol-blanco-dove-ambiente.jpg": [
+1000,
+774
+],
+"pisos-60x120-calpe-ambiente.jpg": [
+1500,
+1361
+],
+"pisos-60x120-cantabria-ambiente.jpg": [
+1500,
+1364
+],
+"pisos-60x120-ibiza-ambiente.jpg": [
+1500,
+1361
+],
+"pisos-porcelanato-rectificado-bellagio-ambiente.jpg": [
+1000,
+709
+],
+"pisos-porcelanato-rectificado-diamond-carrara-ambiente.jpg": [
+700,
+1067
+],
+"pisos-porcelanato-rectificado-gema-ambiente.jpg": [
+700,
+1050
+],
+"pisos-y-azulejos-3-min.jpg": [
+1315,
+1200
+],
+"pisos-y-azulejos-6-min.jpg": [
+1212,
+1200
+],
+"porcelanato-60x120-aveiro-ambiente.jpg": [
+1500,
+1297
+],
+"porcelanato-60x120-budapest-ambiente.jpg": [
+1500,
+1341
+],
+"porcelanato-60x120-burlington-ambiente.jpg": [
+1500,
+1298
+],
+"porcelanato-60x120-carrara-gold-ambiente.jpg": [
+1500,
+1547
+],
+"porcelanato-60x120-marmolizado-busan-ambiente.jpg": [
+1500,
+1370
+],
+"porcelanato-60x120-marmolizado-carrara-polaris-ambiente.jpg": [
+1500,
+1286
+],
+"porcelanato-castel-60x60-sg6060brinawhtbn1-ambiente.jpg": [
+500,
+500
+],
+"porcelanato-castel-60x60-sg6060tulumsndmn1-ambiente.jpg": [
+500,
+500
+],
+"porcelanato-castel-avtr60x120carrpp-ambiente.jpg": [
+500,
+500
+],
+"porcelanato-tipo-marmol-alun60x60toscana-ambiente11.jpg": [
+500,
+500
+],
+"porcelanato-tipo-marmol-amon60x60genova-ambiente11.jpg": [
+500,
+500
+],
+"porcelanato-tipo-marmol-pulpis-ambiente11.jpg": [
+1000,
+750
+],
+"pza-1-brina-white-60x60-1.jpg": [
+500,
+500
+],
+"pza-1-carrara-polaris-60x120.jpg": [
+1418,
+707
+],
+"pza-1-tivoli-mt-60x120.jpg": [
+1000,
+507
+],
+"pza-1-toreo-mt-antracita-59.6x119.4.jpg": [
+1600,
+800
+],
+"pza-2-brina-white-60x60-2.jpg": [
+1600,
+1524
+],
+"pza-2-carrara-polaris-60x120-1.jpg": [
+1418,
+708
+],
+"pza-2-tivoli-mt-60x120.jpg": [
+1000,
+507
+],
+"pza-2-toreo-mt-antracita-59.6x119.4.jpg": [
+1600,
+800
+],
+"pza-3-brina-white-60x60-1.jpg": [
+500,
+500
+],
+"pza-3-toreo-mt-antracita-59.6x119.4.jpg": [
+1600,
+800
+],
+"pza-4-brina-white-60x60-1.jpg": [
+800,
+800
+],
+"pza-4-toreo-mt-antracita-59.6x119.4.jpg": [
+1600,
+800
+],
+"pza-amani-grey-60x120.jpg": [
+600,
+302
+],
+"pza-amani-white-60x120.jpg": [
+600,
+300
+],
+"pza-diamond-carrara-60x60-1.jpg": [
+500,
+500
+],
+"pza-dolomitti-black-60x60-min.jpg": [
+605,
+605
+],
+"pza-dolomitti-grey-60x60-min.jpg": [
+605,
+605
+],
+"pza-dolomitti-ivory-60x60-min.jpg": [
+605,
+605
+],
+"pza-dom-white-60x60-1.jpg": [
+500,
+500
+],
+"pza-frankfurt-grey-59.6x119.4-1.jpg": [
+1046,
+522
+],
+"pza-fresno-cherry-22.5x60.jpg": [
+500,
+188
+],
+"pza-fresno-gris-22.5x60.jpg": [
+500,
+187
+],
+"pza-lancelot-60x120-1.jpg": [
+600,
+1200
+],
+"pza-marmo-crema-marfil-60x120-1.jpg": [
+1000,
+500
+],
+"pza-marmo-royal-black-60x120-1.jpg": [
+1000,
+507
+],
+"pza-myst-black-60x60-1.jpg": [
+605,
+605
+],
+"pza-myst-grey-60x60-1.jpg": [
+605,
+605
+],
+"pza-northstone-black-60x120-1.jpg": [
+638,
+319
+],
+"pza-northstone-gray-60x120-1.jpg": [
+637,
+318
+],
+"pza-tanger-roble-22.5x60.jpg": [
+500,
+188
+],
+"pza-toronto-grey-60x120-1.jpg": [
+500,
+250
+],
+"pza-volcanic-black-60x120.jpg": [
+1600,
+800
+],
+"pza-voss-grey-60x60-1.jpg": [
+500,
+500
+],
+"regaderas-3-min.jpg": [
+845,
+1200
+],
+"sanitario-2-min.jpg": [
+618,
+800
+],
+"sanitario-4-min.jpg": [
+600,
+600
+],
+"tanger-roble-22.5x60-espina-de-pescado-scaled.jpg": [
+1067,
+1600
+],
+"tanger.jpg": [
+600,
+467
+],
+"thassos.jpg": [
+600,
+467
+],
+"tivoli.jpg": [
+600,
+467
+],
+"toreo.jpg": [
+600,
+467
+],
+"toronto.jpg": [
+600,
+467
+],
+"tx-amani-grey-60x120-4-pzas.jpg": [
+1200,
+604
+],
+"tx-amani-white-60x120-4-pzas.jpg": [
+1200,
+604
+],
+"tx-brina-white-60x60-9-pzas.jpg": [
+1600,
+1600
+],
+"tx-carrara-polaris-60x120-4-pzas-scaled.jpg": [
+1600,
+799
+],
+"tx-diamond-carrara-60x60-4-pzas.jpg": [
+1500,
+1500
+],
+"tx-dolomitti-black-60x60-4-pzas-min.jpg": [
+1210,
+1210
+],
+"tx-dolomitti-grey-60x60-4-pzas-min.jpg": [
+1210,
+1210
+],
+"tx-dolomitti-ivory-60x60-4-pzas-min.jpg": [
+1210,
+1210
+],
+"tx-dom-white-60x60-4-pzas.jpg": [
+788,
+788
+],
+"tx-frankfurt-grey-59.6x119.4-4-pzas-1.jpg": [
+1280,
+639
+],
+"tx-fresno-cherry-22.5x60-espina-de-pescado-scaled.jpg": [
+1066,
+1600
+],
+"tx-fresno-cherry-22.5x60-lineal-scaled.jpg": [
+901,
+1600
+],
+"tx-fresno-gris-22.5x60-lineal-scaled.jpg": [
+901,
+1600
+],
+"tx-lancelot-60x120-9-pzas.jpg": [
+1600,
+801
+],
+"tx-marmo-crema-marfil-60x120-4-pzas.jpg": [
+1600,
+799
+],
+"tx-marmo-royal-black-60x120-4-pzas.jpg": [
+1600,
+796
+],
+"tx-myst-black-60x60-4-pzas.jpg": [
+1210,
+1210
+],
+"tx-myst-grey-60x60-4-pzas.jpg": [
+1210,
+1210
+],
+"tx-northstone-black-60x120-4-pzas.jpg": [
+1276,
+638
+],
+"tx-northstone-gray-60x120-4-pzas.jpg": [
+1276,
+638
+],
+"tx-tanger-roble-22.5x60-lineal-scaled.jpg": [
+1600,
+900
+],
+"tx-thassos-60x60-1-pza.jpg": [
+1299,
+1299
+],
+"tx-tivoli-mt-60x120-4-pzas-scaled.jpg": [
+1600,
+799
+],
+"tx-toreo-antracita-59.6x119.4-4-pzas-scaled.jpg": [
+1600,
+800
+],
+"tx-toronto-grey-60x120-4-pzas.jpg": [
+855,
+436
+],
+"tx-voss-grey-60x60-4-pzas.jpg": [
+1000,
+1000
+],
+"ventas-baldosarq.jpg": [
+486,
+833
+],
+"vitropiso-60x120-thassos-120-ambiente.jpg": [
+1000,
+707
+],
+"vitropiso-60x60-city-ambiente.jpg": [
+1500,
+1294
+],
+"vitropiso-60x60-dumas-ambiente.jpg": [
+1500,
+1294
+],
+"vitropiso-60x60-statuario-ambiente.jpg": [
+1500,
+1383
+],
+"vitropiso-cuadro-grande-bellagio-ambiente.jpg": [
+1000,
+709
+],
+"vitropiso-cuadro-grande-viena-ambiente.jpg": [
+1000,
+748
+],
+"vitropiso-grande-bellagio-ambiente.jpg": [
+1000,
+709
+],
+"vitropiso-grande-gema-ambiente.jpg": [
+700,
+1050
+],
+"vitropiso-rectangular-thassos-120-ambiente.jpg": [
+1000,
+707
+],
+"vitropiso-rectificado-diamond-carrara-ambiente.jpg": [
+700,
+1067
+],
+"vitropiso-rectificado-gema-ambiente.jpg": [
+700,
+1050
+],
+"vitropiso-rectificado-thassos-120-ambiente.jpg": [
+1000,
+707
+],
+"volcanic-black-60x120-4-pzas.jpg": [
+1600,
+800
+],
+"volcanic.jpg": [
+600,
+467
+],
+"voss.jpg": [
+600,
+467
+]
+}
