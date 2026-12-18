@@ -36,10 +36,13 @@ y documento de propuesta por fases. NO se modifica el sitio real.
 - Primero celular (mobile-first); probar en Chrome de computadora y de celular.
 - Paleta basada en su marca (amarillo, naranja, rojo, negro), con más aire y menos saturación.
 - Respetar prefers-reduced-motion; animaciones suaves y cortas.
-- Fotos: usar marcadores de posición o imágenes libres hasta tener las del cliente.
+- Fotos: se usan las del sitio actual como referencia visual temporal, cada una con la leyenda
+  "IMAGEN DE PRUEBA · PRESENTACIÓN VISUAL TEMPORAL" (son externas y propiedad de su titular).
+  Se reemplazan por las autorizadas del cliente en cuanto existan.
 - Textos en español de México, con ortografía revisada.
-- El repositorio en GitHub es público. El sitio es un proyecto propio: no se presenta al
-  cliente ni se despliega como sitio hasta terminarlo.
+- El repositorio en GitHub es público. El prototipo se despliega en Vercel (el despliegue lo
+  hace el usuario) con aviso de "prototipo, no es el sitio oficial" en todas las páginas y
+  sin indexar en buscadores.
 
 ## Trazabilidad
 - Un commit por cambio lógico; una rama por fase; etiqueta al cerrar cada fase.

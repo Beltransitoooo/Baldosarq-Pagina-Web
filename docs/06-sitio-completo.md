@@ -37,8 +37,8 @@ con sus fotos, productos y textos reales, rediseñadas con la línea de las fase
   `prototipo/_fuente/datos/` (productos, formatos y aviso) y un diseño común
   (encabezado, menú, pie, CTA fijo y galería).
 - `herramientas/descargar_imagenes.py` descarga las 210 imágenes del sitio actual y
-  las optimiza a 1600 px y 640 px. Quedan en `prototipo/img/sitio/`, que **no se sube**
-  al repositorio público.
+  las optimiza a 1600 px y 640 px. Quedan en `prototipo/img/sitio/`. (Desde la fase 5
+  se suben al repo con leyenda de imagen de prueba; ver `07-publicacion.md`.)
 
 ## Pruebas (18/12/2026, Chrome con Playwright)
 | Prueba | Resultado |

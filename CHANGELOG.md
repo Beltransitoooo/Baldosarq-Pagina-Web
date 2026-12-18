@@ -1,5 +1,14 @@
 # Changelog
 
+## [Sin publicar]
+### Añadido
+- Fase 5: leyenda "IMAGEN DE PRUEBA · PRESENTACIÓN VISUAL TEMPORAL" en cada foto y aviso de prototipo en todas las páginas.
+- Fase 5: imágenes incluidas en el repo y configuración para Vercel (`vercel.json`, `.vercelignore`, `robots.txt`, `noindex`).
+- Fase 5: visualizador nuevo (piso a escala real pieza por pieza, 3 espacios, color, acabado, colocación, junta, día/noche, comparar, calculadora).
+### Corregido
+- Portada borrosa: las imágenes ya no se amplían y el hero usa una foto de 1500 px.
+- Las etiquetas sobre fotos pasan a la esquina superior para no tapar la leyenda.
+
 ## [v0.4-sitio-completo] — 18/12/2026
 ### Añadido
 - Fase 4: sitio completo de 31 páginas con fotos y textos reales (docs/06-sitio-completo.md).
