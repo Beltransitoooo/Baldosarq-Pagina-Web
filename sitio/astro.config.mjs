@@ -6,6 +6,9 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   // Salida estática: cada página se genera como HTML en el build.
   output: 'static',
+  // Los estilos con alcance se marcan con una clase: así llegan también a la <img> de
+  // Foto.astro cuando una página le pasa `class` (con atributos no llegan).
+  scopedStyleStrategy: 'class',
 
   // URLs limpias con diagonal final: /pisos-y-azulejos/tivoli/
   trailingSlash: 'always',

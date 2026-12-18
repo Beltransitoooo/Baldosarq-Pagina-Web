@@ -42,6 +42,12 @@ picture {
   display: contents;
 }
 
+/* Con display: contents, los <source> generarían cajas propias (p. ej., ocupar celdas de
+   una rejilla). Ocultarlos no afecta la elección de formato del navegador. */
+picture > source {
+  display: none;
+}
+
 img {
   max-width: 100%;
   height: auto;

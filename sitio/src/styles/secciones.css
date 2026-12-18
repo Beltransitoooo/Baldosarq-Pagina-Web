@@ -1,0 +1,280 @@
+/*
+ * Piezas de maquetación que usan varias páginas: secciones, encabezados de sección,
+ * columnas, rejillas, chips, pasos, campos de formulario y texto largo.
+ * Portado sin cambios visuales del prototipo (v0.5-publicacion).
+ * Lo que usa una sola página vive en esa página; lo de un componente, en el componente.
+ */
+
+/* ---------- Títulos y textos ---------- */
+.titulo-pagina {
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+.titulo-seccion {
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.texto-largo {
+  color: var(--gris);
+  margin-bottom: 1rem;
+  max-width: 60ch;
+}
+.nota-destacada {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--rojo);
+  margin: 0.5rem 0 1rem;
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  padding: 3.5rem 0;
+}
+.seccion--crema {
+  background: var(--crema);
+}
+.seccion--oscura {
+  background: var(--tinta);
+  color: var(--blanco);
+}
+.seccion--oscura .antetitulo {
+  color: var(--amarillo);
+}
+.seccion__encabezado {
+  margin-bottom: 2rem;
+  max-width: 62ch;
+}
+.seccion__encabezado h2 {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 800;
+}
+.seccion__encabezado > p:not(.antetitulo) {
+  color: var(--gris);
+  margin-top: 0.75rem;
+}
+.seccion--oscura .seccion__encabezado > p:not(.antetitulo) {
+  color: rgba(255, 255, 255, 0.75);
+}
+.seccion__encabezado--fila {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  max-width: none;
+}
+
+/* ---------- Columnas ---------- */
+.dos-columnas {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+.dos-columnas .boton {
+  margin-top: 0.5rem;
+}
+.dos-fotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ---------- Rejillas ---------- */
+.rejilla-prod {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1rem;
+}
+.galeria-rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.sucursales {
+  display: grid;
+  gap: 1rem;
+}
+
+/* ---------- Chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--linea);
+  background: var(--blanco);
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.chip:hover,
+.chip.activo {
+  border-color: var(--tinta);
+}
+.chip.activo {
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+/* ---------- Pasos (inicio y servicios) ---------- */
+.pasos {
+  display: grid;
+  gap: 1.75rem;
+  margin-bottom: 2.25rem;
+}
+.pasos li {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 1.25rem;
+}
+.pasos--foto li {
+  border-top: 0;
+  padding-top: 0;
+}
+.pasos__foto {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radio);
+  margin-bottom: 1rem;
+  background: #2a2926;
+}
+.pasos__numero {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  margin-bottom: 0.9rem;
+}
+.pasos h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+.pasos p {
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 38ch;
+}
+
+/* ---------- Campos de formulario (filtros, cotizar, visualizador) ---------- */
+.campo {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+.filtros select,
+.campo select,
+.campo input,
+.campo textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--tinta);
+  background: var(--blanco);
+  border: 1.5px solid var(--linea);
+  border-radius: var(--radio-chico);
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  width: 100%;
+}
+.filtros select:focus,
+.campo :is(select, input, textarea):focus {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 0;
+  border-color: var(--tinta);
+}
+.opcional {
+  font-weight: 400;
+  color: var(--gris);
+}
+.campo__error {
+  color: var(--rojo);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.campo__ayuda {
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+.campo [aria-invalid='true'] {
+  border-color: var(--rojo);
+}
+
+/* ---------- Avisos y texto legal ---------- */
+.aviso-info {
+  background: var(--amarillo-suave);
+  border-radius: var(--radio);
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+}
+.aviso-info a {
+  font-weight: 700;
+}
+.prosa {
+  max-width: 72ch;
+}
+.prosa p {
+  margin-bottom: 1rem;
+  color: #3b3935;
+}
+.prosa h2 {
+  font-size: 1.3rem;
+  margin: 2rem 0 0.75rem;
+}
+
+/* ---------- Tableta ---------- */
+@media (min-width: 700px) {
+  .rejilla-prod {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .galeria-rejilla {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .pasos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .pasos--cuatro {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sucursales {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Computadora ---------- */
+@media (min-width: 1060px) {
+  .rejilla-prod {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem 1.25rem;
+  }
+  .pasos--cuatro {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sucursales {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .dos-columnas {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .dos-columnas--invertida > :first-child {
+    order: 2;
+  }
+}
