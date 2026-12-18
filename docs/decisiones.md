@@ -66,3 +66,11 @@
 | 18/12/2026 | Las piezas del visualizador van en `public/` sin procesar. | El canvas las dibuja tal cual a escala real; no necesitan varios tamaños. |
 | 18/12/2026 | `<picture>` con `display: contents`. | Los estilos del prototipo se escribieron para `<img>`; así se conservan sin cambios en rejillas y fotos de fondo. |
 | 18/12/2026 | No se aplica `npm audit fix --force` a 4 avisos moderados de `css-what` (vía `svgo`, dependencia de Astro). | Solo corre al hacer el build, no llega al sitio publicado, y el arreglo forzado bajaría de versión a Astro. Se revisa al actualizar Astro. |
+| 18/12/2026 | Estilos con alcance por clase (`scopedStyleStrategy: 'class'`). | Con la estrategia por atributo, los estilos de una página no llegan al `<img>` que genera `Foto`; por clase, la clase de la página viaja con la prop `class`. |
+| 18/12/2026 | `picture > source { display: none }`. | Con `display: contents`, los `<source>` se volvían celdas de las rejillas y desacomodaban las tarjetas en celular. |
+| 18/12/2026 | Estilos que comparten varias páginas en `secciones.css` (global); el resto, con alcance en cada página o componente. El visualizador lleva su hoja global aparte. | Evita copiar las mismas reglas en cada página; lo exclusivo de una página vive con ella. |
+| 18/12/2026 | `FotoGaleria` recibe `forma` (horizontal 4:3, alta 4:5, vertical 3:4) en lugar de reglas de la página. | La proporción queda declarada donde se usa la foto, sin pelear especificidad con los estilos del componente. |
+| 18/12/2026 | Las cifras de los textos se calculan con los datos; la portada dice "9 catálogos de 6 marcas" (el prototipo decía 7). | Solo 6 marcas tienen catálogo; calcularlas evita que el texto quede viejo. |
+| 18/12/2026 | Se quita el logotipo de Arko de las fotos de Frankfurt Grey y Toreo Antracita. | Era un logotipo, no una foto del producto; en el prototipo se filtraba con una regla aparte. |
+| 18/12/2026 | En Cotizar, "(opcional)" va junto a su etiqueta. | En el prototipo caía en una línea propia por la rejilla del campo; junto a la etiqueta se lee mejor y el formulario es más corto. |
+| 18/12/2026 | La galería usa una versión grande en WebP (`urlGrande`, hasta 1600 px) y se agrega una página 404 propia. | WebP lo abre cualquier navegador actual y pesa menos que el JPG; la 404 ofrece salidas en vez de la página genérica de Vercel. |

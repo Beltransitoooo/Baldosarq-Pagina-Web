@@ -9,7 +9,7 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 | 2. Diseño común | ✅ Hecho | 18/12/2026 |
 | 3. Datos con esquema | ✅ Hecho | 18/12/2026 |
 | 4. Imágenes | ✅ Hecho | 18/12/2026 |
-| 5. Páginas | Pendiente | — |
+| 5. Páginas | ✅ Hecho | 18/12/2026 |
 | 6. Interacción | Pendiente | — |
 | 7. Paridad y pruebas | Pendiente | — |
 | 8. Despliegue | Pendiente | — |
@@ -69,6 +69,26 @@ indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
 - Medido: el primer build procesa las 210 fotos en unos 2 min 15 s; con caché tarda
   unos 10 s. AVIF pesa cerca de la mitad que WebP. Probado en Chrome: las 210 fotos
   cargan en AVIF, con ancho y alto, sin roturas.
+
+**Paso 5, qué quedó:**
+- 31 páginas generadas (más la 404): portada, productos, pisos y azulejos, 19 fichas
+  desde una sola plantilla (`pisos-y-azulejos/[slug].astro`), muebles de baño, grifería,
+  inspiración, visualizador, servicios, catálogos, sucursales, cotizar y aviso de
+  privacidad. Página 404 nueva.
+- Componentes de página: `Migas`, `Cabecera`, `FotoGaleria`, `TarjetaProducto`,
+  `TarjetaSucursal`, `BloqueAsesoria` y `PaginaCategoria` (muebles y grifería comparten
+  plantilla). Reglas de producto en `src/lib/productos.ts`.
+- Estilos compartidos entre páginas en `src/styles/secciones.css`; los propios de cada
+  página, en su archivo. El visualizador lleva su hoja aparte (`visualizador.css`).
+- Las cifras de los textos se calculan con los datos (modelos, catálogos, marcas,
+  ciudades), así que no se desactualizan al agregar contenido.
+- Lo interactivo queda marcado con atributos `data-*` (galería, filtros, formulario,
+  visualizador); el JavaScript se conecta en el paso 6.
+- Probado en Chrome a 1366 y 390 px contra el prototipo (`v0.5-publicacion`): misma
+  altura y mismo diseño en todas las páginas, sin desborde horizontal ni imágenes rotas;
+  2055 enlaces internos y anclas sin ninguna rota. Diferencias esperadas: el listado va
+  en orden alfabético, en Cotizar "(opcional)" queda junto a su etiqueta y el
+  visualizador muestra "Cargando piezas…" hasta el paso 6.
 
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi
