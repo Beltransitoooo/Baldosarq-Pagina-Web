@@ -1,0 +1,26 @@
+---
+/** Botón que abre WhatsApp con un mensaje ya escrito. */
+import Icono from './iconos/Icono.astro';
+import { enlaceWhatsApp } from '../lib/whatsapp';
+
+interface Props {
+  mensaje: string;
+  /** Número en formato internacional sin "+"; por defecto, el de Culiacán. */
+  numero?: string;
+  /** Variante visual de .boton (rojo, claro, amarillo, contorno-oscuro). */
+  variante?: 'rojo' | 'claro' | 'amarillo' | 'contorno-oscuro';
+  grande?: boolean;
+}
+
+const { mensaje, numero, variante = 'rojo', grande = false } = Astro.props;
+---
+
+<a
+  class:list={['boton', `boton--${variante}`, { 'boton--grande': grande }]}
+  href={enlaceWhatsApp(mensaje, numero)}
+  target="_blank"
+  rel="noopener"
+>
+  <Icono nombre="whatsapp" />
+  <slot />
+</a>

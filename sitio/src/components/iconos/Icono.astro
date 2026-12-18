@@ -1,0 +1,14 @@
+---
+/** Icono del sprite (ver SpriteIconos.astro). Es decorativo: el texto o aria-label va en el elemento que lo contiene. */
+export type NombreIcono = 'whatsapp' | 'tel' | 'mapa' | 'descarga' | 'flecha' | 'instagram' | 'facebook';
+
+interface Props {
+  nombre: NombreIcono;
+}
+
+const { nombre } = Astro.props;
+---
+
+<svg class="icono" aria-hidden="true">
+  <use href={`#i-${nombre}`}></use>
+</svg>
