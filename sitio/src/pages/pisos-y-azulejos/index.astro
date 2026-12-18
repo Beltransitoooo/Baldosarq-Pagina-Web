@@ -1,0 +1,261 @@
+---
+import Base from '../../layouts/Base.astro';
+import BloqueAsesoria from '../../components/BloqueAsesoria.astro';
+import BotonWhatsApp from '../../components/BotonWhatsApp.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import FotoGaleria from '../../components/FotoGaleria.astro';
+import Migas from '../../components/Migas.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import { TIPOS_ACABADO } from '../../content.config';
+import { obtenerFormatos, obtenerMarcas, obtenerProductos } from '../../lib/datos';
+import { textoMedida } from '../../lib/formato';
+import { formatoProducto } from '../../lib/productos';
+
+const [productos, formatos, marcas] = await Promise.all([
+  obtenerProductos(),
+  obtenerFormatos(),
+  obtenerMarcas(),
+]);
+
+// Opciones de los filtros: solo los valores que tienen algún modelo.
+const area = (m: { ancho: number; largo: number }) => m.ancho * m.largo;
+const opcionesFormato = [
+  ...new Map(
+    [...productos]
+      .sort((a, b) => area(a.data.medida) - area(b.data.medida))
+      .map((p) => [formatoProducto(p), p]),
+  ).keys(),
+];
+const opcionesApariencia = [...new Set(productos.map((p) => p.data.apariencia))].sort((a, b) =>
+  a.localeCompare(b, 'es'),
+);
+const opcionesAcabado = TIPOS_ACABADO.filter((t) => productos.some((p) => p.data.tiposAcabado.includes(t)));
+
+const lineasPorFormato = formatos.flatMap((f) => f.data.modelos.map((m) => ({ ...m, formato: f })));
+const primerFormato = textoMedida(formatos[0]!.data.medida).replace(' cm', '');
+const ultimoFormato = textoMedida(formatos.at(-1)!.data.medida);
+const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
+  marcas.filter((m) => productos.some((p) => p.data.marca.id === m.id)).map((m) => m.data.nombre),
+);
+---
+
+<Base
+  titulo="Pisos y azulejos"
+  descripcion={`${productos.length} modelos de porcelanato ${nombresMarcas}, y más líneas por formato. Mármol, piedra, cemento y madera.`}
+>
+  <Migas pasos={[{ texto: 'Productos', href: '/productos/' }, { texto: 'Pisos y azulejos' }]} />
+  <Cabecera
+    antetitulo="Pisos y azulejos"
+    titulo="Pisos y azulejos para cada estilo"
+    texto="Porcelanatos de alta calidad, diseños actuales y materiales duraderos para interior y exterior."
+    imagen="ambiente-marmo-royal-black-60x120-1.jpg"
+  >
+    <BotonWhatsApp slot="botones" mensaje="Hola, quiero información sobre pisos y azulejos">
+      Preguntar por WhatsApp
+    </BotonWhatsApp>
+  </Cabecera>
+
+  <section class="seccion" aria-labelledby="t-catalogo">
+    <div class="contenedor">
+      <header class="seccion__encabezado seccion__encabezado--fila">
+        <div>
+          <p class="antetitulo">Catálogo</p>
+          <h2 id="t-catalogo">Modelos en exhibición</h2>
+        </div>
+        <p class="contador" aria-live="polite">
+          <strong data-contador>{productos.length}</strong> modelos
+        </p>
+      </header>
+
+      <form class="filtros" aria-label="Filtrar modelos" data-filtros>
+        <label>
+          Formato
+          <select name="formato">
+            <option value="">Todos</option>
+            {opcionesFormato.map((f) => (
+              <option value={f}>{f}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Apariencia
+          <select name="apariencia">
+            <option value="">Todas</option>
+            {opcionesApariencia.map((a) => (
+              <option value={a}>{a}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Acabado
+          <select name="acabado">
+            <option value="">Todos</option>
+            {opcionesAcabado.map((a) => (
+              <option value={a}>{a}</option>
+            ))}
+          </select>
+        </label>
+        <button type="reset" class="boton boton--contorno-oscuro">
+          Limpiar
+        </button>
+      </form>
+
+      <ul class="rejilla-prod" data-filtrable>
+        {productos.map((p) => (
+          <TarjetaProducto producto={p} />
+        ))}
+      </ul>
+      <p class="sin-resultados" data-sin-resultados hidden>
+        No hay modelos con esa combinación.{' '}
+        <button type="button" class="enlace-boton" data-limpiar>
+          Ver todos
+        </button>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema" aria-labelledby="t-formatos">
+    <div class="contenedor">
+      <header data-aparecer class="seccion__encabezado">
+        <p class="antetitulo">Más opciones</p>
+        <h2 id="t-formatos">Explora por formato</h2>
+        <p>
+          Además de los modelos en exhibición, manejamos {lineasPorFormato.length} líneas más en formatos
+          desde {primerFormato} hasta {ultimoFormato}. Pregunta por disponibilidad en tu sucursal.
+        </p>
+      </header>
+      <ul class="chips" aria-label="Filtrar por formato">
+        <li>
+          <button type="button" class="chip activo" data-filtro-formato="">
+            Todos
+          </button>
+        </li>
+        {formatos.map((f) => (
+          <li>
+            <button type="button" class="chip" data-filtro-formato={f.id}>
+              {textoMedida(f.data.medida).replace(' cm', '')}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <ul class="formatos-rejilla">
+        {lineasPorFormato.map((m) => (
+          <li data-formato={m.formato.id}>
+            <FotoGaleria
+              nombre={m.imagen}
+              titulo={`${m.nombre} · ${textoMedida(m.formato.data.medida)}`}
+              grupo="formatos"
+              sizes="(min-width: 1060px) 20vw, (min-width: 700px) 33vw, 50vw"
+            >
+              <span class="formato__nombre">
+                {m.nombre} <small>{textoMedida(m.formato.data.medida).replace(' cm', '')}</small>
+              </span>
+            </FotoGaleria>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BloqueAsesoria
+    titulo="¿No encuentras lo que buscas?"
+    texto="Tenemos más modelos en tienda y en catálogo. Dinos qué necesitas y te ayudamos a encontrarlo."
+  />
+</Base>
+
+<style>
+  .contador {
+    color: var(--gris);
+  }
+
+  .contador strong {
+    color: var(--tinta);
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+  }
+
+  .filtros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: var(--crema);
+    border-radius: var(--radio);
+  }
+
+  .filtros label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gris);
+  }
+
+  .filtros button {
+    align-self: end;
+  }
+
+  .sin-resultados {
+    padding: 2rem;
+    text-align: center;
+    background: var(--crema);
+    border-radius: var(--radio);
+  }
+
+  .enlace-boton {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--rojo);
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .formatos-rejilla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .formatos-rejilla li[hidden] {
+    display: none;
+  }
+
+  .formato__nombre {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    background: var(--blanco);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .formato__nombre small {
+    font-family: var(--fuente-texto);
+    font-weight: 400;
+    color: var(--gris);
+    margin-left: 0.2rem;
+  }
+
+  @media (min-width: 700px) {
+    .filtros {
+      grid-template-columns: repeat(3, 1fr) auto;
+      align-items: end;
+    }
+
+    .formatos-rejilla {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .formatos-rejilla {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+</style>

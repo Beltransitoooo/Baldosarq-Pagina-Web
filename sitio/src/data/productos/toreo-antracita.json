@@ -17,7 +17,7 @@
   "imagenes": {
     "tarjeta": "toreo.jpg",
     "ambientes": ["ambiente-toreo-antracita-59.6x119.4.jpg"],
-    "otras": ["5-min-2-1.jpg"],
+    "otras": [],
     "textura": "tx-toreo-antracita-59.6x119.4-4-pzas-scaled.jpg"
   },
   "variantes": [
