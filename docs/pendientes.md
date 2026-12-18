@@ -5,3 +5,7 @@
 - [ ] ¿Pueden compartir fotos de producto y de proyectos instalados?
 - [ ] ¿Tienen testimonios de clientes que podamos usar?
 - [ ] Colores exactos de la marca (códigos HEX) y logotipo en alta resolución.
+- [ ] ¿Venden en línea o solo muestran catálogo? (el carrito no funciona; hallazgo 12)
+- [ ] ¿Tienen catálogos más recientes que los de 2022 y 2024?
+- [ ] ¿Cada sucursal tiene su propio WhatsApp, o todo va al número de Costera?
+- [ ] ¿Usan Google Analytics u otra herramienta para medir visitas?

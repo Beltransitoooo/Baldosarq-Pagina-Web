@@ -23,6 +23,7 @@ y documento de propuesta por fases. NO se modifica el sitio real.
 7. Pie con "2024", espacios vacíos y botones del encabezado desalineados.
 8. Lo rescatable: la página "Pisos y azulejos" tiene hero con foto y botón de WhatsApp.
 9. Por confirmar: el teléfono de la sucursal Zapata tiene lada 669 (Mazatlán).
+10. Validado y ampliado el 18/12/2026 (16 hallazgos): ver docs/01-diagnostico.md.
 
 ## Fases de la propuesta
 1. Arreglos rápidos (promo, celular, ortografía, mapas, año).
@@ -37,7 +38,8 @@ y documento de propuesta por fases. NO se modifica el sitio real.
 - Respetar prefers-reduced-motion; animaciones suaves y cortas.
 - Fotos: usar marcadores de posición o imágenes libres hasta tener las del cliente.
 - Textos en español de México, con ortografía revisada.
-- El prototipo es local: no se publica en línea sin autorización del cliente.
+- El repositorio en GitHub es público. El sitio es un proyecto propio: no se presenta al
+  cliente ni se despliega como sitio hasta terminarlo.
 
 ## Trazabilidad
 - Un commit por cambio lógico; una rama por fase; etiqueta al cerrar cada fase.

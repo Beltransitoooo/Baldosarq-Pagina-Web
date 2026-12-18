@@ -22,4 +22,4 @@ DevTools (Cmd+Opt+I) → icono de dispositivo (Cmd+Shift+M).
   `fase-4-cotizacion`. Al cerrar cada una: merge a `main` y etiqueta
   (`v0.1-diagnostico`, `v0.2-portada`, ...), con capturas en `capturas/despues/`.
 
-> El prototipo es local: no se publica en línea sin autorización del cliente.
+> Proyecto propio: no se presenta al cliente ni se despliega como sitio hasta terminarlo.
