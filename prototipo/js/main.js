@@ -173,53 +173,22 @@ $$('[data-filtro-formato]').forEach((chip) => chip.addEventListener('click', () 
   $$('.formatos-rejilla > li').forEach((li) => { li.hidden = !!chip.dataset.filtroFormato && li.dataset.formato !== chip.dataset.filtroFormato; });
 }));
 
-/* ---------- Visualizador con texturas reales ---------- */
-const escena = $('.escena--real');
-if (escena) {
-  const ESCALA = { 1: '240px', 4: '460px', 9: '620px' }; // tamaño aproximado de la composición de piezas
-  const nombre = $('[data-viz-nombre]');
-  const datos = $('[data-viz-datos]');
-  const cotizar = $('[data-viz-cotizar]');
-  const ficha = $('[data-viz-ficha]');
-  const opciones = $$('input[name="piso"]');
-  function aplicarPiso(op) {
-    const cambiar = () => {
-      // URL absoluta: una ruta relativa dentro de una variable CSS se resolvería desde css/.
-      escena.style.setProperty('--textura', `url("${new URL(op.dataset.textura, location.href).href}")`);
-      escena.style.setProperty('--escala', ESCALA[op.dataset.escala] || '460px');
-      nombre.textContent = op.dataset.nombre;
-      datos.textContent = op.dataset.datos;
-      cotizar.href = `cotizar.html?modelo=${op.value}`;
-      ficha.href = `pisos/${op.value}.html`;
-      escena.classList.remove('cambiando');
-    };
-    if (reducirMovimiento) return cambiar();
-    const precarga = new Image();
-    precarga.src = op.dataset.textura;
-    escena.classList.add('cambiando');
-    const listo = () => setTimeout(cambiar, 120);
-    precarga.complete ? listo() : (precarga.onload = precarga.onerror = listo);
-  }
-  opciones.forEach((op) => op.addEventListener('change', () => aplicarPiso(op)));
-  const inicial = new URLSearchParams(location.search).get('modelo');
-  const elegida = opciones.find((op) => op.value === inicial);
-  if (elegida) { elegida.checked = true; aplicarPiso(elegida); elegida.closest('label').scrollIntoView({ block: 'nearest' }); }
-  else if (opciones[0]) aplicarPiso(opciones[0]);
-
-  $$('[data-filtro-viz]').forEach((chip) => chip.addEventListener('click', () => {
-    $$('[data-filtro-viz]').forEach((c) => c.classList.toggle('activo', c === chip));
-    $$('.selector__opcion').forEach((l) => { l.hidden = !!chip.dataset.filtroViz && l.dataset.apariencia !== chip.dataset.filtroViz; });
-  }));
-}
-
 /* ---------- Formulario de cotización → WhatsApp ---------- */
 const form = $('#form-cotizar');
 if (form) {
   const resumen = $('[data-resumen]');
   const merma = $('[data-merma]');
   const modelo = form.elements.modelo;
-  const pre = new URLSearchParams(location.search).get('modelo');
+  // Datos que llegan desde una ficha o desde el visualizador.
+  const params = new URLSearchParams(location.search);
+  const pre = params.get('modelo');
   if (pre && [...modelo.options].some((o) => o.value === pre)) modelo.value = pre;
+  const espacioPre = params.get('espacio');
+  if (espacioPre && [...form.elements.espacio.options].some((o) => o.value === espacioPre)) form.elements.espacio.value = espacioPre;
+  const m2Pre = parseFloat(params.get('m2'));
+  if (m2Pre > 0) form.elements.m2.value = m2Pre.toFixed(2);
+  const nota = params.get('nota');
+  if (nota) form.elements.comentarios.value = nota.slice(0, 500);
 
   function calcular() {
     const largo = parseFloat(form.elements.largo.value);

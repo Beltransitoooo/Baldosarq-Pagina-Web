@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Visualizador de pisos · Baldosarq</title>
-  <meta name="description" content="Prueba los 19 modelos de piso de Baldosarq en una sala virtual.">
+  <meta name="description" content="Prueba los 19 modelos de piso de Baldosarq en una sala, cocina o baño, a escala real.">
   <meta name="theme-color" content="#f5cf3a">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%231c1b19' stroke-width='4'/%3E%3Crect x='15' y='13' width='10' height='12' fill='%23ef6a1f'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +16,9 @@
 <body>
   <!-- Generado por herramientas/construir.py: edita la fuente, no este archivo. -->
   <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="aviso-prototipo" role="note">
+    <p><strong>Prototipo de propuesta de rediseño.</strong> No es el sitio oficial de Baldosarq. Las imágenes son de prueba, externas y propiedad de su titular; se usan solo para presentación visual temporal. <a href="https://baldosarq.com/" target="_blank" rel="noopener">Ir al sitio oficial</a></p>
+  </div>
 
   <div class="promo" hidden data-fin="">
     <p class="contenedor">Promoción vigente — <strong>texto por confirmar con el cliente</strong></p>
@@ -51,129 +55,172 @@
 
   <main id="contenido">
 <nav class="migas" aria-label="Ruta"><ol class="contenedor"><li><a href="index.html">Inicio</a></li><li aria-current="page">Visualizador</li></ol></nav>
-    <section class="seccion seccion--crema visualizador-pagina">
-      <div class="contenedor visualizador">
+    <section class="seccion seccion--crema vz-pagina">
+      <div class="contenedor">
         <header class="seccion__encabezado">
           <p class="antetitulo">Pruébalo</p>
           <h1 class="titulo-pagina">Visualiza tu piso</h1>
-          <p>Elige un modelo y mira cómo cambia la sala. Es una simulación con la textura real de cada piso; en tienda te hacemos el render 3D con tus medidas.</p>
+          <p>Elige el espacio, el modelo y cómo se coloca. El piso se arma pieza por pieza, a escala real, con las fotos de cada modelo. En tienda te hacemos el render 3D con tus medidas.</p>
         </header>
-        <div class="visualizador__cuerpo">
-          <div class="escena-cont">
-            <div class="escena escena--real" aria-live="polite" style="--textura: url('../img/sitio/tx-dolomitti-ivory-60x60-4-pzas-min.jpg')">
-              <div class="escena__muro" aria-hidden="true"><span class="escena__ventana"></span><span class="escena__mueble"></span></div>
-              <div class="escena__piso-marco" aria-hidden="true"><div class="escena__piso"></div></div>
-              <p class="escena__etiqueta"><span data-viz-nombre>Castel Dolomiti Black / Grey / Ivory</span> · <span data-viz-datos>60 × 60 cm · Mate</span></p>
+
+        <div class="vz">
+          <div class="vz__principal">
+            <div class="vz__barra">
+              <fieldset class="vz-ajuste vz-ajuste--barra" data-vz-grupo="vz-espacio">
+                <legend class="visualmente-oculto">Espacio</legend>
+                <div class="segmento">
+                  <label class="segmento__opcion"><input type="radio" name="vz-espacio" value="sala" checked><span>Sala</span></label>
+                  <label class="segmento__opcion"><input type="radio" name="vz-espacio" value="cocina"><span>Cocina</span></label>
+                  <label class="segmento__opcion"><input type="radio" name="vz-espacio" value="bano"><span>Baño</span></label>
+                </div>
+              </fieldset>
+              <div class="vz__herramientas">
+                <button type="button" class="vz-boton" data-vz-luz aria-pressed="false">Noche</button>
+                <button type="button" class="vz-boton" data-vz-comparar aria-pressed="false">Comparar</button>
+                <button type="button" class="vz-boton vz-boton--icono" data-vz-pantalla aria-label="Pantalla completa">⤢</button>
+              </div>
             </div>
-            <div class="visualizador__acciones">
-              <a class="boton boton--rojo" data-viz-cotizar href="cotizar.html?modelo=dolomiti">Cotizar este piso</a>
-              <a class="boton boton--claro" data-viz-ficha href="pisos/dolomiti.html">Ver ficha</a>
+
+            <div class="vz-escena" data-vz-escena>
+              <p class="vz-escena__cargando" data-vz-cargando>Cargando piezas…</p>
+              <noscript><p class="vz-escena__cargando">El visualizador necesita JavaScript.</p></noscript>
             </div>
+            <p class="vz__ayuda" data-vz-ayuda hidden>Comparando: el lado izquierdo es el piso que fijaste; elige otro modelo u opción para el lado derecho y arrastra el divisor.</p>
+
+            <div class="vz__resumen">
+              <div>
+                <p class="vz__modelo" data-vz-nombre aria-live="polite"></p>
+                <p class="vz__datos" data-vz-datos></p>
+              </div>
+              <div class="vz__acciones">
+                <a class="boton boton--rojo" data-vz-cotizar href="cotizar.html">Cotizar con estas opciones</a>
+                <a class="boton boton--claro" data-vz-ficha href="pisos-y-azulejos.html">Ver ficha</a>
+              </div>
+            </div>
+
+            <div class="vz__ajustes">
+              <fieldset class="vz-ajuste" data-vz-grupo="vz-variante" hidden><legend>Color</legend><div class="segmento" data-vz-variantes></div></fieldset>
+              <fieldset class="vz-ajuste" data-vz-grupo="vz-acabado" hidden><legend>Acabado</legend><div class="segmento" data-vz-acabados></div></fieldset>
+              <fieldset class="vz-ajuste" data-vz-grupo="vz-colocacion"><legend>Colocación</legend><div class="segmento"><label class="segmento__opcion"><input type="radio" name="vz-colocacion" value="recta" checked><span>Recta</span></label><label class="segmento__opcion"><input type="radio" name="vz-colocacion" value="1/2"><span>Trabada 1/2</span></label><label class="segmento__opcion"><input type="radio" name="vz-colocacion" value="1/3"><span>Trabada 1/3</span></label></div></fieldset>
+              <fieldset class="vz-ajuste" data-vz-grupo="vz-direccion" data-solo-rectangular><legend>Dirección</legend><div class="segmento"><label class="segmento__opcion"><input type="radio" name="vz-direccion" value="ancho" checked><span>A lo ancho</span></label><label class="segmento__opcion"><input type="radio" name="vz-direccion" value="largo"><span>A lo largo</span></label></div></fieldset>
+              <fieldset class="vz-ajuste" data-vz-grupo="vz-junta"><legend>Junta</legend><div class="segmento"><label class="segmento__opcion"><input type="radio" name="vz-junta" value="gris" checked><span>Gris</span></label><label class="segmento__opcion"><input type="radio" name="vz-junta" value="clara"><span>Clara</span></label><label class="segmento__opcion"><input type="radio" name="vz-junta" value="oscura"><span>Oscura</span></label></div></fieldset>
+            </div>
+
+            <form class="vz-calc" data-vz-calc>
+              <h2 class="vz-calc__titulo">¿Cuántas piezas necesitas?</h2>
+              <div class="vz-calc__campos">
+                <label class="campo"><span>Largo (m)</span><input type="number" name="largo" min="0" step="0.01" inputmode="decimal" placeholder="5"></label>
+                <label class="campo"><span>Ancho (m)</span><input type="number" name="ancho" min="0" step="0.01" inputmode="decimal" placeholder="4"></label>
+              </div>
+              <p class="vz-calc__resultado" data-vz-resultado aria-live="polite">Escribe las medidas de tu espacio.</p>
+            </form>
           </div>
-          <div>
+
+          <aside class="vz__catalogo" aria-label="Modelos de piso">
             <ul class="chips chips--filtro"><li><button type="button" class="chip activo" data-filtro-viz="">Todos</button></li><li><button type="button" class="chip" data-filtro-viz="Blanco Total">Blanco Total</button></li><li><button type="button" class="chip" data-filtro-viz="Cemento">Cemento</button></li><li><button type="button" class="chip" data-filtro-viz="Madera">Madera</button></li><li><button type="button" class="chip" data-filtro-viz="Mármol">Mármol</button></li><li><button type="button" class="chip" data-filtro-viz="Mármol Travertino">Mármol Travertino</button></li><li><button type="button" class="chip" data-filtro-viz="Piedra">Piedra</button></li></ul>
             <fieldset class="selector selector--lista">
               <legend class="visualmente-oculto">Modelo de piso</legend>
-            <label class="selector__opcion" data-apariencia="Piedra">
-              <input type="radio" name="piso" value="dolomiti" data-nombre="Castel Dolomiti Black / Grey / Ivory" data-datos="60 × 60 cm · Mate" data-textura="img/sitio/tx-dolomitti-ivory-60x60-4-pzas-min.jpg" data-escala="4" checked>
-              <img class="selector__muestra" src="img/sitio/mini/dolomiti.jpg" srcset="img/sitio/mini/dolomiti.jpg 640w, img/sitio/dolomiti.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Dolomiti Black / Grey / Ivory</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Mármol">
-              <input type="radio" name="piso" value="brina" data-nombre="Castel Brina Brillo / Satín" data-datos="60 × 60 cm · Brillante / Satín" data-textura="img/sitio/tx-brina-white-60x60-9-pzas.jpg" data-escala="9">
-              <img class="selector__muestra" src="img/sitio/mini/brina.jpg" srcset="img/sitio/mini/brina.jpg 640w, img/sitio/brina.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Brina Brillo / Satín</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Mármol">
-              <input type="radio" name="piso" value="amani" data-nombre="Castel Amani Grey / White" data-datos="60 × 120 cm · Brillante" data-textura="img/sitio/tx-amani-white-60x120-4-pzas.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/amani.jpg" srcset="img/sitio/mini/amani.jpg 640w, img/sitio/amani.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Amani Grey / White</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Mármol">
-              <input type="radio" name="piso" value="carrara-polaris" data-nombre="Castel Carrara Polaris Pulido / Estructurado" data-datos="60 × 120 cm · Brillante / Mate estructurado" data-textura="img/sitio/tx-carrara-polaris-60x120-4-pzas-scaled.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/carrara-polaris.jpg" srcset="img/sitio/mini/carrara-polaris.jpg 640w, img/sitio/carrara-polaris.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Carrara Polaris Pulido / Estructurado</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Mármol">
-              <input type="radio" name="piso" value="diamond-carrara" data-nombre="Castel Diamond Carrara" data-datos="60 × 60 cm · Brillante" data-textura="img/sitio/tx-diamond-carrara-60x60-4-pzas.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/diamon-carrara.jpg" srcset="img/sitio/mini/diamon-carrara.jpg 640w, img/sitio/diamon-carrara.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Diamond Carrara</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Mármol">
-              <input type="radio" name="piso" value="dom-white" data-nombre="Castel Dom White Brillo / Satín" data-datos="60 × 60 cm · Brillante / Satín" data-textura="img/sitio/tx-dom-white-60x60-4-pzas.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/dom-white.jpg" srcset="img/sitio/mini/dom-white.jpg 640w, img/sitio/dom-white.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Dom White Brillo / Satín</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Cemento">
-              <input type="radio" name="piso" value="frankfurt-grey" data-nombre="Arko Frankfurt Grey" data-datos="59.6 × 119.4 cm · Semimate" data-textura="img/sitio/tx-frankfurt-grey-59.6x119.4-4-pzas-1.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/frankfurt.jpg" srcset="img/sitio/mini/frankfurt.jpg 640w, img/sitio/frankfurt.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Frankfurt Grey</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Madera">
-              <input type="radio" name="piso" value="fresno" data-nombre="Castel Fresno Cherry / Gris" data-datos="22.5 × 60 cm · Mate" data-textura="img/sitio/tx-fresno-cherry-22.5x60-espina-de-pescado-scaled.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/fresno.jpg" srcset="img/sitio/mini/fresno.jpg 640w, img/sitio/fresno.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Fresno Cherry / Gris</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Mármol">
-              <input type="radio" name="piso" value="lancelot" data-nombre="Castel Lancelot" data-datos="60 × 120 cm · Mate" data-textura="img/sitio/tx-lancelot-60x120-9-pzas.jpg" data-escala="9">
-              <img class="selector__muestra" src="img/sitio/mini/lancelot-2.jpg" srcset="img/sitio/mini/lancelot-2.jpg 640w, img/sitio/lancelot-2.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Lancelot</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Mármol">
-              <input type="radio" name="piso" value="marmo" data-nombre="Castel Marmo Royal Black / Crema Marfil" data-datos="60 × 120 cm · Brillante" data-textura="img/sitio/tx-marmo-royal-black-60x120-4-pzas.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/marmo.jpg" srcset="img/sitio/mini/marmo.jpg 640w, img/sitio/marmo.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Marmo Royal Black / Crema Marfil</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Piedra">
-              <input type="radio" name="piso" value="myst" data-nombre="Castel Myst Black / Grey" data-datos="60 × 60 cm · Mate" data-textura="img/sitio/tx-myst-black-60x60-4-pzas.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/myst.jpg" srcset="img/sitio/mini/myst.jpg 640w, img/sitio/myst.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Myst Black / Grey</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Piedra">
-              <input type="radio" name="piso" value="northstone" data-nombre="Castel Northstone Gray / Black" data-datos="60 × 120 cm · Brillante" data-textura="img/sitio/tx-northstone-black-60x120-4-pzas.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/northstone.jpg" srcset="img/sitio/mini/northstone.jpg 640w, img/sitio/northstone.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Northstone Gray / Black</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Madera">
-              <input type="radio" name="piso" value="tanger-roble" data-nombre="Castel Tanger Roble" data-datos="22.5 × 60 cm · Mate" data-textura="img/sitio/tx-tanger-roble-22.5x60-lineal-scaled.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/tanger.jpg" srcset="img/sitio/mini/tanger.jpg 640w, img/sitio/tanger.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Tanger Roble</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Blanco Total">
-              <input type="radio" name="piso" value="thassos" data-nombre="Castel Thassos" data-datos="60 × 60 cm · Brillante" data-textura="img/sitio/tx-thassos-60x60-1-pza.jpg" data-escala="1">
-              <img class="selector__muestra" src="img/sitio/mini/thassos.jpg" srcset="img/sitio/mini/thassos.jpg 640w, img/sitio/thassos.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Thassos</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Mármol Travertino">
-              <input type="radio" name="piso" value="tivoli" data-nombre="Castel Tivoli" data-datos="60 × 120 cm · Mate" data-textura="img/sitio/tx-tivoli-mt-60x120-4-pzas-scaled.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/tivoli.jpg" srcset="img/sitio/mini/tivoli.jpg 640w, img/sitio/tivoli.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Tivoli</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Piedra">
-              <input type="radio" name="piso" value="toreo-antracita" data-nombre="Arko Toreo Antracita" data-datos="59.6 × 119.4 cm · Mate" data-textura="img/sitio/tx-toreo-antracita-59.6x119.4-4-pzas-scaled.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/toreo.jpg" srcset="img/sitio/mini/toreo.jpg 640w, img/sitio/toreo.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Toreo Antracita</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Cemento">
-              <input type="radio" name="piso" value="toronto-grey" data-nombre="Castel Toronto Grey" data-datos="60 × 120 cm · Mate" data-textura="img/sitio/tx-toronto-grey-60x120-4-pzas.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/toronto.jpg" srcset="img/sitio/mini/toronto.jpg 640w, img/sitio/toronto.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Toronto Grey</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Piedra">
-              <input type="radio" name="piso" value="volcanic-black" data-nombre="Castel Volcanic Black" data-datos="60 × 120 cm · Mate" data-textura="img/sitio/volcanic-black-60x120-4-pzas.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/volcanic.jpg" srcset="img/sitio/mini/volcanic.jpg 640w, img/sitio/volcanic.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Volcanic Black</span>
-            </label>
-            <label class="selector__opcion" data-apariencia="Cemento">
-              <input type="radio" name="piso" value="voss-grey" data-nombre="Castel Voss Grey" data-datos="60 × 60 cm · Mate" data-textura="img/sitio/tx-voss-grey-60x60-4-pzas.jpg" data-escala="4">
-              <img class="selector__muestra" src="img/sitio/mini/voss.jpg" srcset="img/sitio/mini/voss.jpg 640w, img/sitio/voss.jpg 1600w" sizes="48px" alt="" loading="lazy" decoding="async">
-              <span>Voss Grey</span>
-            </label>
+              <label class="selector__opcion" data-apariencia="Piedra">
+                <input type="radio" name="piso" value="dolomiti" checked>
+                <img class="selector__muestra" src="img/sitio/mini/dolomiti.jpg" srcset="img/sitio/mini/dolomiti.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Dolomiti Black / Grey / Ivory<small>60 × 60 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Mármol">
+                <input type="radio" name="piso" value="brina">
+                <img class="selector__muestra" src="img/sitio/mini/brina.jpg" srcset="img/sitio/mini/brina.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Brina Brillo / Satín<small>60 × 60 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Mármol">
+                <input type="radio" name="piso" value="amani">
+                <img class="selector__muestra" src="img/sitio/mini/amani.jpg" srcset="img/sitio/mini/amani.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Amani Grey / White<small>60 × 120 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Mármol">
+                <input type="radio" name="piso" value="carrara-polaris">
+                <img class="selector__muestra" src="img/sitio/mini/carrara-polaris.jpg" srcset="img/sitio/mini/carrara-polaris.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Carrara Polaris Pulido / Estructurado<small>60 × 120 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Mármol">
+                <input type="radio" name="piso" value="diamond-carrara">
+                <img class="selector__muestra" src="img/sitio/mini/diamon-carrara.jpg" srcset="img/sitio/mini/diamon-carrara.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Diamond Carrara<small>60 × 60 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Mármol">
+                <input type="radio" name="piso" value="dom-white">
+                <img class="selector__muestra" src="img/sitio/mini/dom-white.jpg" srcset="img/sitio/mini/dom-white.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Dom White Brillo / Satín<small>60 × 60 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Cemento">
+                <input type="radio" name="piso" value="frankfurt-grey">
+                <img class="selector__muestra" src="img/sitio/mini/frankfurt.jpg" srcset="img/sitio/mini/frankfurt.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Frankfurt Grey<small>59.6 × 119.4 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Madera">
+                <input type="radio" name="piso" value="fresno">
+                <img class="selector__muestra" src="img/sitio/mini/fresno.jpg" srcset="img/sitio/mini/fresno.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Fresno Cherry / Gris<small>22.5 × 60 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Mármol">
+                <input type="radio" name="piso" value="lancelot">
+                <img class="selector__muestra" src="img/sitio/mini/lancelot-2.jpg" srcset="img/sitio/mini/lancelot-2.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Lancelot<small>60 × 120 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Mármol">
+                <input type="radio" name="piso" value="marmo">
+                <img class="selector__muestra" src="img/sitio/mini/marmo.jpg" srcset="img/sitio/mini/marmo.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Marmo Royal Black / Crema Marfil<small>60 × 120 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Piedra">
+                <input type="radio" name="piso" value="myst">
+                <img class="selector__muestra" src="img/sitio/mini/myst.jpg" srcset="img/sitio/mini/myst.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Myst Black / Grey<small>60 × 60 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Piedra">
+                <input type="radio" name="piso" value="northstone">
+                <img class="selector__muestra" src="img/sitio/mini/northstone.jpg" srcset="img/sitio/mini/northstone.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Northstone Gray / Black<small>60 × 120 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Madera">
+                <input type="radio" name="piso" value="tanger-roble">
+                <img class="selector__muestra" src="img/sitio/mini/tanger.jpg" srcset="img/sitio/mini/tanger.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Tanger Roble<small>22.5 × 60 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Blanco Total">
+                <input type="radio" name="piso" value="thassos">
+                <img class="selector__muestra" src="img/sitio/mini/thassos.jpg" srcset="img/sitio/mini/thassos.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Thassos<small>60 × 60 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Mármol Travertino">
+                <input type="radio" name="piso" value="tivoli">
+                <img class="selector__muestra" src="img/sitio/mini/tivoli.jpg" srcset="img/sitio/mini/tivoli.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Tivoli<small>60 × 120 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Piedra">
+                <input type="radio" name="piso" value="toreo-antracita">
+                <img class="selector__muestra" src="img/sitio/mini/toreo.jpg" srcset="img/sitio/mini/toreo.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Toreo Antracita<small>59.6 × 119.4 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Cemento">
+                <input type="radio" name="piso" value="toronto-grey">
+                <img class="selector__muestra" src="img/sitio/mini/toronto.jpg" srcset="img/sitio/mini/toronto.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Toronto Grey<small>60 × 120 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Piedra">
+                <input type="radio" name="piso" value="volcanic-black">
+                <img class="selector__muestra" src="img/sitio/mini/volcanic.jpg" srcset="img/sitio/mini/volcanic.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Volcanic Black<small>60 × 120 cm</small></span>
+              </label>
+              <label class="selector__opcion" data-apariencia="Cemento">
+                <input type="radio" name="piso" value="voss-grey">
+                <img class="selector__muestra" src="img/sitio/mini/voss.jpg" srcset="img/sitio/mini/voss.jpg 600w" sizes="48px" width="600" height="467" alt="" loading="lazy" decoding="async">
+                <span>Voss Grey<small>60 × 60 cm</small></span>
+              </label>
             </fieldset>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
+    <script type="application/json" id="vz-datos">[{"slug": "dolomiti", "marca": "Castel", "nombre": "Dolomiti Black / Grey / Ivory", "base": "Dolomiti", "formato": "60 × 60 cm", "medida": [60.0, 60.0], "acabados": ["Mate"], "apariencia": "Piedra", "variantes": [{"nombre": "Black", "caras": ["img/visualizador/pza-dolomitti-black-60x60-min.jpg"]}, {"nombre": "Grey", "caras": ["img/visualizador/pza-dolomitti-grey-60x60-min.jpg"]}, {"nombre": "Ivory", "caras": ["img/visualizador/pza-dolomitti-ivory-60x60-min.jpg"]}]}, {"slug": "brina", "marca": "Castel", "nombre": "Brina Brillo / Satín", "base": "Brina", "formato": "60 × 60 cm", "medida": [60.0, 60.0], "acabados": ["Brillante", "Satín"], "apariencia": "Mármol", "variantes": [{"nombre": "White", "caras": ["img/visualizador/pza-1-brina-white-60x60-1.jpg", "img/visualizador/pza-2-brina-white-60x60-2.jpg", "img/visualizador/pza-3-brina-white-60x60-1.jpg", "img/visualizador/pza-4-brina-white-60x60-1.jpg"]}]}, {"slug": "amani", "marca": "Castel", "nombre": "Amani Grey / White", "base": "Amani", "formato": "60 × 120 cm", "medida": [60.0, 120.0], "acabados": ["Brillante"], "apariencia": "Mármol", "variantes": [{"nombre": "Grey", "caras": ["img/visualizador/pza-amani-grey-60x120.jpg"]}, {"nombre": "White", "caras": ["img/visualizador/pza-amani-white-60x120.jpg"]}]}, {"slug": "carrara-polaris", "marca": "Castel", "nombre": "Carrara Polaris Pulido / Estructurado", "base": "Carrara Polaris", "formato": "60 × 120 cm", "medida": [60.0, 120.0], "acabados": ["Brillante", "Mate estructurado"], "apariencia": "Mármol", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-2-carrara-polaris-60x120-1.jpg", "img/visualizador/pza-1-carrara-polaris-60x120.jpg"]}]}, {"slug": "diamond-carrara", "marca": "Castel", "nombre": "Diamond Carrara", "base": "Diamond Carrara", "formato": "60 × 60 cm", "medida": [60.0, 60.0], "acabados": ["Brillante"], "apariencia": "Mármol", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-diamond-carrara-60x60-1.jpg"]}]}, {"slug": "dom-white", "marca": "Castel", "nombre": "Dom White Brillo / Satín", "base": "Dom White", "formato": "60 × 60 cm", "medida": [60.0, 60.0], "acabados": ["Brillante", "Satín"], "apariencia": "Mármol", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-dom-white-60x60-1.jpg"]}]}, {"slug": "frankfurt-grey", "marca": "Arko", "nombre": "Frankfurt Grey", "base": "Frankfurt Grey", "formato": "59.6 × 119.4 cm", "medida": [59.6, 119.4], "acabados": ["Semimate"], "apariencia": "Cemento", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-frankfurt-grey-59.6x119.4-1.jpg"]}]}, {"slug": "fresno", "marca": "Castel", "nombre": "Fresno Cherry / Gris", "base": "Fresno", "formato": "22.5 × 60 cm", "medida": [22.5, 60.0], "acabados": ["Mate"], "apariencia": "Madera", "variantes": [{"nombre": "Cherry", "caras": ["img/visualizador/pza-fresno-cherry-22.5x60.jpg"]}, {"nombre": "Gris", "caras": ["img/visualizador/pza-fresno-gris-22.5x60.jpg"]}]}, {"slug": "lancelot", "marca": "Castel", "nombre": "Lancelot", "base": "Lancelot", "formato": "60 × 120 cm", "medida": [60.0, 120.0], "acabados": ["Mate"], "apariencia": "Mármol", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-lancelot-60x120-1.jpg"]}]}, {"slug": "marmo", "marca": "Castel", "nombre": "Marmo Royal Black / Crema Marfil", "base": "Marmo", "formato": "60 × 120 cm", "medida": [60.0, 120.0], "acabados": ["Brillante"], "apariencia": "Mármol", "variantes": [{"nombre": "Crema Marfil", "caras": ["img/visualizador/pza-marmo-crema-marfil-60x120-1.jpg"]}, {"nombre": "Royal Black", "caras": ["img/visualizador/pza-marmo-royal-black-60x120-1.jpg"]}]}, {"slug": "myst", "marca": "Castel", "nombre": "Myst Black / Grey", "base": "Myst", "formato": "60 × 60 cm", "medida": [60.0, 60.0], "acabados": ["Mate"], "apariencia": "Piedra", "variantes": [{"nombre": "Black", "caras": ["img/visualizador/pza-myst-black-60x60-1.jpg"]}, {"nombre": "Grey", "caras": ["img/visualizador/pza-myst-grey-60x60-1.jpg"]}]}, {"slug": "northstone", "marca": "Castel", "nombre": "Northstone Gray / Black", "base": "Northstone", "formato": "60 × 120 cm", "medida": [60.0, 120.0], "acabados": ["Brillante"], "apariencia": "Piedra", "variantes": [{"nombre": "Black", "caras": ["img/visualizador/pza-northstone-black-60x120-1.jpg"]}, {"nombre": "Gray", "caras": ["img/visualizador/pza-northstone-gray-60x120-1.jpg"]}]}, {"slug": "tanger-roble", "marca": "Castel", "nombre": "Tanger Roble", "base": "Tanger Roble", "formato": "22.5 × 60 cm", "medida": [22.5, 60.0], "acabados": ["Mate"], "apariencia": "Madera", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-tanger-roble-22.5x60.jpg"]}]}, {"slug": "thassos", "marca": "Castel", "nombre": "Thassos", "base": "Thassos", "formato": "60 × 60 cm", "medida": [60.0, 60.0], "acabados": ["Brillante"], "apariencia": "Blanco Total", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/tx-thassos-60x60-1-pza.jpg"]}]}, {"slug": "tivoli", "marca": "Castel", "nombre": "Tivoli", "base": "Tivoli", "formato": "60 × 120 cm", "medida": [60.0, 120.0], "acabados": ["Mate"], "apariencia": "Mármol Travertino", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-1-tivoli-mt-60x120.jpg", "img/visualizador/pza-2-tivoli-mt-60x120.jpg"]}]}, {"slug": "toreo-antracita", "marca": "Arko", "nombre": "Toreo Antracita", "base": "Toreo Antracita", "formato": "59.6 × 119.4 cm", "medida": [59.6, 119.4], "acabados": ["Mate"], "apariencia": "Piedra", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-1-toreo-mt-antracita-59.6x119.4.jpg", "img/visualizador/pza-2-toreo-mt-antracita-59.6x119.4.jpg", "img/visualizador/pza-3-toreo-mt-antracita-59.6x119.4.jpg", "img/visualizador/pza-4-toreo-mt-antracita-59.6x119.4.jpg"]}]}, {"slug": "toronto-grey", "marca": "Castel", "nombre": "Toronto Grey", "base": "Toronto Grey", "formato": "60 × 120 cm", "medida": [60.0, 120.0], "acabados": ["Mate"], "apariencia": "Cemento", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-toronto-grey-60x120-1.jpg"]}]}, {"slug": "volcanic-black", "marca": "Castel", "nombre": "Volcanic Black", "base": "Volcanic Black", "formato": "60 × 120 cm", "medida": [60.0, 120.0], "acabados": ["Mate"], "apariencia": "Piedra", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-volcanic-black-60x120.jpg"]}]}, {"slug": "voss-grey", "marca": "Castel", "nombre": "Voss Grey", "base": "Voss Grey", "formato": "60 × 60 cm", "medida": [60.0, 60.0], "acabados": ["Mate"], "apariencia": "Cemento", "variantes": [{"nombre": "Único", "caras": ["img/visualizador/pza-voss-grey-60x60-1.jpg"]}]}]</script>
 
     <section class="cta-final">
       <div data-aparecer class="contenedor cta-final__caja">
@@ -223,7 +270,7 @@
           <li><a href="cotizar.html">Solicitar cotización</a></li>
         </ul>
       </div>
-      <p class="pie__legal">© <span id="anio">2026</span> Grupo Baldosarq. Todos los derechos reservados. · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></p>
+      <p class="pie__legal">Prototipo de propuesta de rediseño (<span id="anio">2026</span>). No es el sitio oficial de Baldosarq: <a href="https://baldosarq.com/" target="_blank" rel="noopener">baldosarq.com</a>. Marcas, logotipos, textos e imágenes pertenecen a sus titulares y se usan solo como referencia visual temporal. · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></p>
     </div>
   </footer>
 
@@ -256,5 +303,6 @@
     <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.2c0-.8.5-1.2 1.2-1.2H17V2h-2.6C11.6 2 11 4 11 5.6V8H9v3h2v11h3V11h2.6L17 8Z"/></symbol>
   </svg>
   <script src="js/main.js" defer></script>
+  <script src="js/visualizador.js" defer></script>
 </body>
 </html>
