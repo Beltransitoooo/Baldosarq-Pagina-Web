@@ -36,6 +36,12 @@ body:has(.cta-fijo) {
   }
 }
 
+/* <picture> (de Foto.astro) no ocupa caja propia: los estilos del prototipo,
+   escritos para <img>, siguen aplicando igual dentro de rejillas y fondos. */
+picture {
+  display: contents;
+}
+
 img {
   max-width: 100%;
   height: auto;

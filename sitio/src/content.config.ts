@@ -5,19 +5,31 @@
  * (los objetos son estrictos, así se detectan errores de dedo) o una marca no existe,
  * el build falla y dice en qué archivo está el problema.
  *
- * Las imágenes se guardan por ahora como nombre de archivo. En el paso 4 del plan
- * pasan a `src/assets/img/` y se validan con `image()`, que además comprueba que el
- * archivo exista.
+ * Las imágenes se nombran solo por archivo ("tivoli.jpg") y el esquema comprueba que
+ * existan: las fotos en src/assets/img/ y las piezas del visualizador en
+ * public/img/visualizador/. Se prefirió a `image()` de Astro, que obliga a escribir rutas
+ * relativas ("../../assets/img/tivoli.jpg") en cada JSON.
  */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import marcasJson from './data/marcas.json';
 
-/** Nombre de archivo de imagen, sin carpeta: `tivoli.jpg`. */
-const archivoImagen = z
-  .string()
-  .regex(/^[\w.-]+\.(jpe?g|png|webp|avif)$/i, 'Debe ser un nombre de archivo de imagen, sin carpeta');
+/** Nombre de archivo de imagen, sin carpeta, que debe existir en `carpeta` (relativa a sitio/). */
+const archivoEn = (carpeta: string) =>
+  z
+    .string()
+    .regex(/^[\w.-]+\.(jpe?g|png|webp|avif)$/i, 'Debe ser un nombre de archivo de imagen, sin carpeta')
+    .refine((nombre) => existsSync(join(process.cwd(), carpeta, nombre)), {
+      error: (problema) => `No existe ${carpeta}/${String(problema.input)}`,
+    });
+
+/** Foto del sitio, en src/assets/img/ (Astro la optimiza). */
+const foto = archivoEn('src/assets/img');
+/** Cara de pieza del visualizador, en public/img/visualizador/ (se usa tal cual en el canvas). */
+const pieza = archivoEn('public/img/visualizador');
 
 /** Medida de la pieza en centímetros; el lado corto va en `ancho`. */
 const medida = z
@@ -77,18 +89,18 @@ const productos = defineCollection({
     destacado: z.number().int().min(1).max(8).optional(),
     imagenes: z.strictObject({
       /** Foto de la tarjeta en listados. */
-      tarjeta: archivoImagen,
-      ambientes: z.array(archivoImagen),
-      otras: z.array(archivoImagen),
+      tarjeta: foto,
+      ambientes: z.array(foto),
+      otras: z.array(foto),
       /** Textura de varias piezas juntas (efecto al pasar el cursor en el listado). */
-      textura: archivoImagen,
+      textura: foto,
     }),
     /** Variantes de color o diseño; cada una con las caras de pieza que usa el visualizador. */
     variantes: z
       .array(
         z.strictObject({
           nombre: z.string().min(1),
-          piezas: z.array(archivoImagen).min(1),
+          piezas: z.array(pieza).min(1),
         }),
       )
       .min(1),
@@ -106,7 +118,7 @@ const marcas = defineCollection({
   schema: z.strictObject({
     id: z.string(),
     nombre: z.string().min(1),
-    logo: archivoImagen,
+    logo: foto,
     orden,
   }),
 });
@@ -153,7 +165,7 @@ const formatos = defineCollection({
       .array(
         z.strictObject({
           nombre: z.string().min(1),
-          imagen: archivoImagen,
+          imagen: foto,
         }),
       )
       .min(1),

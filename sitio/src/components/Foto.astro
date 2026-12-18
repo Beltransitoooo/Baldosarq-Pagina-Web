@@ -1,0 +1,43 @@
+---
+/**
+ * Foto optimizada: AVIF y WebP en varios anchos, con JPG de respaldo.
+ * Reemplaza a img() del prototipo, que tenía solo dos tamaños hechos a mano.
+ *
+ *   <Foto nombre="tivoli.jpg" alt="Piso Tivoli en una sala" sizes="(min-width: 1060px) 25vw, 50vw" />
+ *
+ * `alt=""` para fotos decorativas. `prioridad` para la foto principal de la página
+ * (se carga primero en lugar de esperar al scroll).
+ */
+import { Picture } from 'astro:assets';
+import { anchosPara, obtenerFoto } from '../lib/imagenes';
+
+interface Props {
+  nombre: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  prioridad?: boolean;
+}
+
+const {
+  nombre,
+  alt,
+  sizes = '(min-width: 1060px) 33vw, 100vw',
+  class: clase,
+  prioridad = false,
+} = Astro.props;
+const foto = await obtenerFoto(nombre);
+---
+
+<Picture
+  src={foto}
+  alt={alt}
+  widths={anchosPara(foto)}
+  sizes={sizes}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  class={clase}
+  loading={prioridad ? 'eager' : 'lazy'}
+  fetchpriority={prioridad ? 'high' : 'auto'}
+  decoding="async"
+/>
