@@ -1,0 +1,44 @@
+[
+  {
+    "id": "costera",
+    "nombre": "Costera",
+    "ciudad": "Culiacán",
+    "direccion": "Calle Zinc (Costerita) S/N, Col. Real de Minas, C.P. 80199, Culiacán, Sin. Entre Urales Norte y Uranio.",
+    "busquedaMapa": "Calle Zinc, Real de Minas, 80199 Culiacán, Sinaloa",
+    "telefono": "6674019987",
+    "whatsapp": "526674019987",
+    "orden": 1
+  },
+  {
+    "id": "sanalona",
+    "nombre": "Sanalona",
+    "ciudad": "Culiacán",
+    "direccion": "Blvd. Francisco I. Madero 3950, San Juan, El Barrio, C.P. 80247, Culiacán, Sin.",
+    "busquedaMapa": "Blvd. Francisco I. Madero 3950, El Barrio, 80247 Culiacán, Sinaloa",
+    "telefono": "6673892763",
+    "whatsapp": "526674019987",
+    "orden": 2
+  },
+  {
+    "id": "zapata",
+    "nombre": "Zapata",
+    "ciudad": "Culiacán",
+    "direccion": "Blvd. Emiliano Zapata 4738, int. 6, Parque Canacintra, Fracc. Palma Dorada, C.P. 80150, Culiacán, Sin.",
+    "busquedaMapa": "Blvd. Emiliano Zapata 4738, Palma Dorada, 80150 Culiacán, Sinaloa",
+    "telefono": "6691543866",
+    "whatsapp": "526674019987",
+    "orden": 3,
+    "porConfirmar": "Confirmar la lada 669 (es de Mazatlán) del teléfono de Zapata."
+  },
+  {
+    "id": "mazatlan",
+    "nombre": "Mazatlán",
+    "ciudad": "Mazatlán",
+    "direccion": "Av. Óscar Pérez Escobosa 2600, int. 4, Col. Valle del Ejido, C.P. 82134, Mazatlán, Sin.",
+    "busquedaMapa": "Av. Óscar Pérez Escobosa 2600, Valle del Ejido, 82134 Mazatlán, Sinaloa",
+    "telefono": "6691391661",
+    "whatsapp": "526691391661",
+    "orden": 4,
+    "porConfirmar": "Dato tomado de páginas ocultas del sitio actual; confirmar que siga abierta."
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "nombre": "Tivoli",
+  "nombreCorto": "Tivoli",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 120
+  },
+  "rectificado": true,
+  "acabado": "Mate",
+  "tiposAcabado": ["Mate"],
+  "apariencia": "Mármol travertino",
+  "color": "Beige",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "destacado": 3,
+  "imagenes": {
+    "tarjeta": "tivoli.jpg",
+    "ambientes": ["ambiente-tivoli-mt-60x120.jpg"],
+    "otras": [],
+    "textura": "tx-tivoli-mt-60x120-4-pzas-scaled.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Único",
+      "piezas": ["pza-1-tivoli-mt-60x120.jpg", "pza-2-tivoli-mt-60x120.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Tivoli-mt-60X120-4pzas.zip"
+  }
+}

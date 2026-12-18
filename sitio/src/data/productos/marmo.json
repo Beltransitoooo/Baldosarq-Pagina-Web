@@ -1,0 +1,37 @@
+{
+  "nombre": "Marmo Royal Black / Crema Marfil",
+  "nombreCorto": "Marmo",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 120
+  },
+  "rectificado": true,
+  "acabado": "Vitrificado pulido",
+  "tiposAcabado": ["Brillante"],
+  "apariencia": "Mármol",
+  "color": "Negro / Marfil",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "destacado": 6,
+  "imagenes": {
+    "tarjeta": "marmo.jpg",
+    "ambientes": ["ambiente-marmo-royal-black-60x120-1.jpg"],
+    "otras": [],
+    "textura": "tx-marmo-royal-black-60x120-4-pzas.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Crema Marfil",
+      "piezas": ["pza-marmo-crema-marfil-60x120-1.jpg"]
+    },
+    {
+      "nombre": "Royal Black",
+      "piezas": ["pza-marmo-royal-black-60x120-1.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Marmo.zip"
+  }
+}

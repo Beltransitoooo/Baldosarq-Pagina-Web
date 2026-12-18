@@ -1,0 +1,74 @@
+[
+  {
+    "id": "castel-2024",
+    "nombre": "Catálogo Castel 2024",
+    "marca": "castel",
+    "pdf": "https://baldosarq.com/wp-content/uploads/2023/10/Catalogo-Castel-2024.pdf",
+    "pesoMb": 24,
+    "orden": 1
+  },
+  {
+    "id": "castel-nacional-2024",
+    "nombre": "Catálogo Castel Nacional 2024",
+    "marca": "castel",
+    "pdf": "https://baldosarq.com/wp-content/uploads/2023/10/Catalogo-Castel-Nacional-2024.pdf",
+    "pesoMb": 6,
+    "orden": 2
+  },
+  {
+    "id": "vitromex-2023",
+    "nombre": "Catálogo Vitromex 2023",
+    "marca": "vitromex",
+    "pdf": "https://baldosarq.com/wp-content/uploads/2023/06/Catalogo-Vitromex-2023.pdf",
+    "pesoMb": 22,
+    "orden": 3
+  },
+  {
+    "id": "armavico-2024",
+    "nombre": "Catálogo Armavico 2024",
+    "marca": "armavico",
+    "pdf": "https://baldosarq.com/wp-content/uploads/2024/09/CATALOGO-ARMAVICO.pdf",
+    "pesoMb": 8,
+    "orden": 4
+  },
+  {
+    "id": "maximus-versace-2024",
+    "nombre": "Catálogo Maximus - Versace 2024",
+    "marca": "maximus-versace",
+    "pdf": "https://baldosarq.com/wp-content/uploads/2023/10/Catalogo-Maximus-Versace-2024.pdf",
+    "pesoMb": 8,
+    "orden": 5
+  },
+  {
+    "id": "kolorines",
+    "nombre": "Catálogo Kolorines",
+    "marca": "kolorines",
+    "pdf": "https://baldosarq.com/wp-content/uploads/2023/04/Catalogo-KOLORINES.pdf",
+    "pesoMb": 11,
+    "orden": 6
+  },
+  {
+    "id": "real-2022",
+    "nombre": "Catálogo Real 2022",
+    "marca": "real",
+    "pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-REAL-2022.pdf",
+    "pesoMb": 11,
+    "orden": 7
+  },
+  {
+    "id": "muebles-lavabos-y-sanitarios-castel",
+    "nombre": "Muebles, lavabos y sanitarios Castel",
+    "marca": "castel",
+    "pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-Muebles-Lavabos-Sanitarios.pdf",
+    "pesoMb": 3,
+    "orden": 8
+  },
+  {
+    "id": "griferia-castel",
+    "nombre": "Grifería Castel",
+    "marca": "castel",
+    "pdf": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-GRIFERIA.pdf",
+    "pesoMb": 4,
+    "orden": 9
+  }
+]

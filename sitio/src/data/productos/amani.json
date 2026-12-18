@@ -1,0 +1,37 @@
+{
+  "nombre": "Amani Grey / White",
+  "nombreCorto": "Amani",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 120
+  },
+  "rectificado": true,
+  "acabado": "Vitrificado pulido",
+  "tiposAcabado": ["Brillante"],
+  "apariencia": "Mármol",
+  "color": "Blanco ostión / Gris",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "destacado": 2,
+  "imagenes": {
+    "tarjeta": "amani.jpg",
+    "ambientes": ["ambiente-amani-white-60x120.jpg"],
+    "otras": [],
+    "textura": "tx-amani-white-60x120-4-pzas.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Grey",
+      "piezas": ["pza-amani-grey-60x120.jpg"]
+    },
+    {
+      "nombre": "White",
+      "piezas": ["pza-amani-white-60x120.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/05/TX-Amani.zip"
+  }
+}

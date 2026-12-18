@@ -1,0 +1,37 @@
+{
+  "nombre": "Brina Brillo / Satín",
+  "nombreCorto": "Brina",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 60
+  },
+  "rectificado": false,
+  "acabado": "Esmaltado brillante / esmaltado satín",
+  "tiposAcabado": ["Brillante", "Satín"],
+  "apariencia": "Mármol",
+  "color": "Blanco",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "imagenes": {
+    "tarjeta": "brina.jpg",
+    "ambientes": ["ambiente-brina-white-satin-60x60-1.jpg"],
+    "otras": [],
+    "textura": "tx-brina-white-60x60-9-pzas.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "White",
+      "piezas": [
+        "pza-1-brina-white-60x60-1.jpg",
+        "pza-2-brina-white-60x60-2.jpg",
+        "pza-3-brina-white-60x60-1.jpg",
+        "pza-4-brina-white-60x60-1.jpg"
+      ]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/05/TX-Brina-white-60x60-9-pzas.zip"
+  }
+}

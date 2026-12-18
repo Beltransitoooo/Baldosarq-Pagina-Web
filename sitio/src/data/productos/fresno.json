@@ -1,0 +1,37 @@
+{
+  "nombre": "Fresno Cherry / Gris",
+  "nombreCorto": "Fresno",
+  "marca": "castel",
+  "medida": {
+    "ancho": 22.5,
+    "largo": 60
+  },
+  "rectificado": false,
+  "acabado": "Mate",
+  "tiposAcabado": ["Mate"],
+  "apariencia": "Madera",
+  "color": "Cherry / Gris",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "destacado": 4,
+  "imagenes": {
+    "tarjeta": "fresno.jpg",
+    "ambientes": ["ambiente-fresno-cherry-22.5x60.jpg", "ambiente-fresno-gris-22.5x60.jpg"],
+    "otras": [],
+    "textura": "tx-fresno-cherry-22.5x60-espina-de-pescado-scaled.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Cherry",
+      "piezas": ["pza-fresno-cherry-22.5x60.jpg"]
+    },
+    {
+      "nombre": "Gris",
+      "piezas": ["pza-fresno-gris-22.5x60.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Fresno-Cherry-y-Gris-1.zip"
+  }
+}

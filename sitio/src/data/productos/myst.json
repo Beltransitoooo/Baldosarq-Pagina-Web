@@ -1,0 +1,36 @@
+{
+  "nombre": "Myst Black / Grey",
+  "nombreCorto": "Myst",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 60
+  },
+  "rectificado": false,
+  "acabado": "Mate",
+  "tiposAcabado": ["Mate"],
+  "apariencia": "Piedra",
+  "color": "Negro / Gris",
+  "superficie": "Relieve o estructurado",
+  "uso": "Piso y muro",
+  "imagenes": {
+    "tarjeta": "myst.jpg",
+    "ambientes": ["ambiente-myst-black-60x60-1.jpg", "ambiente-myst-grey-60x60-1.jpg"],
+    "otras": [],
+    "textura": "tx-myst-black-60x60-4-pzas.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Black",
+      "piezas": ["pza-myst-black-60x60-1.jpg"]
+    },
+    {
+      "nombre": "Grey",
+      "piezas": ["pza-myst-grey-60x60-1.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Myst.zip"
+  }
+}

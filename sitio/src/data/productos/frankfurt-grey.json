@@ -1,0 +1,33 @@
+{
+  "nombre": "Frankfurt Grey",
+  "nombreCorto": "Frankfurt Grey",
+  "marca": "arko",
+  "medida": {
+    "ancho": 59.6,
+    "largo": 119.4
+  },
+  "rectificado": true,
+  "acabado": "Semimate",
+  "tiposAcabado": ["Semimate"],
+  "apariencia": "Cemento",
+  "color": "Gris",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "destacado": 5,
+  "imagenes": {
+    "tarjeta": "frankfurt.jpg",
+    "ambientes": ["ambiente-frankfurt-grey-59.6x119.4.jpg"],
+    "otras": ["5-min-2-1.jpg"],
+    "textura": "tx-frankfurt-grey-59.6x119.4-4-pzas-1.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Único",
+      "piezas": ["pza-frankfurt-grey-59.6x119.4-1.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/04/Catalogo-Arko-2021-2.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Frankfurt-grey.zip"
+  }
+}

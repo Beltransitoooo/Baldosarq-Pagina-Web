@@ -1,0 +1,32 @@
+{
+  "nombre": "Thassos",
+  "nombreCorto": "Thassos",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 60
+  },
+  "rectificado": true,
+  "acabado": "Vitrificado pulido",
+  "tiposAcabado": ["Brillante"],
+  "apariencia": "Blanco total",
+  "color": "Blanco",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "imagenes": {
+    "tarjeta": "thassos.jpg",
+    "ambientes": ["ambiente-thassos-60x60-1.jpg"],
+    "otras": [],
+    "textura": "tx-thassos-60x60-1-pza.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Único",
+      "piezas": ["tx-thassos-60x60-1-pza.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Thassos.zip"
+  }
+}

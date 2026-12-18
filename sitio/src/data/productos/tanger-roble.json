@@ -1,0 +1,32 @@
+{
+  "nombre": "Tanger Roble",
+  "nombreCorto": "Tanger Roble",
+  "marca": "castel",
+  "medida": {
+    "ancho": 22.5,
+    "largo": 60
+  },
+  "rectificado": false,
+  "acabado": "Mate",
+  "tiposAcabado": ["Mate"],
+  "apariencia": "Madera",
+  "color": "Roble",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "imagenes": {
+    "tarjeta": "tanger.jpg",
+    "ambientes": ["ambiente-tanger-roble-22.5x60.jpg"],
+    "otras": ["tanger-roble-22.5x60-espina-de-pescado-scaled.jpg"],
+    "textura": "tx-tanger-roble-22.5x60-lineal-scaled.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Único",
+      "piezas": ["pza-tanger-roble-22.5x60.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Tanger-Roble.zip"
+  }
+}

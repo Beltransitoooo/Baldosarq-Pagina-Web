@@ -1,0 +1,32 @@
+{
+  "nombre": "Lancelot",
+  "nombreCorto": "Lancelot",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 120
+  },
+  "rectificado": true,
+  "acabado": "Mate",
+  "tiposAcabado": ["Mate"],
+  "apariencia": "Mármol",
+  "color": "Blanco",
+  "superficie": "Relieve o estructurado",
+  "uso": "Piso y muro",
+  "imagenes": {
+    "tarjeta": "lancelot-2.jpg",
+    "ambientes": [],
+    "otras": ["lancelot-60x120-1.jpg"],
+    "textura": "tx-lancelot-60x120-9-pzas.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Único",
+      "piezas": ["pza-lancelot-60x120-1.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Lancelot.zip"
+  }
+}
