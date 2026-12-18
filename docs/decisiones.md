@@ -49,3 +49,7 @@
 | 18/12/2026 | URLs con diagonal final (`/pisos-y-azulejos/tivoli/`) y precarga de enlaces al pasar el cursor. | URLs limpias y estables; navegación más rápida sin JavaScript propio. |
 | 18/12/2026 | Se deniega el script de instalación de `fsevents` (npm 11 los bloquea por defecto). | Es un vigilante de archivos opcional de macOS que ya trae su binario; no hace falta ejecutar scripts de terceros. |
 | 18/12/2026 | Los commits no llevan línea de coautoría y los push los hace el usuario. | Pedido del usuario: no aparecer con colaboradores externos en el repo. |
+| 18/12/2026 | Estilos globales solo para tokens y base; cada componente lleva sus estilos y su script en su archivo `.astro`. | Cada pieza se entiende y se cambia en un solo lugar, sin un CSS monolítico. |
+| 18/12/2026 | Menú, contactos y redes en `src/config/sitio.ts`; la sección activa del menú se calcula con la URL. | Una sola fuente de datos; nada se marca a mano en cada página. |
+| 18/12/2026 | Tipografías autoalojadas con Fontsource (subconjunto latino): Urbanist 600/700/800 y Open Sans 400/600/700. | Carga más rápida, sin pedir nada a Google Fonts; el subconjunto latino incluye acentos, ñ, ¿ y ¡. Se quitó Urbanist 500 (no se usaba) y se agregó Open Sans 700 para las negritas. |
+| 18/12/2026 | El acceso fijo a WhatsApp se oculta mientras está a la vista el elemento marcado con `data-cta-referencia`. | Misma regla del prototipo (no repetir botones en pantalla), ahora explícita en lugar de depender de clases de otras secciones. |

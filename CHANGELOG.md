@@ -3,6 +3,7 @@
 ## [Sin publicar]
 ### Añadido
 - Fase 6, paso 1: proyecto base de Astro en `sitio/` (TypeScript estricto, Prettier, script `verificar`, configuración de Vercel sin indexar).
+- Fase 6, paso 2: diseño común (tokens, estilos base, encabezado con menú, pie, aviso de prototipo, acceso fijo a WhatsApp, iconos y tipografías autoalojadas).
 ### Retirado
 - Prototipo estático, generador y configuración de Vercel de la raíz (referencia en `v0.5-publicacion`).
 

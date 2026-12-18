@@ -6,7 +6,7 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 | Paso | Estado | Fecha |
 |---|---|---|
 | 1. Proyecto base | ✅ Hecho | 18/12/2026 |
-| 2. Diseño común | Pendiente | — |
+| 2. Diseño común | ✅ Hecho | 18/12/2026 |
 | 3. Datos con esquema | Pendiente | — |
 | 4. Imágenes | Pendiente | — |
 | 5. Páginas | Pendiente | — |
@@ -20,6 +20,21 @@ Astro), EditorConfig y `.nvmrc` (Node 24); scripts `check`, `format` y `verifica
 estática con URLs limpias y precarga de enlaces; `vercel.json` y `robots.txt` sin
 indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
 `v0.5-publicacion`). `npm run verificar`: sin errores ni advertencias.
+
+**Paso 2, qué quedó:**
+- `src/styles/tokens.css` (paleta, tipografía, medidas y puntos de quiebre documentados) y
+  `src/styles/base.css` (reinicio, utilidades, botones y movimiento reducido), portados
+  del prototipo sin cambios visuales.
+- `src/config/sitio.ts`: identidad, contacto, redes, menú y columnas del pie en un solo
+  lugar; `src/lib/whatsapp.ts` arma los enlaces de WhatsApp.
+- Componentes con sus estilos y su script: `AvisoPrototipo`, `Encabezado` (menú con
+  submenú; marca la sección actual sola), `Pie`, `CtaFijo` (se oculta mientras el
+  elemento `[data-cta-referencia]` está a la vista), `Icono` + `SpriteIconos` y
+  `BotonWhatsApp`.
+- `src/layouts/Base.astro` une todo; tipografías Urbanist y Open Sans servidas por el
+  propio sitio (solo los pesos que se usan).
+- Probado en Chrome a 1366 y 390 px: sin desborde; menú abre, cierra con Esc y devuelve
+  el foco; submenú visible con teclado; tipografías cargadas.
 
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi
