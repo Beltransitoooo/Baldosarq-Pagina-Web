@@ -319,3 +319,189 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* =====================================================================
+   FASE 3 — Interacción
+   Principios: movimiento corto (≤ 500 ms), con desaceleración, una sola vez,
+   y nada se anima si la persona pidió reducir movimiento.
+   ===================================================================== */
+:root {
+  --curva-salida: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Aparecer al hacer scroll ----------
+   Solo se oculta el contenido si JS añadió .anim a <html> (sin JS, todo se ve). */
+.anim [data-aparecer],
+.anim [data-aparecer-grupo] > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s var(--curva-salida), transform .5s var(--curva-salida);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.anim [data-aparecer].visible,
+.anim [data-aparecer-grupo].visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Galería: elementos que la abren ---------- */
+.ambiente, .producto__foto {
+  border: 0; padding: 0; width: 100%; font: inherit; color: inherit; cursor: zoom-in; text-align: left;
+}
+.producto__foto { position: relative; }
+.producto__zoom {
+  position: absolute; top: .6rem; right: .6rem;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,.9); color: var(--tinta); font-weight: 700; font-size: 1.1rem;
+  transition: transform .2s var(--curva-salida);
+}
+.producto__foto:hover .producto__zoom { transform: scale(1.12); }
+.producto__foto .foto, .producto__foto { transition: filter .2s ease; }
+.producto__foto:hover { filter: brightness(1.04); }
+
+/* ---------- Galería: diálogo ---------- */
+.galeria {
+  width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+  margin: 0; padding: 0; border: 0;
+  background: #141412; color: var(--blanco);
+  display: none; flex-direction: column;
+}
+.galeria[open] { display: flex; animation: galeria-entra .22s var(--curva-salida); }
+.galeria::backdrop { background: rgba(20, 20, 18, .85); }
+@keyframes galeria-entra { from { opacity: 0; transform: scale(.97); } }
+
+.galeria__barra { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; position: relative; z-index: 1; }
+.galeria__titulo { font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.1rem; }
+.galeria__contador { margin-left: auto; color: rgba(255,255,255,.65); font-size: .9rem; }
+.galeria__boton {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.12); color: var(--blanco); font-size: 1.3rem; line-height: 1;
+  display: grid; place-items: center; flex: none;
+  transition: background-color .15s ease;
+}
+.galeria__boton:hover { background: rgba(255,255,255,.24); }
+.galeria__lienzo { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; gap: .5rem; padding: 0 .5rem; min-height: 0; }
+.galeria__nav { font-size: 2rem; }
+.galeria__marco {
+  /* La imagen (4:3) cabe a lo ancho y a lo alto de la ventana */
+  width: min(100%, 960px, calc((100dvh - 190px) * 4 / 3));
+  flex: none; border-radius: var(--radio); overflow: hidden; touch-action: pan-y;
+}
+.galeria__imagen {
+  aspect-ratio: 4 / 3; width: 100%;
+  cursor: zoom-in;
+  transition: transform .3s var(--curva-salida);
+}
+.galeria__imagen.zoom { transform: scale(2.2); cursor: zoom-out; }
+.galeria__ayuda { text-align: center; font-size: .82rem; color: rgba(255,255,255,.55); padding: .75rem 1rem 1.25rem; margin: 0; }
+
+@media (max-width: 699px) {
+  .galeria__nav { display: none; } /* en celular se desliza */
+}
+@media (min-width: 980px) {
+  .galeria { width: min(92vw, 1100px); height: auto; max-height: 92dvh; margin: auto; border-radius: calc(var(--radio) * 1.5); }
+  .galeria__marco { width: min(100% - 120px, 960px, calc((92dvh - 190px) * 4 / 3)); }
+}
+
+/* ---------- Visualizador de pisos ---------- */
+.visualizador__cuerpo { display: grid; gap: 1.25rem; }
+
+.escena {
+  position: relative; overflow: hidden; border-radius: var(--radio);
+  aspect-ratio: 4 / 3; background: #efe9df; box-shadow: var(--sombra);
+}
+.escena__muro {
+  position: absolute; inset: 0 0 45% 0;
+  background: linear-gradient(180deg, #f4efe6, #e6ded1);
+}
+.escena__ventana {
+  position: absolute; right: 10%; top: 14%; width: 26%; height: 60%;
+  background: linear-gradient(160deg, #ffffff, #dfe9ee);
+  border: 6px solid #d8cfc2; border-radius: 4px;
+}
+.escena__mueble {
+  position: absolute; left: 9%; bottom: 0; width: 46%; height: 34%;
+  background: linear-gradient(180deg, #8c938b, #737a72);
+  border-radius: 14px 14px 4px 4px;
+  box-shadow: 0 10px 18px rgba(0,0,0,.18);
+}
+.escena__mueble::before { /* respaldo del sillón */
+  content: ""; position: absolute; left: 4%; right: 4%; top: -38%; height: 50%;
+  background: linear-gradient(180deg, #979e96, #848b83); border-radius: 12px 12px 0 0;
+}
+.escena__piso-marco {
+  position: absolute; inset: 55% 0 0 0; overflow: hidden;
+  perspective: 420px; perspective-origin: 50% 0;
+}
+.escena__piso-marco::after { /* luz y profundidad */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.18), transparent 35%, rgba(255,255,255,.08));
+}
+.escena__piso {
+  position: absolute; left: -60%; top: 0; width: 220%; height: 260%;
+  transform-origin: 50% 0; transform: rotateX(68deg);
+  transition: opacity .18s ease;
+}
+.escena.cambiando .escena__piso { opacity: .35; }
+
+/* Cada modelo: color base, vetas aproximadas y tamaño de pieza (60×60 o 60×120). */
+.escena[data-piso="brina"] .escena__piso {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.9) 2px, transparent 2px) 0 0 / 90px 90px,
+    linear-gradient(rgba(255,255,255,.9) 2px, transparent 2px) 0 0 / 90px 90px,
+    repeating-linear-gradient(118deg, transparent 0 46px, rgba(130,120,108,.35) 46px 47.5px, transparent 47.5px 121px),
+    linear-gradient(180deg, #f2efe9, #e3ddd3);
+}
+.escena[data-piso="amani"] .escena__piso {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.55) 2px, transparent 2px) 0 0 / 180px 90px,
+    linear-gradient(rgba(255,255,255,.55) 2px, transparent 2px) 0 0 / 180px 90px,
+    repeating-linear-gradient(100deg, transparent 0 70px, rgba(255,255,255,.18) 70px 72px, transparent 72px 160px),
+    linear-gradient(180deg, #d4cec4, #bdb6aa);
+}
+.escena[data-piso="frankfurt"] .escena__piso {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.35) 2px, transparent 2px) 0 0 / 180px 90px,
+    linear-gradient(rgba(255,255,255,.35) 2px, transparent 2px) 0 0 / 180px 90px,
+    radial-gradient(circle at 30% 40%, rgba(0,0,0,.06), transparent 30%) 0 0 / 180px 180px,
+    linear-gradient(180deg, #b3b2ad, #96958f);
+}
+.escena[data-piso="volcanic"] .escena__piso {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.14) 2px, transparent 2px) 0 0 / 180px 90px,
+    linear-gradient(rgba(255,255,255,.14) 2px, transparent 2px) 0 0 / 180px 90px,
+    linear-gradient(180deg, #34322f, #1f1e1c);
+}
+
+.escena__etiqueta {
+  position: absolute; left: .75rem; bottom: .75rem;
+  background: rgba(255,255,255,.92); padding: .35rem .8rem; border-radius: 999px;
+  font-size: .85rem; font-weight: 600;
+}
+
+.selector { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.selector legend { font-family: var(--fuente-titulos); font-weight: 700; margin-bottom: .6rem; padding: 0; }
+.selector__opcion {
+  position: relative; display: flex; align-items: center; gap: .75rem;
+  padding: .55rem; min-height: 56px; border-radius: var(--radio);
+  background: var(--blanco); border: 2px solid var(--linea); cursor: pointer;
+  font-family: var(--fuente-titulos); font-weight: 700;
+  transition: border-color .15s ease;
+}
+.selector__opcion:hover { border-color: #bdb5a8; }
+.selector__opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.selector__opcion:has(input:checked) { border-color: var(--tinta); }
+.selector__opcion:has(input:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.selector__muestra { width: 40px; height: 40px; border-radius: 6px; flex: none; }
+
+@media (min-width: 980px) {
+  .visualizador__cuerpo { grid-template-columns: 1fr 280px; align-items: start; }
+  .escena { aspect-ratio: 16 / 10; }
+  .selector { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria[open] { animation: none; }
+  .galeria__imagen { transition: none; }
+}

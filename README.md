@@ -9,6 +9,7 @@ sitio actual, prototipo navegable de la nueva portada y propuesta por fases.
 - `docs/02-propuesta.md` — documento que se presenta al cliente.
 - `docs/03-fase-1-arreglos.md` — arreglos rápidos con texto exacto y dónde aplicarlos en Divi.
 - `docs/04-fase-2-portada.md` — estructura de la nueva portada y pendientes.
+- `docs/05-fase-3-interaccion.md` — animaciones, galería con zoom y visualizador de pisos.
 - `docs/decisiones.md` — bitácora de decisiones de diseño.
 - `docs/pendientes.md` — dudas para el cliente.
 - `capturas/antes/` y `capturas/despues/` — capturas con fecha (computadora y celular).

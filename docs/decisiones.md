@@ -19,3 +19,7 @@
 | 18/12/2026 | Franja de promoción que se oculta sola al pasar su fecha de fin. | Evita que se repita el hallazgo 1 (promoción vencida). |
 | 18/12/2026 | Texturas CSS como marcadores de foto; testimonios como espacios marcados "pendiente". | No usar fotos sin autorización ni inventar testimonios. |
 | 18/12/2026 | Destacados con 4 productos reales del catálogo actual. | Datos verificados en el sitio (formato y acabado). |
+| 18/12/2026 | Aparición al hacer scroll: 0.5 s, 16 px, escalonado de 70 ms, una sola vez. | Movimiento corto y discreto que guía la lectura sin distraer ni retrasar. |
+| 18/12/2026 | Sin animaciones con "reducir movimiento" ni sin JS. | Accesibilidad: el contenido nunca depende de la animación para verse. |
+| 18/12/2026 | Galería con `<dialog>` nativo, zoom por toque y deslizar para cambiar. | Accesible de fábrica (foco, Esc) y familiar en celular; sin librerías. |
+| 18/12/2026 | Visualizador de pisos con CSS y 4 modelos reales, marcado como simulación. | Responde a "no visualizar el resultado final" y lleva al render 3D en tienda. |
