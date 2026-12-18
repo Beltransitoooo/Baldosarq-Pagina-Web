@@ -12,6 +12,7 @@ sitio actual, prototipo navegable del sitio completo y propuesta por fases.
 - `docs/05-fase-3-interaccion.md` — animaciones, galería con zoom y visualizador de pisos.
 - `docs/06-sitio-completo.md` — mapa del sitio completo, cotización y cómo se construye.
 - `docs/07-publicacion.md` — imágenes con leyenda, visualizador nuevo y despliegue en Vercel.
+- `docs/08-plan-astro.md` — plan de migración a Astro (sitio nuevo desde cero).
 - `docs/decisiones.md` — bitácora de decisiones de diseño.
 - `docs/pendientes.md` — dudas para el cliente.
 - `capturas/antes/` y `capturas/despues/` — capturas con fecha (computadora y celular).
@@ -57,7 +58,7 @@ El repo ya está listo; el despliegue lo hace quien administra la cuenta de Verc
 ## Flujo de trabajo
 - Un commit por cambio lógico (`diagnostico: ...`, `prototipo: ...`, `docs: ...`).
 - Una rama por fase: `fase-1-arreglos`, `fase-2-portada`, `fase-3-interaccion`,
-  `fase-4-sitio-completo`, `fase-5-publicacion`. Al cerrar cada una: merge a `main` y etiqueta
+  `fase-4-sitio-completo`, `fase-5-publicacion`, `fase-6-astro`. Al cerrar cada una: merge a `main` y etiqueta
   (`v0.1-diagnostico`, `v0.2-portada`, ...), con capturas en `capturas/despues/`.
 
 > Prototipo de propuesta: no es el sitio oficial de Baldosarq (https://baldosarq.com/).

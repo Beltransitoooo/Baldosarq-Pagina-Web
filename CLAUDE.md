@@ -30,9 +30,17 @@ y documento de propuesta por fases. NO se modifica el sitio real.
 2. Rediseño de portada (hero con foto, categorías, ambientes, testimonios, CTA WhatsApp fijo).
 3. Interacción (animaciones al hacer scroll, galerías con zoom, visualizador de pisos opcional).
 4. Sitio completo y captación (todas las páginas con material real; formulario de cotización: m², tipo de espacio, sucursal; catálogos dentro del sitio).
+5. Publicación (imágenes de prueba con leyenda, visualizador a escala real, Vercel).
+6. Migración a Astro: sitio nuevo desde cero en `sitio/` (plan en docs/08-plan-astro.md).
+
+## Enfoque de la propuesta (desde el 18/12/2026)
+- Es un sitio nuevo, independiente del WordPress + Divi actual: no se toca su código.
+- El contenido lo actualiza el desarrollador (sin CMS): datos en archivos del repo.
 
 ## Reglas del prototipo
-- HTML, CSS y JS sin frameworks, para que sea fácil de abrir y luego pasar a Divi.
+- `prototipo/`: HTML, CSS y JS sin frameworks (referencia hasta terminar la migración).
+- `sitio/`: Astro con salida estática; JavaScript solo donde hay interacción; sin React
+  salvo que una función lo justifique.
 - Primero celular (mobile-first); probar en Chrome de computadora y de celular.
 - Paleta basada en su marca (amarillo, naranja, rojo, negro), con más aire y menos saturación.
 - Respetar prefers-reduced-motion; animaciones suaves y cortas.

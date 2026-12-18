@@ -1,0 +1,138 @@
+# Fase 6 — Plan de migración a Astro
+
+Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
+
+## Decisión (18/12/2026)
+- La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi
+  actual. No se toca ni se reutiliza el código del cliente.
+- El contenido lo **actualiza el desarrollador**: no hace falta CMS. Productos, sucursales,
+  catálogos y promociones viven en archivos de datos dentro del repo. Un cambio se publica
+  con un push.
+- Framework: **Astro**, con salida estática y despliegue en Vercel. React no se usa por
+  ahora; se puede agregar en componentes puntuales si algún día hace falta (por ejemplo,
+  una tienda en línea).
+
+**Por qué Astro:**
+- El generador actual (`construir.py` con plantillas y datos JSON) equivale a los
+  componentes y las colecciones de contenido de Astro: la migración es casi directa.
+- Genera HTML estático con muy poco JavaScript: carga rápido y posiciona bien, algo
+  importante porque el cliente paga anuncios que llevan tráfico al sitio.
+- El CSS y el JS actuales (visualizador, galería, filtros, cotización) se reutilizan.
+- Optimiza imágenes en el build (AVIF/WebP y `srcset` automáticos).
+
+## Supuestos (por confirmar con el cliente cuando se presente)
+- No hay venta en línea; la cotización sigue llegando por WhatsApp.
+- Dominio y fecha de lanzamiento por definir. Mientras tanto el sitio sigue con aviso de
+  prototipo y sin indexar.
+- Las imágenes de prueba con leyenda se usan hasta tener las autorizadas.
+
+## Estructura del proyecto
+El proyecto vive en `sitio/`, dentro de este mismo repo, para conservar la historia y
+los documentos. `prototipo/` se queda como referencia hasta terminar la migración.
+
+```
+sitio/
+├── astro.config.mjs
+├── package.json
+├── public/
+│   ├── robots.txt
+│   ├── favicon.svg
+│   └── img/visualizador/        ← piezas que el visualizador carga en el canvas
+└── src/
+    ├── content.config.ts        ← esquemas: el build falla si falta un dato o una imagen
+    ├── data/
+    │   ├── productos/<slug>.json  ← un archivo por modelo (agregar modelo = agregar archivo)
+    │   ├── formatos.json
+    │   ├── sucursales.json
+    │   ├── catalogos.json
+    │   ├── marcas.json
+    │   ├── promo.json            ← promoción con fecha de fin (se oculta sola)
+    │   └── aviso-de-privacidad.md
+    ├── assets/img/              ← fotos con leyenda; Astro genera los tamaños
+    ├── layouts/Base.astro       ← head, aviso de prototipo, encabezado, pie, CTA fijo, galería
+    ├── components/              ← ver tabla de equivalencias
+    ├── pages/                   ← una ruta por página
+    ├── scripts/                 ← menú, aparición, galería, filtros, cotizar, visualizador
+    └── styles/                  ← tokens.css, base.css y estilos por componente
+```
+
+## Equivalencias: del prototipo a Astro
+| Prototipo (`construir.py`) | Astro |
+|---|---|
+| `pagina()` | `layouts/Base.astro` |
+| `menu_html()`, encabezado y pie | `Encabezado.astro`, `Pie.astro`, `AvisoPrototipo.astro`, `CtaFijo.astro` |
+| `img()` + `medidas.json` | `Foto.astro` sobre `<Picture>` de `astro:assets` |
+| `foto_galeria()` + `<dialog>` | `FotoGaleria.astro` + `Galeria.astro` |
+| `tarjeta_producto()` | `TarjetaProducto.astro` |
+| `tarjeta_sucursal()` | `TarjetaSucursal.astro` |
+| `migas()`, `cabecera()`, `bloque_asesoria()`, `boton_wa()`, `icono()` | `Migas`, `Cabecera`, `BloqueAsesoria`, `BotonWhatsApp`, `Icono` |
+| `p_producto()` (19 archivos) | `pages/pisos-y-azulejos/[slug].astro` con `getStaticPaths()` |
+| `datos_visualizador()` + JSON incrustado | Se calcula de la colección de productos en el build |
+| `p_*()` restantes | Una página `.astro` cada una, más `404.astro` |
+| `SUCURSALES`, `CATALOGOS`, `WA_*`, `LOGO_MARCA` | `data/*.json` con esquema |
+| `main.js` | Módulos en `scripts/`, cargados solo en las páginas que los usan |
+| `visualizador.js` | `scripts/visualizador.ts` (misma lógica, con tipos) |
+
+## URLs
+- URLs limpias: `/pisos-y-azulejos/tivoli/` en lugar de `/pisos/tivoli.html`.
+- Si el sitio nuevo sustituye a baldosarq.com, al lanzar se agregan **redirecciones** de
+  las URLs actuales de WordPress (`/producto/tivoli/`, `/catalogos/`, etc.) a las nuevas,
+  para no perder posicionamiento ni romper anuncios activos.
+
+## Pasos
+Cada paso es un commit (o varios) en `fase-6-astro`.
+
+1. **Proyecto base.** Crear `sitio/` con la plantilla mínima de Astro y TypeScript estricto.
+   Ya está instalado Node v24.22.1. Se usa la versión estable de Astro vigente al instalar.
+2. **Diseño común.** Tokens de color y tipografía, layout base, encabezado con menú
+   desplegable, pie, aviso de prototipo, CTA fijo y sprite de iconos. Las fuentes se
+   alojan en el sitio en lugar de cargarse de Google Fonts: es más rápido y no manda datos
+   a terceros.
+3. **Datos con esquema.** Pasar `productos.json` a un archivo por modelo y crear
+   `sucursales`, `catalogos`, `marcas`, `formatos` y `promo`. El build valida campos e
+   imágenes.
+4. **Imágenes.** Mover las fotos con leyenda a `src/assets/img/` y crear `Foto.astro`.
+   `procesar_imagen.swift` se queda solo para estampar la leyenda; los tamaños y formatos
+   los genera Astro. Las piezas del visualizador van en `public/`.
+5. **Páginas**, en este orden: inicio → pisos (listado + 19 fichas) → muebles de baño y
+   grifería → inspiración → visualizador → servicios → catálogos → sucursales → cotizar →
+   aviso de privacidad → 404.
+6. **Interacción.** Portar menú, aparición al hacer scroll, galería, filtros, formulario
+   de cotización y visualizador. Siguen respetando "reducir movimiento".
+7. **Paridad y pruebas.** Comparar cada página contra el prototipo, con capturas
+   "después" en `capturas/despues/`. Pruebas con Playwright: enlaces, desborde a 390 y
+   1366 px, errores de consola, filtros, galería, visualizador y cotización. Objetivo de
+   Lighthouse: 90 o más en rendimiento, accesibilidad y SEO (es un objetivo; se mide al
+   terminar).
+8. **Despliegue.** En Vercel: preset **Astro** y *Root Directory* `sitio`. Cada rama tiene
+   su vista previa. Se mantiene `noindex` hasta el lanzamiento.
+9. **Cierre.** Retirar `prototipo/` y `construir.py` (quedan en la etiqueta
+   `v0.5-publicacion`), actualizar docs y etiquetar `v0.6-astro`.
+
+## Criterios para dar por terminada la fase
+- Las mismas 31 páginas y funciones que el prototipo, más la página 404.
+- `astro check` y el build sin errores.
+- Pruebas de Playwright en verde en celular y computadora.
+- Agregar un modelo de piso solo requiere su archivo de datos y sus imágenes.
+
+## Cómo vas a actualizar el contenido
+| Cambio | Qué se edita |
+|---|---|
+| Agregar o quitar un modelo | `src/data/productos/<slug>.json` + sus fotos |
+| Promoción | `src/data/promo.json` (texto, enlace y fecha de fin) |
+| Sucursal, teléfono o WhatsApp | `src/data/sucursales.json` |
+| Catálogo nuevo | `src/data/catalogos.json` |
+| Textos de una página | La página en `src/pages/` |
+
+Después: `git push` → Vercel publica en uno o dos minutos.
+
+## Decisiones abiertas
+- **¿Mismo repo o repo nuevo?** Recomiendo el mismo, en `sitio/`, para conservar la
+  historia. Uno nuevo y limpio se ve mejor como entregable al cliente.
+- **Medición:** el cliente paga Google Ads y Meta. El sitio nuevo necesitaría sus
+  etiquetas de conversión (por ejemplo, el clic en "Cotizar por WhatsApp"). Para eso hacen
+  falta los accesos del cliente y, con datos personales de por medio, revisar el aviso de
+  privacidad y el consentimiento de cookies.
+- **Respaldo del formulario:** además de WhatsApp, ¿enviar una copia por correo? Requiere
+  un servicio de formularios o una función en Vercel.
+- **Dominio** y fecha de cambio desde WordPress.
