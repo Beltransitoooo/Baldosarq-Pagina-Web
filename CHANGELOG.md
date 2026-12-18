@@ -1,6 +1,6 @@
 # Changelog
 
-## [Sin publicar]
+## [v0.4-sitio-completo] — 18/12/2026
 ### Añadido
 - Fase 4: sitio completo de 31 páginas con fotos y textos reales (docs/06-sitio-completo.md).
 - Fase 4: formulario de cotización por WhatsApp, catálogos dentro del sitio, sucursales con mapa y aviso de privacidad.
