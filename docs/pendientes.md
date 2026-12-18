@@ -9,3 +9,5 @@
 - [ ] ¿Tienen catálogos más recientes que los de 2022 y 2024?
 - [ ] ¿Cada sucursal tiene su propio WhatsApp, o todo va al número de Costera?
 - [ ] ¿Usan Google Analytics u otra herramienta para medir visitas?
+- [ ] ¿Hay alguna promoción vigente para el hero? ¿Hasta qué fecha?
+- [ ] Horarios de cada sucursal y enlace a su ficha de Google Maps, si existe.
