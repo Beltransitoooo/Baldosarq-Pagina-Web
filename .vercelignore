@@ -1,0 +1,7 @@
+# Solo se publica prototipo/ (ver vercel.json). Esto evita subir material de trabajo.
+docs/
+capturas/
+herramientas/
+prototipo/_fuente/
+prototipo/img/sitio/original/
+.playwright-mcp/
