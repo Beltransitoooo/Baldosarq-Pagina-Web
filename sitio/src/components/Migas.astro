@@ -1,0 +1,65 @@
+---
+/**
+ * Migas de pan. "Inicio" se agrega solo; el último paso es la página actual.
+ *   <Migas pasos={[{ texto: 'Productos', href: '/productos/' }, { texto: 'Pisos y azulejos' }]} />
+ */
+interface Paso {
+  texto: string;
+  href?: string;
+}
+
+interface Props {
+  pasos: Paso[];
+}
+
+const pasos: Paso[] = [{ texto: 'Inicio', href: '/' }, ...Astro.props.pasos];
+---
+
+<nav class="migas" aria-label="Ruta">
+  <ol class="contenedor">
+    {pasos.map((paso, i) =>
+      i < pasos.length - 1 && paso.href ? (
+        <li>
+          <a href={paso.href}>{paso.texto}</a>
+        </li>
+      ) : (
+        <li aria-current="page">{paso.texto}</li>
+      ),
+    )}
+  </ol>
+</nav>
+
+<style>
+  .migas {
+    background: var(--crema);
+    border-bottom: 1px solid var(--linea);
+    font-size: 0.85rem;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.6rem 0;
+  }
+
+  li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.35rem;
+    color: var(--gris-claro);
+  }
+
+  a {
+    color: var(--gris);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  [aria-current] {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+</style>

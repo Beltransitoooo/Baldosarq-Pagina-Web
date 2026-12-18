@@ -1,0 +1,102 @@
+---
+/** Tarjeta de sucursal: dirección, llamar y "Cómo llegar"; con mapa opcional. */
+import Icono from './iconos/Icono.astro';
+import type { Sucursal } from '../lib/datos';
+import { enlaceMapa, enlaceMapaIncrustado, enlaceTelefono, textoTelefono } from '../lib/formato';
+
+interface Props {
+  sucursal: Sucursal;
+  mapa?: boolean;
+}
+
+const { sucursal: s, mapa = false } = Astro.props;
+---
+
+<li class="sucursal" id={s.id}>
+  {mapa && (
+    <iframe
+      class="mapa"
+      title={`Mapa de la sucursal ${s.data.nombre}`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      src={enlaceMapaIncrustado(s.data.busquedaMapa)}
+    />
+  )}
+  <div class="cuerpo">
+    <p class="ciudad">{s.data.ciudad}</p>
+    <h3>{s.data.nombre}</h3>
+    <p class="direccion">{s.data.direccion}</p>
+    <div class="acciones">
+      <a class="boton boton--claro" href={enlaceTelefono(s.data.telefono)}>
+        <Icono nombre="tel" />
+        {textoTelefono(s.data.telefono)}
+      </a>
+      <a
+        class="boton boton--contorno-oscuro"
+        href={enlaceMapa(s.data.busquedaMapa)}
+        target="_blank"
+        rel="noopener"
+      >
+        <Icono nombre="mapa" /> Cómo llegar
+      </a>
+    </div>
+  </div>
+</li>
+
+<style>
+  .sucursal {
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-top: 4px solid var(--naranja);
+    border-radius: var(--radio);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cuerpo {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .ciudad {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gris);
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    margin: 0.1rem 0 0.5rem;
+  }
+
+  .direccion {
+    color: var(--gris);
+    font-size: 0.92rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+
+  .mapa {
+    width: 100%;
+    height: 220px;
+    border: 0;
+    display: block;
+    background: var(--crema);
+  }
+
+  @media (min-width: 1060px) {
+    .mapa {
+      height: 280px;
+    }
+  }
+</style>

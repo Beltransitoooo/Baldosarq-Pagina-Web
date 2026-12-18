@@ -49,3 +49,9 @@ export async function obtenerFormatos(): Promise<Formato[]> {
   const area = (f: Formato) => f.data.medida.ancho * f.data.medida.largo;
   return (await getCollection('formatos')).sort((a, b) => area(a) - area(b));
 }
+
+/** "Culiacán y Mazatlán": ciudades con sucursal, sin repetir y en orden. */
+export async function textoCiudades(): Promise<string> {
+  const ciudades = [...new Set((await obtenerSucursales()).map((s) => s.data.ciudad))];
+  return new Intl.ListFormat('es', { type: 'conjunction' }).format(ciudades);
+}

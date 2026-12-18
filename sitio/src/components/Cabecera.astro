@@ -1,0 +1,102 @@
+---
+/**
+ * Cabecera de página interna: antetítulo, título (h1) y texto, con foto de fondo opcional.
+ * Los botones van en el slot "botones". Es la referencia del acceso fijo a WhatsApp:
+ * mientras se ve, el acceso se oculta.
+ */
+import Foto from './Foto.astro';
+
+interface Props {
+  antetitulo: string;
+  titulo: string;
+  texto: string;
+  /** Foto de fondo (nombre de archivo en src/assets/img/). */
+  imagen?: string;
+}
+
+const { antetitulo, titulo, texto, imagen } = Astro.props;
+const conBotones = Astro.slots.has('botones');
+---
+
+<section class:list={['cabecera', { 'cabecera--foto': imagen }]} data-cta-referencia>
+  {imagen && <Foto nombre={imagen} alt="" class="cabecera__foto" sizes="100vw" prioridad />}
+  <div class="contenedor cabecera__contenido">
+    <p class="antetitulo">{antetitulo}</p>
+    <h1>{titulo}</h1>
+    <p class="cabecera__texto">{texto}</p>
+    {conBotones && (
+      <div class="cabecera__botones">
+        <slot name="botones" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .cabecera {
+    position: relative;
+    background: var(--amarillo-suave);
+    padding: 2.5rem 0;
+    overflow: hidden;
+  }
+
+  .cabecera--foto {
+    color: var(--blanco);
+    background: var(--tinta);
+    padding: 4rem 0 3rem;
+    min-height: 320px;
+    display: flex;
+    align-items: end;
+  }
+
+  .cabecera__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cabecera--foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 20, 18, 0.15), rgba(20, 20, 18, 0.75));
+  }
+
+  .cabecera__contenido {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cabecera--foto .antetitulo {
+    color: var(--amarillo);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    font-weight: 800;
+    max-width: 20ch;
+    margin-bottom: 0.75rem;
+  }
+
+  .cabecera__texto {
+    font-size: 1.05rem;
+    max-width: 56ch;
+    opacity: 0.92;
+  }
+
+  .cabecera__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 1060px) {
+    .cabecera--foto {
+      min-height: 420px;
+      padding: 6rem 0 4rem;
+    }
+  }
+</style>

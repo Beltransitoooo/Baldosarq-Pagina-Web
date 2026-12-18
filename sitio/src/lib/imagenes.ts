@@ -6,6 +6,7 @@
  * "IMAGEN DE PRUEBA · PRESENTACIÓN VISUAL TEMPORAL" (ver herramientas/README.md).
  */
 import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 
 // Carga diferida: solo se procesan las fotos que alguna página usa.
 const fotos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/img/*.{jpg,jpeg,png,webp,avif}');
@@ -22,4 +23,10 @@ const ANCHOS = [400, 640, 960, 1280, 1600];
 
 export function anchosPara(foto: ImageMetadata): number[] {
   return [...new Set([...ANCHOS.filter((a) => a < foto.width), Math.min(foto.width, 1600)])];
+}
+
+/** URL de la versión grande (WebP, hasta 1600 px) para la galería con zoom. */
+export async function urlGrande(nombre: string): Promise<string> {
+  const foto = await obtenerFoto(nombre);
+  return (await getImage({ src: foto, width: Math.min(foto.width, 1600), format: 'webp' })).src;
 }

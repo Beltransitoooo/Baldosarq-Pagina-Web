@@ -1,0 +1,65 @@
+---
+/** Cierre de página: invitación a cotizar o escribir por WhatsApp. */
+import BotonWhatsApp from './BotonWhatsApp.astro';
+
+interface Props {
+  titulo?: string;
+  texto?: string;
+}
+
+const {
+  titulo = '¿Necesitas ayuda para elegir?',
+  texto = 'Mándanos las medidas de tu espacio y te ayudamos a cotizar.',
+} = Astro.props;
+---
+
+<section class="cta-final">
+  <div class="contenedor caja" data-aparecer>
+    <h2>{titulo}</h2>
+    <p>{texto}</p>
+    <div class="botones">
+      <a class="boton boton--rojo boton--grande" href="/cotizar/">
+        Solicitar cotización
+      </a>
+      <BotonWhatsApp mensaje="Hola, quiero asesoría para mi proyecto" variante="claro" grande>
+        Escríbenos por WhatsApp
+      </BotonWhatsApp>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-final {
+    padding: 0 0 3.5rem;
+  }
+
+  /* Si la sección anterior es crema, el cierre continúa el mismo fondo. */
+  :global(.seccion--crema) + .cta-final {
+    background: var(--crema);
+  }
+
+  .caja {
+    background: var(--amarillo);
+    border-radius: calc(var(--radio) * 2);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 6vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+    color: #4a4434;
+  }
+
+  .botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+</style>
