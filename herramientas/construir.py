@@ -63,13 +63,23 @@ def wa(texto, numero=WA_CULIACAN):
     return f"https://api.whatsapp.com/send?phone={numero}&amp;text={quote(texto)}"
 
 
+MEDIDAS = json.loads((PROTO / "img" / "sitio" / "medidas.json").read_text(encoding="utf-8")) \
+    if (PROTO / "img" / "sitio" / "medidas.json").exists() else {}
+
+
 def img(nombre, alt, r, cls="", tam="(min-width: 980px) 33vw, 100vw", grande=False, carga="lazy", extra=""):
-    """Imagen con miniatura (640 px) y versión grande (1600 px)."""
+    """Imagen con versión chica (hasta 640 px) y grande (hasta 1600 px), con sus anchos reales.
+
+    Las imágenes nunca se amplían; si la original es chica, el srcset lleva una sola versión.
+    """
     mini = f"{r}img/sitio/mini/{nombre}"
     full = f"{r}img/sitio/{nombre}"
+    w, h = MEDIDAS.get(nombre, (1600, 1600))
+    w_mini = round(w * min(1, 640 / max(w, h)))
     src = full if grande else mini
     c = f' class="{cls}"' if cls else ""
-    return (f'<img{c} src="{src}" srcset="{mini} 640w, {full} 1600w" sizes="{tam}" '
+    srcset = f"{mini} {w_mini}w" + (f", {full} {w}w" if w > w_mini else "")
+    return (f'<img{c} src="{src}" srcset="{srcset}" sizes="{tam}" width="{w}" height="{h}" '
             f'alt="{e(alt)}" loading="{carga}" decoding="async"{extra}>')
 
 
@@ -162,7 +172,7 @@ SPRITE = """
   </svg>"""
 
 
-def pagina(nombre_archivo, titulo, descripcion, cuerpo, activo="", r="", cta_fijo=True):
+def pagina(nombre_archivo, titulo, descripcion, cuerpo, activo="", r="", cta_fijo=True, scripts=()):
     titulo_completo = f"{titulo} · Baldosarq" if titulo else "Pisos y recubrimientos en Culiacán, Sinaloa · Baldosarq"
     cta = f"""
   <div class="cta-fijo" data-cta-fijo>
@@ -177,6 +187,7 @@ def pagina(nombre_archivo, titulo, descripcion, cuerpo, activo="", r="", cta_fij
   <title>{e(titulo_completo)}</title>
   <meta name="description" content="{e(descripcion)}">
   <meta name="theme-color" content="#f5cf3a">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%231c1b19' stroke-width='4'/%3E%3Crect x='15' y='13' width='10' height='12' fill='%23ef6a1f'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +197,9 @@ def pagina(nombre_archivo, titulo, descripcion, cuerpo, activo="", r="", cta_fij
 <body>
   <!-- Generado por herramientas/construir.py: edita la fuente, no este archivo. -->
   <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="aviso-prototipo" role="note">
+    <p><strong>Prototipo de propuesta de rediseño.</strong> No es el sitio oficial de Baldosarq. Las imágenes son de prueba, externas y propiedad de su titular; se usan solo para presentación visual temporal. <a href="https://baldosarq.com/" target="_blank" rel="noopener">Ir al sitio oficial</a></p>
+  </div>
 
   <div class="promo" hidden data-fin="">
     <p class="contenedor">Promoción vigente — <strong>texto por confirmar con el cliente</strong></p>
@@ -252,7 +266,7 @@ def pagina(nombre_archivo, titulo, descripcion, cuerpo, activo="", r="", cta_fij
           <li><a href="{r}cotizar.html">Solicitar cotización</a></li>
         </ul>
       </div>
-      <p class="pie__legal">© <span id="anio">2026</span> Grupo Baldosarq. Todos los derechos reservados. · <a href="{r}aviso-de-privacidad.html">Aviso de privacidad</a></p>
+      <p class="pie__legal">Prototipo de propuesta de rediseño (<span id="anio">2026</span>). No es el sitio oficial de Baldosarq: <a href="https://baldosarq.com/" target="_blank" rel="noopener">baldosarq.com</a>. Marcas, logotipos, textos e imágenes pertenecen a sus titulares y se usan solo como referencia visual temporal. · <a href="{r}aviso-de-privacidad.html">Aviso de privacidad</a></p>
     </div>
   </footer>
 {cta}
@@ -272,7 +286,7 @@ def pagina(nombre_archivo, titulo, descripcion, cuerpo, activo="", r="", cta_fij
   </dialog>
 {SPRITE}
   <script src="{r}js/main.js" defer></script>
-</body>
+{"".join(f'  <script src="{r}{js}" defer></script>\n' for js in scripts)}</body>
 </html>
 """
     destino = PROTO / nombre_archivo
@@ -325,7 +339,7 @@ def p_inicio():
     cuerpo = f"""
     <section class="hero">
       <div class="hero__foto">
-        {img("ambiente-carrara-polaris-pulido-60x120-1.jpg", "Cocina y comedor con piso Carrara Polaris de Castel", r, tam="(min-width: 980px) 50vw, 100vw", grande=True, carga="eager", extra=' fetchpriority="high"')}
+        {img("porcelanato-60x120-marmolizado-carrara-polaris-ambiente.jpg", "Sala y cocina con piso Carrara Polaris de Castel", r, tam="(min-width: 980px) 50vw, 100vw", grande=True, carga="eager", extra=' fetchpriority="high"')}
         <span class="hero__pie">Carrara Polaris · 60 × 120 cm</span>
       </div>
       <div class="contenedor hero__contenido">
@@ -440,6 +454,7 @@ def p_inicio():
         <ul class="marcas__lista" data-aparecer-grupo>
           {''.join(f'<li>{img(f, m, r, tam="160px")}</li>' for m, f in marcas)}
         </ul>
+        <p class="marcas__nota">Logotipos propiedad de cada marca; se muestran solo como referencia visual temporal.</p>
       </div>
     </section>
 
@@ -764,48 +779,128 @@ def p_inspiracion():
     pagina("inspiracion.html", "Inspiración", "Galería de ambientes con pisos Baldosarq: salas, cocinas, recámaras, terrazas y negocios.", cuerpo, activo="inspiracion")
 
 
+def datos_visualizador():
+    """Modelos para el visualizador: medida real, acabados y variantes de color con sus caras."""
+    import re as _re
+    ruido = {"pza", "min", "mt", "1", "2", "3", "4", "scaled", "dolomitti"}
+    modelos = []
+    for p in PRODUCTOS:
+        medida = sorted(float(n) for n in _re.findall(r"\d+(?:\.\d+)?", p["formato"]))[:2]
+        palabras = set(p["slug"].split("-"))
+        grupos = {}
+        for pieza in p["piezas"] or [p["textura_img"]]:
+            fichas = [t for t in pieza[:-4].split("-")
+                      if t not in ruido and t not in palabras and not _re.fullmatch(r"[\d.]+x[\d.]+|\d+|tx|pza", t)]
+            nombre = " ".join(fichas).title() or "Único"
+            grupos.setdefault(nombre, []).append(f"img/visualizador/{pieza}")
+        # Nombre sin la lista de colores o acabados ("Dolomiti Black / Grey / Ivory" → "Dolomiti").
+        base = p["nombre"]
+        if " / " in base:
+            base = base.split(" / ")[0]
+            quitar = next((v for v in grupos if base.lower().endswith(" " + v.lower())), None)
+            base = base[: -len(quitar) - 1] if quitar else base.rsplit(" ", 1)[0]
+        modelos.append({
+            "slug": p["slug"], "marca": p["marca"], "nombre": p["nombre"], "base": base, "formato": p["formato"],
+            "medida": medida, "acabados": [a.strip() for a in p["acabado_corto"].split("/")],
+            "apariencia": p["apariencia"], "variantes": [{"nombre": n, "caras": c} for n, c in grupos.items()],
+        })
+    return modelos
+
+
 def p_visualizador():
     r = ""
     opciones = "".join(f"""
-            <label class="selector__opcion" data-apariencia="{e(p['apariencia'])}">
-              <input type="radio" name="piso" value="{p['slug']}" data-nombre="{e(p['marca'])} {e(p['nombre'])}" data-datos="{e(p['formato'])} · {e(p['acabado_corto'])}" data-textura="{r}img/sitio/{p['textura_img']}" data-escala="{'9' if '9-pzas' in (p['textura_img'] or '') else ('1' if '1-pza' in (p['textura_img'] or '') else '4')}"{' checked' if i == 0 else ''}>
-              {img(p['tarjeta'], '', r, cls='selector__muestra', tam='48px')}
-              <span>{e(p['nombre'])}</span>
-            </label>""" for i, p in enumerate(PRODUCTOS))
+              <label class="selector__opcion" data-apariencia="{e(p['apariencia'])}">
+                <input type="radio" name="piso" value="{p['slug']}"{' checked' if i == 0 else ''}>
+                {img(p['tarjeta'], '', r, cls='selector__muestra', tam='48px')}
+                <span>{e(p['nombre'])}<small>{e(p['formato'])}</small></span>
+              </label>""" for i, p in enumerate(PRODUCTOS))
     aps = sorted({p["apariencia"] for p in PRODUCTOS})
     filtro = "".join(f'<li><button type="button" class="chip" data-filtro-viz="{e(a)}">{e(a)}</button></li>' for a in aps)
-    p0 = PRODUCTOS[0]
+
+    def grupo(nombre, titulo, opciones_grupo, attrs=""):
+        botones = "".join(
+            f'<label class="segmento__opcion"><input type="radio" name="{nombre}" value="{v}"{" checked" if k == 0 else ""}>'
+            f'<span>{t}</span></label>' for k, (v, t) in enumerate(opciones_grupo))
+        return (f'<fieldset class="vz-ajuste" data-vz-grupo="{nombre}"{attrs}><legend>{titulo}</legend>'
+                f'<div class="segmento">{botones}</div></fieldset>')
+
+    datos = json.dumps(datos_visualizador(), ensure_ascii=False)
     cuerpo = migas(r, [("Visualizador", None)]) + f"""
-    <section class="seccion seccion--crema visualizador-pagina">
-      <div class="contenedor visualizador">
+    <section class="seccion seccion--crema vz-pagina">
+      <div class="contenedor">
         <header class="seccion__encabezado">
           <p class="antetitulo">Pruébalo</p>
           <h1 class="titulo-pagina">Visualiza tu piso</h1>
-          <p>Elige un modelo y mira cómo cambia la sala. Es una simulación con la textura real de cada piso; en tienda te hacemos el render 3D con tus medidas.</p>
+          <p>Elige el espacio, el modelo y cómo se coloca. El piso se arma pieza por pieza, a escala real, con las fotos de cada modelo. En tienda te hacemos el render 3D con tus medidas.</p>
         </header>
-        <div class="visualizador__cuerpo">
-          <div class="escena-cont">
-            <div class="escena escena--real" aria-live="polite" style="--textura: url('../img/sitio/{p0['textura_img']}')">
-              <div class="escena__muro" aria-hidden="true"><span class="escena__ventana"></span><span class="escena__mueble"></span></div>
-              <div class="escena__piso-marco" aria-hidden="true"><div class="escena__piso"></div></div>
-              <p class="escena__etiqueta"><span data-viz-nombre>{e(p0['marca'])} {e(p0['nombre'])}</span> · <span data-viz-datos>{e(p0['formato'])} · {e(p0['acabado_corto'])}</span></p>
+
+        <div class="vz">
+          <div class="vz__principal">
+            <div class="vz__barra">
+              <fieldset class="vz-ajuste vz-ajuste--barra" data-vz-grupo="vz-espacio">
+                <legend class="visualmente-oculto">Espacio</legend>
+                <div class="segmento">
+                  <label class="segmento__opcion"><input type="radio" name="vz-espacio" value="sala" checked><span>Sala</span></label>
+                  <label class="segmento__opcion"><input type="radio" name="vz-espacio" value="cocina"><span>Cocina</span></label>
+                  <label class="segmento__opcion"><input type="radio" name="vz-espacio" value="bano"><span>Baño</span></label>
+                </div>
+              </fieldset>
+              <div class="vz__herramientas">
+                <button type="button" class="vz-boton" data-vz-luz aria-pressed="false">Noche</button>
+                <button type="button" class="vz-boton" data-vz-comparar aria-pressed="false">Comparar</button>
+                <button type="button" class="vz-boton vz-boton--icono" data-vz-pantalla aria-label="Pantalla completa">⤢</button>
+              </div>
             </div>
-            <div class="visualizador__acciones">
-              <a class="boton boton--rojo" data-viz-cotizar href="cotizar.html?modelo={p0['slug']}">Cotizar este piso</a>
-              <a class="boton boton--claro" data-viz-ficha href="pisos/{p0['slug']}.html">Ver ficha</a>
+
+            <div class="vz-escena" data-vz-escena>
+              <p class="vz-escena__cargando" data-vz-cargando>Cargando piezas…</p>
+              <noscript><p class="vz-escena__cargando">El visualizador necesita JavaScript.</p></noscript>
             </div>
+            <p class="vz__ayuda" data-vz-ayuda hidden>Comparando: el lado izquierdo es el piso que fijaste; elige otro modelo u opción para el lado derecho y arrastra el divisor.</p>
+
+            <div class="vz__resumen">
+              <div>
+                <p class="vz__modelo" data-vz-nombre aria-live="polite"></p>
+                <p class="vz__datos" data-vz-datos></p>
+              </div>
+              <div class="vz__acciones">
+                <a class="boton boton--rojo" data-vz-cotizar href="cotizar.html">Cotizar con estas opciones</a>
+                <a class="boton boton--claro" data-vz-ficha href="pisos-y-azulejos.html">Ver ficha</a>
+              </div>
+            </div>
+
+            <div class="vz__ajustes">
+              <fieldset class="vz-ajuste" data-vz-grupo="vz-variante" hidden><legend>Color</legend><div class="segmento" data-vz-variantes></div></fieldset>
+              <fieldset class="vz-ajuste" data-vz-grupo="vz-acabado" hidden><legend>Acabado</legend><div class="segmento" data-vz-acabados></div></fieldset>
+              {grupo("vz-colocacion", "Colocación", [("recta", "Recta"), ("1/2", "Trabada 1/2"), ("1/3", "Trabada 1/3")])}
+              {grupo("vz-direccion", "Dirección", [("ancho", "A lo ancho"), ("largo", "A lo largo")], ' data-solo-rectangular')}
+              {grupo("vz-junta", "Junta", [("gris", "Gris"), ("clara", "Clara"), ("oscura", "Oscura")])}
+            </div>
+
+            <form class="vz-calc" data-vz-calc>
+              <h2 class="vz-calc__titulo">¿Cuántas piezas necesitas?</h2>
+              <div class="vz-calc__campos">
+                <label class="campo"><span>Largo (m)</span><input type="number" name="largo" min="0" step="0.01" inputmode="decimal" placeholder="5"></label>
+                <label class="campo"><span>Ancho (m)</span><input type="number" name="ancho" min="0" step="0.01" inputmode="decimal" placeholder="4"></label>
+              </div>
+              <p class="vz-calc__resultado" data-vz-resultado aria-live="polite">Escribe las medidas de tu espacio.</p>
+            </form>
           </div>
-          <div>
+
+          <aside class="vz__catalogo" aria-label="Modelos de piso">
             <ul class="chips chips--filtro"><li><button type="button" class="chip activo" data-filtro-viz="">Todos</button></li>{filtro}</ul>
             <fieldset class="selector selector--lista">
               <legend class="visualmente-oculto">Modelo de piso</legend>{opciones}
             </fieldset>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
+    <script type="application/json" id="vz-datos">{datos}</script>
 {bloque_asesoria(r, "¿Ya elegiste tu piso?", "Te hacemos el render 3D de tu espacio real y la cotización con instalación.")}"""
-    pagina("visualizador.html", "Visualizador de pisos", "Prueba los 19 modelos de piso de Baldosarq en una sala virtual.", cuerpo, activo="visualizador")
+    pagina("visualizador.html", "Visualizador de pisos", "Prueba los 19 modelos de piso de Baldosarq en una sala, cocina o baño, a escala real.",
+           cuerpo, activo="visualizador", scripts=["js/visualizador.js"])
 
 
 def p_servicios():
