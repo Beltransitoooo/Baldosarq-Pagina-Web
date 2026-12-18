@@ -7,6 +7,7 @@ sitio actual, prototipo navegable de la nueva portada y propuesta por fases.
 ## Contenido
 - `docs/01-diagnostico.md` — hallazgos del sitio actual.
 - `docs/02-propuesta.md` — documento que se presenta al cliente.
+- `docs/03-fase-1-arreglos.md` — arreglos rápidos con texto exacto y dónde aplicarlos en Divi.
 - `docs/decisiones.md` — bitácora de decisiones de diseño.
 - `docs/pendientes.md` — dudas para el cliente.
 - `capturas/antes/` y `capturas/despues/` — capturas con fecha (computadora y celular).

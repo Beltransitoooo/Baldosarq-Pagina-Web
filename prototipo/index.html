@@ -3,14 +3,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Baldosarq — Prototipo de portada</title>
+  <title>Pisos y recubrimientos en Culiacán, Sinaloa · Baldosarq</title>
+  <meta name="description" content="Pisos de porcelanato, muebles de baño y grifería a precio de fábrica en Culiacán. Asesoría, diseño e instalación en 3 sucursales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <!-- Fase 1: misma estructura que la portada actual, con los arreglos de docs/03-fase-1-arreglos.md -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="index.html" aria-label="Baldosarq, inicio">
+        <span class="marca__icono" aria-hidden="true"></span>
+        <span class="marca__texto">Baldosarq <small>Saldos de pisos y azulejos</small></span>
+      </a>
+
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="visualmente-oculto">Abrir menú</span>
+        <span class="menu-boton__barras" aria-hidden="true"></span>
+      </button>
+
+      <nav id="menu" class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="#">Productos</a></li>
+          <li><a href="#">Catálogos</a></li>
+          <li><a href="#">Servicios</a></li>
+        </ul>
+        <div class="menu__acciones">
+          <a class="boton boton--rojo" href="tel:+526674019987">Llámanos</a>
+          <a class="boton boton--oscuro" href="#">Ver catálogo de ofertas</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <h1>Baldosarq</h1>
-    <p>Prototipo de portada (en construcción).</p>
+    <section class="hero">
+      <div class="contenedor hero__rejilla">
+        <div class="hero__texto">
+          <p class="hero__antetitulo">¡De la fábrica a tu obra!</p>
+          <h1>Precios de fábrica en pisos y recubrimientos</h1>
+          <p>Porcelanatos de alta calidad, muebles de baño y grifería en Culiacán, con asesoría para elegir lo que mejor va con tu espacio.</p>
+          <div class="hero__botones">
+            <a class="boton boton--rojo" href="https://api.whatsapp.com/send?phone=526674019987&amp;text=Hola%2C%20quiero%20cotizar%20pisos" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+            <a class="boton boton--claro" href="#">Ver productos</a>
+          </div>
+        </div>
+        <div class="hero__imagen marcador" role="img" aria-label="Espacio para foto de ambiente con piso instalado">
+          <span>Foto de ambiente<br><small>pendiente de autorización del cliente</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion porque">
+      <div class="contenedor">
+        <h2>¿Por qué elegir Baldosarq?</h2>
+        <p class="seccion__intro">Somos una empresa que brinda un servicio integral en pisos y recubrimientos. Sabemos que elegir los productos adecuados para tu hogar, oficina o negocio no es sencillo. Estos son los principales retos al buscar pisos y recubrimientos:</p>
+
+        <div class="acordeon">
+          <details open>
+            <summary>Amplia variedad de opciones</summary>
+            <p>La variedad de opciones en el mercado puede resultar abrumadora para quien no conoce los productos, y llevar a decisiones que no satisfacen sus necesidades a largo plazo.</p>
+          </details>
+          <details>
+            <summary>Imaginar el resultado final</summary>
+            <p>Es difícil imaginar cómo lucirá un piso o recubrimiento en el espacio donde se va a colocar. Esto puede llevar a elegir algo que no cumpla con lo que esperabas.</p>
+          </details>
+          <details>
+            <summary>Costos y presupuestos</summary>
+            <p>El costo de los pisos y recubrimientos varía según el tamaño y el presupuesto de cada proyecto, y el precio no siempre refleja la calidad del material.</p>
+          </details>
+          <details>
+            <summary>El proceso de instalación</summary>
+            <p>La instalación de pisos y recubrimientos puede ser compleja y tardada si no se cuenta con la ayuda de verdaderos profesionales.</p>
+          </details>
+          <details>
+            <summary>Mantenimiento</summary>
+            <p>Algunos materiales requieren mantenimiento especializado, que puede ser costoso y tardado. Por eso es importante recibir asesoría antes de comprar.</p>
+          </details>
+          <details>
+            <summary>La durabilidad</summary>
+            <p>La durabilidad varía mucho entre materiales. Conviene elegir uno adecuado para el uso que tendrá y pensar en el largo plazo antes de comprar.</p>
+          </details>
+        </div>
+
+        <div class="pilares">
+          <article>
+            <h3>Proveemos soluciones</h3>
+            <p>Te damos asesoría personalizada, basada en nuestra experiencia y conocimiento del mercado, para que elijas los productos que mejor se ajusten a tu espacio, necesidades y presupuesto.</p>
+          </article>
+          <article>
+            <h3>Creamos proyectos</h3>
+            <p>Transforma tu espacio con proyectos personalizados de pisos y recubrimientos. Nuestros expertos te ayudarán a crear un ambiente funcional y atractivo que refleje tu estilo.</p>
+          </article>
+          <article>
+            <h3>Distribuimos materiales</h3>
+            <p>Combinaciones únicas para pisos, paredes, baños y cocinas. Colores, texturas, interiores o exteriores: tenemos productos para cada ambiente.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion sucursales" aria-labelledby="titulo-sucursales">
+      <div class="contenedor">
+        <h2 id="titulo-sucursales">Sucursales en Culiacán</h2>
+        <ul class="sucursales__lista">
+          <li class="sucursal">
+            <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Zinc%20Col.%20Real%20de%20Minas%2080199%20Culiac%C3%A1n%20Sinaloa" target="_blank" rel="noopener">Sucursal Costera</a></h3>
+            <p>Calle Zinc (Costerita) S/N, Col. Real de Minas, C.P. 80199, Culiacán, Sin. Entre Urales Norte y Uranio.</p>
+            <div class="sucursal__acciones">
+              <a class="boton boton--claro" href="tel:+526674019987">667 401 9987</a>
+              <a class="boton boton--contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Zinc%20Col.%20Real%20de%20Minas%2080199%20Culiac%C3%A1n%20Sinaloa" target="_blank" rel="noopener">Cómo llegar</a>
+            </div>
+          </li>
+          <li class="sucursal">
+            <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Blvd.%20Francisco%20I.%20Madero%203950%20El%20Barrio%2080247%20Culiac%C3%A1n%20Sinaloa" target="_blank" rel="noopener">Sucursal Sanalona</a></h3>
+            <p>Blvd. Francisco I. Madero 3950, San Juan, El Barrio, C.P. 80247, Culiacán, Sin.</p>
+            <div class="sucursal__acciones">
+              <a class="boton boton--claro" href="tel:+526673892763">667 389 2763</a>
+              <a class="boton boton--contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Blvd.%20Francisco%20I.%20Madero%203950%20El%20Barrio%2080247%20Culiac%C3%A1n%20Sinaloa" target="_blank" rel="noopener">Cómo llegar</a>
+            </div>
+          </li>
+          <li class="sucursal">
+            <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Blvd.%20Emiliano%20Zapata%204738%20Palma%20Dorada%2080150%20Culiac%C3%A1n%20Sinaloa" target="_blank" rel="noopener">Sucursal Zapata</a></h3>
+            <p>Blvd. Emiliano Zapata 4738, int. 6, Parque Canacintra, Fracc. Palma Dorada, C.P. 80150, Culiacán, Sin.</p>
+            <div class="sucursal__acciones">
+              <!-- Pendiente: confirmar lada 669 con el cliente (docs/pendientes.md) -->
+              <a class="boton boton--claro" href="tel:+526691543866">669 154 3866</a>
+              <a class="boton boton--contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Blvd.%20Emiliano%20Zapata%204738%20Palma%20Dorada%2080150%20Culiac%C3%A1n%20Sinaloa" target="_blank" rel="noopener">Cómo llegar</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© <span id="anio">2026</span> Baldosarq. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-flotante" href="https://api.whatsapp.com/send?phone=526674019987&amp;text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20productos" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+  </a>
+
   <script src="js/main.js" defer></script>
 </body>
 </html>
