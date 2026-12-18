@@ -2,6 +2,25 @@
 
 Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 
+## Avance
+| Paso | Estado | Fecha |
+|---|---|---|
+| 1. Proyecto base | ✅ Hecho | 18/12/2026 |
+| 2. Diseño común | Pendiente | — |
+| 3. Datos con esquema | Pendiente | — |
+| 4. Imágenes | Pendiente | — |
+| 5. Páginas | Pendiente | — |
+| 6. Interacción | Pendiente | — |
+| 7. Paridad y pruebas | Pendiente | — |
+| 8. Despliegue | Pendiente | — |
+| 9. Cierre | Pendiente | — |
+
+**Paso 1, qué quedó:** Astro 7.5.2 con TypeScript estricto; Prettier (con soporte de
+Astro), EditorConfig y `.nvmrc` (Node 24); scripts `check`, `format` y `verificar`; salida
+estática con URLs limpias y precarga de enlaces; `vercel.json` y `robots.txt` sin
+indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
+`v0.5-publicacion`). `npm run verificar`: sin errores ni advertencias.
+
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi
   actual. No se toca ni se reutiliza el código del cliente.
@@ -28,7 +47,8 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 
 ## Estructura del proyecto
 El proyecto vive en `sitio/`, dentro de este mismo repo, para conservar la historia y
-los documentos. `prototipo/` se queda como referencia hasta terminar la migración.
+los documentos. El prototipo anterior se retiró del árbol y se consulta en la etiqueta
+`v0.5-publicacion` (`git show v0.5-publicacion:prototipo/css/estilos.css`).
 
 ```
 sitio/
@@ -106,8 +126,8 @@ Cada paso es un commit (o varios) en `fase-6-astro`.
    terminar).
 8. **Despliegue.** En Vercel: preset **Astro** y *Root Directory* `sitio`. Cada rama tiene
    su vista previa. Se mantiene `noindex` hasta el lanzamiento.
-9. **Cierre.** Retirar `prototipo/` y `construir.py` (quedan en la etiqueta
-   `v0.5-publicacion`), actualizar docs y etiquetar `v0.6-astro`.
+9. **Cierre.** Actualizar docs, capturas y etiquetar `v0.6-astro`. (El prototipo y
+   `construir.py` ya se retiraron en el paso 1; quedan en la etiqueta `v0.5-publicacion`.)
 
 ## Criterios para dar por terminada la fase
 - Las mismas 31 páginas y funciones que el prototipo, más la página 404.

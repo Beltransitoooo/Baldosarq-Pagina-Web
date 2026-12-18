@@ -1,5 +1,11 @@
 # Changelog
 
+## [Sin publicar]
+### Añadido
+- Fase 6, paso 1: proyecto base de Astro en `sitio/` (TypeScript estricto, Prettier, script `verificar`, configuración de Vercel sin indexar).
+### Retirado
+- Prototipo estático, generador y configuración de Vercel de la raíz (referencia en `v0.5-publicacion`).
+
 ## [v0.5-publicacion] — 18/12/2026
 ### Añadido
 - Fase 5: leyenda "IMAGEN DE PRUEBA · PRESENTACIÓN VISUAL TEMPORAL" en cada foto y aviso de prototipo en todas las páginas.

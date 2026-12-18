@@ -2,7 +2,7 @@
 
 ## Objetivo
 Preparar una propuesta para Baldosarq (pisos y recubrimientos, Culiacán, Sin.)
-con: diagnóstico del sitio actual, prototipo navegable de la nueva portada
+con: diagnóstico del sitio actual, sitio nuevo hecho desde cero en Astro
 y documento de propuesta por fases. NO se modifica el sitio real.
 
 ## Sitio actual (revisado el 18/12/2026)
@@ -37,10 +37,10 @@ y documento de propuesta por fases. NO se modifica el sitio real.
 - Es un sitio nuevo, independiente del WordPress + Divi actual: no se toca su código.
 - El contenido lo actualiza el desarrollador (sin CMS): datos en archivos del repo.
 
-## Reglas del prototipo
-- `prototipo/`: HTML, CSS y JS sin frameworks (referencia hasta terminar la migración).
+## Reglas del sitio
 - `sitio/`: Astro con salida estática; JavaScript solo donde hay interacción; sin React
-  salvo que una función lo justifique.
+  salvo que una función lo justifique. Conservar el diseño del prototipo (etiqueta
+  `v0.5-publicacion`). Correr `npm run verificar` antes de cada commit.
 - Primero celular (mobile-first); probar en Chrome de computadora y de celular.
 - Paleta basada en su marca (amarillo, naranja, rojo, negro), con más aire y menos saturación.
 - Respetar prefers-reduced-motion; animaciones suaves y cortas.
@@ -48,9 +48,10 @@ y documento de propuesta por fases. NO se modifica el sitio real.
   "IMAGEN DE PRUEBA · PRESENTACIÓN VISUAL TEMPORAL" (son externas y propiedad de su titular).
   Se reemplazan por las autorizadas del cliente en cuanto existan.
 - Textos en español de México, con ortografía revisada.
-- El repositorio en GitHub es público. El prototipo se despliega en Vercel (el despliegue lo
+- El repositorio en GitHub es público. El sitio se despliega en Vercel (el despliegue lo
   hace el usuario) con aviso de "prototipo, no es el sitio oficial" en todas las páginas y
   sin indexar en buscadores.
+- Commits sin línea "Co-Authored-By"; los push los hace el usuario.
 
 ## Trazabilidad
 - Un commit por cambio lógico; una rama por fase; etiqueta al cerrar cada fase.
