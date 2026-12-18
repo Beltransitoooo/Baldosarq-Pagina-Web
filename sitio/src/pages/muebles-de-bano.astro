@@ -1,0 +1,56 @@
+---
+import { getEntry } from 'astro:content';
+import PaginaCategoria from '../components/PaginaCategoria.astro';
+import { textoCiudades } from '../lib/datos';
+
+const catalogo = await getEntry('catalogos', 'muebles-lavabos-y-sanitarios-castel');
+if (!catalogo) throw new Error('Falta el catálogo "muebles-lavabos-y-sanitarios-castel" en catalogos.json');
+const ciudades = await textoCiudades();
+---
+
+<PaginaCategoria
+  nombre="Muebles de baño"
+  descripcion={`Lavabos, sanitarios y tinas en ${ciudades}, con asesoría y diseño de tu baño.`}
+  titulo="Muebles de baño que sorprenden"
+  intro="Renueva el estilo de tu baño con modelos modernos y funcionales de lavabos, sanitarios y tinas."
+  fotoCabecera="banera-2-min.jpg"
+  catalogoPdf={catalogo.data.pdf}
+  grupo="muebles-de-bano"
+  bloques={[
+    {
+      titulo: 'Soluciones para espacios pequeños',
+      parrafos: [
+        'Crea una sensación de amplitud en tu baño y dale un cambio de imagen al espacio más personal de tu hogar.',
+      ],
+      foto: 'lavabo-2-min.jpg',
+    },
+    {
+      titulo: 'Despídete de los problemas de funcionalidad',
+      parrafos: [
+        'Convierte tu baño en un espacio cómodo y funcional con lo último en diseño. ¡Disfruta un baño a tu medida cada día!',
+      ],
+      foto: 'sanitario-4-min.jpg',
+    },
+    {
+      titulo: 'Descubre cómo lucirá tu baño antes de instalarlo',
+      parrafos: [
+        'Ofrecemos asesoría integral en diseño: mira cómo se verán tus muebles de baño antes de la instalación y prueba combinaciones con nuestros recubrimientos.',
+        'Atendemos espacios nuevos y remodelaciones, y también apoyamos a profesionales de la construcción en sus proyectos.',
+      ],
+      foto: 'sanitario-2-min.jpg',
+    },
+  ]}
+  galeria={[
+    { foto: 'banera-1-min.jpg', titulo: 'Tina independiente' },
+    { foto: 'lavabo-2-min.jpg', titulo: 'Lavabo sobre cubierta' },
+    { foto: 'sanitario-4-min.jpg', titulo: 'Sanitario de una pieza' },
+    { foto: 'sanitario-2-min.jpg', titulo: 'Sanitario suspendido' },
+  ]}
+  cruzado={{
+    nombre: 'Grifería',
+    texto:
+      'Agrega estilo a tu baño con llaves, mezcladoras y regaderas de diseño actual, incluida grifería de bajo consumo.',
+    href: '/griferia/',
+    foto: 'monomando-1-min.jpg',
+  }}
+/>

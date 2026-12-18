@@ -1,0 +1,53 @@
+---
+import { getEntry } from 'astro:content';
+import PaginaCategoria from '../components/PaginaCategoria.astro';
+
+const catalogo = await getEntry('catalogos', 'griferia-castel');
+if (!catalogo) throw new Error('Falta el catálogo "griferia-castel" en catalogos.json');
+---
+
+<PaginaCategoria
+  nombre="Grifería"
+  descripcion="Llaves, mezcladoras, regaderas y accesorios residenciales y comerciales, incluida grifería de bajo consumo."
+  titulo="Grifería residencial y comercial"
+  intro="La grifería no es solo funcionalidad: es el toque final que tu espacio necesita."
+  fotoCabecera="mezcladoras-3-min.jpg"
+  catalogoPdf={catalogo.data.pdf}
+  grupo="griferia"
+  bloques={[
+    {
+      titulo: 'Nuevas tendencias en grifería',
+      parrafos: [
+        'Una amplia selección de grifería moderna que une estilo y funcionalidad: llaves, grifos, regaderas y accesorios de última generación.',
+      ],
+      foto: 'monomando-1-min.jpg',
+    },
+    {
+      titulo: 'Ahorra agua sin sacrificar el diseño',
+      parrafos: [
+        'Manejamos llaves, regaderas y accesorios de bajo consumo con aireadores, que reducen el gasto de agua sin perder calidad en el flujo.',
+        'Nuestros asesores te ayudan a elegir la opción que mejor combine funcionalidad y diseño para tu casa o negocio.',
+      ],
+      foto: 'mezcladoras-2-min.jpg',
+    },
+    {
+      titulo: 'Soluciones para tu proyecto',
+      parrafos: [
+        'Si eres profesional de la construcción, te apoyamos en espacios nuevos o en la remodelación de proyectos existentes.',
+      ],
+      foto: 'regaderas-3-min.jpg',
+    },
+  ]}
+  galeria={[
+    { foto: 'mezcladoras-1-min.jpg', titulo: 'Mezcladora para cocina' },
+    { foto: 'monomando-1-min.jpg', titulo: 'Monomando para lavabo' },
+    { foto: 'mezcladoras-2-min.jpg', titulo: 'Mezcladora para lavabo' },
+    { foto: 'regaderas-3-min.jpg', titulo: 'Regadera' },
+  ]}
+  cruzado={{
+    nombre: 'Muebles de baño',
+    texto: 'Renueva tu baño con muebles modernos y elegantes que combinan funcionalidad y estilo.',
+    href: '/muebles-de-bano/',
+    foto: 'banera-1-min.jpg',
+  }}
+/>
