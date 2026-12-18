@@ -1,5 +1,15 @@
 .DS_Store
 .playwright-mcp/
+
+# Material local que no se publica (descargas originales del sitio actual)
+_local/
+
+# Astro y Node
+node_modules/
+dist/
+.astro/
 .vercel/
-# Descargas originales sin procesar: se regeneran con herramientas/descargar_imagenes.py
-prototipo/img/sitio/original/
+.env
+.env.*
+!.env.example
+npm-debug.log*
