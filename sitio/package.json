@@ -18,6 +18,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/open-sans": "^5.3.1",
+    "@fontsource/urbanist": "^5.3.1",
     "astro": "^7.5.2"
   },
   "devDependencies": {
