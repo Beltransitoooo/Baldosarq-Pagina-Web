@@ -228,6 +228,29 @@
   color: var(--gris);
   z-index: 5;
 }
+/* Nombre del modelo sobre la escena; solo en celular y tableta, donde la escena queda fija. */
+.vz-escena__etiqueta {
+  display: none;
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 4;
+  max-width: calc(100% - 1rem);
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 2px 8px rgb(28 27 25 / 0.15);
+  font: 700 0.78rem var(--fuente-titulos);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+/* Al comparar, las etiquetas del divisor ya dicen qué piso es cada lado. */
+.vz-divisor:not([hidden]) ~ .vz-escena__etiqueta {
+  display: none !important;
+}
 .vz-escena__aviso {
   position: absolute;
   right: 0.5rem;
@@ -694,9 +717,27 @@
   }
 }
 @media (max-width: 1059px) and (min-height: 640px) {
+  /* La escena se queda bajo el encabezado. La primera sombra (sin difuminar, del color del
+     fondo) tapa la franja entre ambos; la segunda marca que el contenido pasa por debajo. */
   .vz-escena {
     position: sticky;
-    top: 76px;
+    top: calc(var(--alto-encabezado) + 0.5rem);
     z-index: 5;
+    box-shadow:
+      0 -0.75rem 0 0.1rem var(--crema),
+      0 12px 18px -10px rgb(28 27 25 / 0.35);
+  }
+  .vz-escena__etiqueta {
+    display: block;
+  }
+  /* El nombre y los datos del resumen pasarían a medias bajo la escena fija; la etiqueta de la
+     escena ya dice el modelo y los ajustes muestran lo elegido. Siguen ahí para lectores de pantalla. */
+  .vz__resumen > div:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

@@ -53,6 +53,7 @@ const CAPAS = `
     <input class="vz-divisor__rango" type="range" min="5" max="95" value="50" aria-label="Divisor de la comparación">
     <span class="vz-divisor__linea" aria-hidden="true"><span class="vz-divisor__manija">⟷</span></span>
   </div>
+  <p class="vz-escena__etiqueta" data-vz-etiqueta aria-hidden="true"></p>
   <p class="vz-escena__aviso">Simulación ilustrativa · piezas tomadas de baldosarq.com (imágenes externas, propiedad de su titular)</p>`;
 
 function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
@@ -188,6 +189,8 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
   /* ---------- Textos y enlaces ---------- */
   const nombreEl = $('[data-vz-nombre]');
   const datosEl = $('[data-vz-datos]');
+  // Copia corta del nombre sobre la escena: en celular la escena se queda fija y tapa el resumen.
+  const etiquetaEl = $('[data-vz-etiqueta]', raiz);
   const cotizarEl = $<HTMLAnchorElement>('[data-vz-cotizar]');
   const fichaEl = $<HTMLAnchorElement>('[data-vz-ficha]');
 
@@ -210,6 +213,9 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
     const { titulo, detalle } = describir();
     nombreEl.textContent = titulo;
     datosEl.textContent = detalle;
+    const m = estado.modelo;
+    const color = m.variantes.length > 1 ? ` ${m.variantes[estado.variante]!.nombre}` : '';
+    etiquetaEl.textContent = `${m.base}${color} · ${m.formato}`;
     fichaEl.href = `/pisos-y-azulejos/${estado.modelo.slug}/`;
     const m2 = calcular();
     const q = new URLSearchParams({ modelo: estado.modelo.slug, espacio: ESCENAS[estado.espacio].espacio });
