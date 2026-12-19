@@ -126,13 +126,13 @@ const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
       </header>
       <ul class="chips" aria-label="Filtrar por formato">
         <li>
-          <button type="button" class="chip activo" data-filtro-formato="">
+          <button type="button" class="chip activo" data-filtro-formato="" aria-pressed="true">
             Todos
           </button>
         </li>
         {formatos.map((f) => (
           <li>
-            <button type="button" class="chip" data-filtro-formato={f.id}>
+            <button type="button" class="chip" data-filtro-formato={f.id} aria-pressed="false">
               {textoMedida(f.data.medida).replace(' cm', '')}
             </button>
           </li>
@@ -162,6 +162,54 @@ const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
     texto="Tenemos más modelos en tienda y en catálogo. Dinos qué necesitas y te ayudamos a encontrarlo."
   />
 </Base>
+
+<script>
+  // Filtros del listado: formato, apariencia y acabado (un modelo puede tener varios acabados).
+  const filtros = document.querySelector<HTMLFormElement>('[data-filtros]');
+
+  if (filtros) {
+    const tarjetas = [...document.querySelectorAll<HTMLElement>('[data-filtrable] > .tarjeta-prod')];
+    const contador = document.querySelector('[data-contador]')!;
+    const sinResultados = document.querySelector<HTMLElement>('[data-sin-resultados]')!;
+
+    const aplicar = () => {
+      const { formato, apariencia, acabado } = Object.fromEntries(new FormData(filtros)) as Record<
+        string,
+        string
+      >;
+      let visibles = 0;
+      for (const t of tarjetas) {
+        const coincide =
+          (!formato || t.dataset.formato === formato) &&
+          (!apariencia || t.dataset.apariencia === apariencia) &&
+          (!acabado || (t.dataset.acabado ?? '').split('|').includes(acabado));
+        t.hidden = !coincide;
+        if (coincide) visibles++;
+      }
+      contador.textContent = String(visibles);
+      sinResultados.hidden = visibles > 0;
+    };
+
+    filtros.addEventListener('change', aplicar);
+    // El evento reset llega antes de que el formulario se limpie.
+    filtros.addEventListener('reset', () => setTimeout(aplicar));
+    document.querySelector('[data-limpiar]')?.addEventListener('click', () => filtros.reset());
+  }
+
+  // "Explora por formato": los chips muestran solo los modelos de ese formato.
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro-formato]')];
+  const modelos = [...document.querySelectorAll<HTMLElement>('.formatos-rejilla > li')];
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const elegido = chip.dataset.filtroFormato;
+      chips.forEach((c) => {
+        c.classList.toggle('activo', c === chip);
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      modelos.forEach((li) => (li.hidden = !!elegido && li.dataset.formato !== elegido));
+    }),
+  );
+</script>
 
 <style>
   .contador {
