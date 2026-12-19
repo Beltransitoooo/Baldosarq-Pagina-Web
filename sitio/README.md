@@ -56,8 +56,12 @@ Una apariencia o un tipo de acabado nuevo se agrega primero en las listas de
 
 ## Despliegue
 
-En Vercel: proyecto con _Root Directory_ `sitio` y preset **Astro**. `vercel.json` agrega
-los encabezados `noindex` y la caché de los archivos generados.
+En Vercel: proyecto con _Root Directory_ `sitio` y preset **Astro**. `vercel.json` fija el
+comando de build y la carpeta de salida (`dist`), así que no dependen de lo que diga el
+panel, y agrega los encabezados `noindex` y la caché de los archivos generados.
+
+El primer build tarda unos 15 minutos en Vercel porque genera las versiones de las 210
+fotos (1,605 archivos); en los siguientes, la caché de imágenes debería acortarlo.
 
 ## Mientras sea prototipo
 

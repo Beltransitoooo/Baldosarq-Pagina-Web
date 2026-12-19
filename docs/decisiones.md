@@ -84,3 +84,4 @@
 | 18/12/2026 | La prueba de animaciones revisa que cada sección aparezca al llegar a ella, no que todas queden visibles tras bajar de golpe. | Con un scroll muy rápido el navegador puede no notar una sección que pasó de largo; aparece en cuanto la persona llega a ella, que es lo que importa. |
 | 18/12/2026 | El visualizador dibuja el piso por tramos de 12 ms y decodifica las fotos con `decode()`. | En un celular lento el dibujo bloqueaba la página 750 ms; ahora no hay tareas largas y el resultado es el mismo. |
 | 18/12/2026 | Sobre amarillo suave, el antetítulo usa rojo oscuro. | El rojo de la marca da 4.41:1 sobre ese fondo, abajo del mínimo de 4.5:1. |
+| 19/12/2026 | `vercel.json` del sitio fija `buildCommand` y `outputDirectory: dist`. | El proyecto de Vercel se creó con la configuración del prototipo y buscaba la carpeta `prototipo`; en el repo la configuración queda versionada y no depende del panel. |
