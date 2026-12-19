@@ -198,7 +198,8 @@ test.describe('visualizador', () => {
     await expect(page.locator('[data-vz-resultado]')).toContainText('31 piezas');
 
     await page.locator('[data-filtro-viz="Madera"]').click();
-    await expect(page.locator('.vz__catalogo .selector__opcion:visible')).toHaveCount(2);
+    await expect(page.locator('.vz-modelo:visible')).toHaveCount(2);
+    await expect(page.locator('[data-vz-cuenta]')).toHaveText('2 modelos');
     expect(errores).toEqual([]);
   });
 

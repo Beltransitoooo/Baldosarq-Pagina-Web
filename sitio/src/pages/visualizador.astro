@@ -6,9 +6,9 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import BloqueAsesoria from '../components/BloqueAsesoria.astro';
-import Foto from '../components/Foto.astro';
 import Migas from '../components/Migas.astro';
 import { obtenerProductos } from '../lib/datos';
+import { urlMuestra, urlPieza } from '../lib/imagenes';
 import { formatoProducto } from '../lib/productos';
 import '../styles/visualizador.css';
 import type { ModeloVisualizador } from '../scripts/visualizador/tipos';
@@ -26,11 +26,41 @@ const modelos: ModeloVisualizador[] = await Promise.all(
     medida: [p.data.medida.ancho, p.data.medida.largo] as [number, number],
     acabados: p.data.tiposAcabado,
     apariencia: p.data.apariencia,
-    variantes: p.data.variantes.map((v) => ({
-      nombre: v.nombre,
-      caras: v.piezas.map((pieza) => `/img/visualizador/${pieza}`),
-    })),
+    variantes: await Promise.all(
+      p.data.variantes.map(async (v) => ({
+        nombre: v.nombre,
+        caras: await Promise.all(v.piezas.map(urlPieza)),
+      })),
+    ),
   })),
+);
+
+/**
+ * Tarjetas del menú de modelos: la muestra es la primera cara de cada variante, recortada
+ * en cuadro. Se generan en dos tamaños (lista en computadora, carrusel en celular).
+ */
+const LADO_MUESTRA = [112, 224];
+const tarjetas = await Promise.all(
+  productos.map(async (p) => {
+    const caras = p.data.variantes.map((v) => v.piezas[0]!);
+    const [chica, grande] = await Promise.all(LADO_MUESTRA.map((lado) => urlMuestra(caras[0]!, lado)));
+    return {
+      slug: p.id,
+      nombre: p.data.nombreCorto,
+      formato: formatoProducto(p),
+      apariencia: p.data.apariencia,
+      muestra: `${chica} ${LADO_MUESTRA[0]}w, ${grande} ${LADO_MUESTRA[1]}w`,
+      colores:
+        caras.length > 1
+          ? await Promise.all(
+              p.data.variantes.map(async (v) => ({
+                nombre: v.nombre,
+                url: await urlMuestra(v.piezas[0]!, 40),
+              })),
+            )
+          : [],
+    };
+  }),
 );
 const apariencias = [...new Set(productos.map((p) => p.data.apariencia))].sort((a, b) =>
   a.localeCompare(b, 'es'),
@@ -196,34 +226,68 @@ const ajustes = [
           </form>
         </div>
 
-        <aside class="vz__catalogo" aria-label="Modelos de piso">
-          <ul class="chips chips--filtro">
+        <aside class="vz__catalogo vz-catalogo" aria-labelledby="vz-catalogo-titulo">
+          <div class="vz-catalogo__cabeza">
+            <h2 class="vz-catalogo__titulo" id="vz-catalogo-titulo">
+              Elige tu piso
+            </h2>
+            <p class="vz-catalogo__cuenta" data-vz-cuenta aria-live="polite">
+              {tarjetas.length} modelos
+            </p>
+          </div>
+          <ul class="vz-filtros" aria-label="Filtrar por apariencia">
             <li>
-              <button type="button" class="chip activo" data-filtro-viz="" aria-pressed="true">
+              <button type="button" class="vz-filtro activo" data-filtro-viz="" aria-pressed="true">
                 Todos
               </button>
             </li>
             {apariencias.map((a) => (
               <li>
-                <button type="button" class="chip" data-filtro-viz={a} aria-pressed="false">
+                <button type="button" class="vz-filtro" data-filtro-viz={a} aria-pressed="false">
                   {a}
                 </button>
               </li>
             ))}
           </ul>
-          <fieldset class="selector selector--lista">
-            <legend class="visualmente-oculto">Modelo de piso</legend>
-            {productos.map((p, i) => (
-              <label class="selector__opcion" data-apariencia={p.data.apariencia}>
-                <input type="radio" name="piso" value={p.id} checked={i === 0} />
-                <Foto nombre={p.data.imagenes.tarjeta} alt="" class="selector__muestra" sizes="48px" />
-                <span>
-                  {p.data.nombre}
-                  <small>{formatoProducto(p)}</small>
+          <div class="vz-modelos" data-vz-modelos role="radiogroup" aria-labelledby="vz-catalogo-titulo">
+            {tarjetas.map((t, i) => (
+              <label class="vz-modelo" data-apariencia={t.apariencia}>
+                <input type="radio" name="piso" value={t.slug} checked={i === 0} />
+                <span class="vz-modelo__muestra">
+                  <img
+                    srcset={t.muestra}
+                    sizes="(min-width: 1060px) 56px, 112px"
+                    width="112"
+                    height="112"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="vz-modelo__texto">
+                  <span class="vz-modelo__nombre">{t.nombre}</span>
+                  <span class="vz-modelo__datos">{t.formato}</span>
+                  {t.colores.length > 0 && (
+                    <span class="vz-modelo__colores">
+                      {t.colores.map((c, n) => (
+                        <img
+                          class:list={['vz-modelo__color', { activo: n === 0 }]}
+                          src={c.url}
+                          width="20"
+                          height="20"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          title={c.nombre}
+                        />
+                      ))}
+                      <span class="visualmente-oculto">{t.colores.length} colores</span>
+                    </span>
+                  )}
                 </span>
               </label>
             ))}
-          </fieldset>
+          </div>
         </aside>
       </div>
     </div>

@@ -23,11 +23,11 @@ al hacer el build; aquí solo se prepara la foto fuente a 1600 px como máximo.
 
 ## Dónde va cada imagen
 
-| Imagen                                                         | Carpeta                    | Leyenda                                                                        |
-| -------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------ |
-| Fotos del sitio (productos, ambientes, servicios, encabezados) | `src/assets/img/`          | Sí                                                                             |
-| Logotipos de marcas                                            | `src/assets/img/`          | No: van chicos y sobre blanco; la franja de marcas lleva una nota de propiedad |
-| Caras de pieza del visualizador                                | `public/img/visualizador/` | No: son la textura del piso en el canvas; el visualizador muestra el aviso     |
+| Imagen                                                         | Carpeta              | Leyenda                                                                        |
+| -------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------ |
+| Fotos del sitio (productos, ambientes, servicios, encabezados) | `src/assets/img/`    | Sí                                                                             |
+| Logotipos de marcas                                            | `src/assets/img/`    | No: van chicos y sobre blanco; la franja de marcas lleva una nota de propiedad |
+| Caras de pieza del visualizador                                | `src/assets/piezas/` | No: son la textura del piso en el canvas; el visualizador muestra el aviso     |
 
 Los datos nombran las imágenes solo por archivo (`"tivoli.jpg"`) y el build se detiene si
 alguna no existe.

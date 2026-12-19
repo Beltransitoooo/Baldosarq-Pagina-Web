@@ -30,3 +30,23 @@ export async function urlGrande(nombre: string): Promise<string> {
   const foto = await obtenerFoto(nombre);
   return (await getImage({ src: foto, width: Math.min(foto.width, 1600), format: 'webp' })).src;
 }
+
+// Caras de pieza del visualizador, en src/assets/piezas/.
+const piezas = import.meta.glob<{ default: ImageMetadata }>('/src/assets/piezas/*.{jpg,jpeg,png,webp}');
+
+async function obtenerPieza(nombre: string): Promise<ImageMetadata> {
+  const cargar = piezas[`/src/assets/piezas/${nombre}`];
+  if (!cargar) throw new Error(`No existe la pieza src/assets/piezas/${nombre}`);
+  return (await cargar()).default;
+}
+
+/** URL del archivo original de la pieza, sin recomprimir: es la textura del piso en el canvas. */
+export async function urlPieza(nombre: string): Promise<string> {
+  return (await obtenerPieza(nombre)).src;
+}
+
+/** Muestra cuadrada de la pieza (recorte al centro, WebP) para el menú de modelos. */
+export async function urlMuestra(nombre: string, lado: number): Promise<string> {
+  const pieza = await obtenerPieza(nombre);
+  return (await getImage({ src: pieza, width: lado, height: lado, fit: 'cover', format: 'webp' })).src;
+}
