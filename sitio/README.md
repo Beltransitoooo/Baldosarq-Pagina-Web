@@ -28,6 +28,8 @@ respuesta, un solo `h1`, aviso de prototipo, `noindex`, imágenes rotas, desplaz
 hacia los lados y errores de consola; además revisan todos los enlaces internos y las
 funciones interactivas (menú, galería, ficha, filtros, cotización y visualizador).
 
+Para probar el sitio ya publicado: `URL_SITIO=https://tu-url.vercel.app npm run pruebas`.
+
 ## Notas de código
 
 - Al compactar el HTML, Astro elimina el salto de línea entre un texto y una etiqueta en
