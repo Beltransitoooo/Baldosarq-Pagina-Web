@@ -10,7 +10,7 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 | 3. Datos con esquema | ✅ Hecho | 18/12/2026 |
 | 4. Imágenes | ✅ Hecho | 18/12/2026 |
 | 5. Páginas | ✅ Hecho | 18/12/2026 |
-| 6. Interacción | Pendiente | — |
+| 6. Interacción | En curso: 6a ✅ (falta 6b, visualizador) | 18/12/2026 |
 | 7. Paridad y pruebas | Pendiente | — |
 | 8. Despliegue | Pendiente | — |
 | 9. Cierre | Pendiente | — |
@@ -89,6 +89,23 @@ indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
   2055 enlaces internos y anclas sin ninguna rota. Diferencias esperadas: el listado va
   en orden alfabético, en Cotizar "(opcional)" queda junto a su etiqueta y el
   visualizador muestra "Cargando piezas…" hasta el paso 6.
+
+**Paso 6a, qué quedó:**
+- Aparición al hacer scroll (`Aparecer.astro`) y galería con zoom (`Galeria.astro` con
+  `src/scripts/galeria.ts`), incluidas en el layout de todas las páginas. Con "reducir
+  movimiento" o sin JavaScript el contenido se ve completo desde el inicio.
+- Ficha: las miniaturas cambian la foto principal y esta abre la galería en esa foto.
+- Listado de pisos: filtros por formato, apariencia y acabado (un modelo puede tener
+  varios acabados), contador, aviso sin resultados y "Limpiar". Botones de "Explora por
+  formato" con `aria-pressed`.
+- Cotizar: cálculo de m² con 10 % extra sugerido, resumen del mensaje en vivo,
+  validación del tipo de espacio y envío a WhatsApp de la sucursal elegida. Acepta
+  `?modelo=`, `espacio=`, `m2=` y `nota=` desde la ficha o el visualizador.
+- Probado en Chrome a 1366 y 390 px: galería (flechas, teclado, deslizar, zoom, Esc y
+  regreso del foco), miniaturas, filtros, chips y formulario, sin errores en consola.
+- Para el paso 6b: el visualizador debe mandar en `espacio=` el mismo texto de las
+  opciones de Cotizar ("Sala y comedor", "Cocina", "Baño"…); un valor que no exista se
+  ignora.
 
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi

@@ -74,3 +74,7 @@
 | 18/12/2026 | Se quita el logotipo de Arko de las fotos de Frankfurt Grey y Toreo Antracita. | Era un logotipo, no una foto del producto; en el prototipo se filtraba con una regla aparte. |
 | 18/12/2026 | En Cotizar, "(opcional)" va junto a su etiqueta. | En el prototipo caía en una línea propia por la rejilla del campo; junto a la etiqueta se lee mejor y el formulario es más corto. |
 | 18/12/2026 | La galería usa una versión grande en WebP (`urlGrande`, hasta 1600 px) y se agrega una página 404 propia. | WebP lo abre cualquier navegador actual y pesa menos que el JPG; la 404 ofrece salidas en vez de la página genérica de Vercel. |
+| 18/12/2026 | La galería es un módulo (`src/scripts/galeria.ts`) que exporta `abrirGaleria`; la ficha lo importa para abrirla en la foto elegida. | Un solo diálogo y un solo estado por página; el bundle de Astro carga el módulo una vez aunque lo usen dos scripts. |
+| 18/12/2026 | El script de cada página vive en su archivo `.astro`; solo la galería y la aparición al hacer scroll van en el layout. | Cada página carga únicamente el JavaScript que usa. |
+| 18/12/2026 | El filtro de acabado acepta modelos con varios acabados (Brillo / Satín). | En el prototipo un modelo con dos acabados solo aparecía con uno de ellos. |
+| 18/12/2026 | Cotizar reutiliza `enlaceWhatsApp` y solo acepta de la URL valores que existan en el formulario. | Una sola forma de armar el enlace; un parámetro inventado en la URL no se cuela al mensaje. |
