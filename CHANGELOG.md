@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Sin publicar]
+### Cambiado
+- Visualizador: menú de modelos rediseñado (muestra real de cada pieza, puntos de color, contador al filtrar, lista doble con desplazamiento propio en computadora y carrusel en celular).
+### Corregido
+- Visualizador: los nombres largos ya no se salen de su tarjeta y el botón de WhatsApp ya no tapa el último modelo.
 
 ## [v0.6-astro] — 19/12/2026
 ### Añadido
