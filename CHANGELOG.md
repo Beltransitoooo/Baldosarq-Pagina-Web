@@ -8,6 +8,7 @@
 - Fase 6, paso 4: 210 fotos de prueba con leyenda y 34 piezas del visualizador; componente `Foto` con AVIF y WebP en varios anchos; el build valida que cada imagen exista.
 - Fase 6, paso 5: las 31 páginas del sitio y la 404, con componentes de página reutilizables y cifras calculadas con los datos (probadas contra el prototipo a 1366 y 390 px).
 - Fase 6, paso 6a: aparición al hacer scroll, galería con zoom, miniaturas de la ficha, filtros del listado y formulario de cotizar por WhatsApp.
+- Fase 6, paso 6b: visualizador en TypeScript por módulos, idéntico al del prototipo.
 ### Retirado
 - Prototipo estático, generador y configuración de Vercel de la raíz (referencia en `v0.5-publicacion`).
 

@@ -10,7 +10,7 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 | 3. Datos con esquema | ✅ Hecho | 18/12/2026 |
 | 4. Imágenes | ✅ Hecho | 18/12/2026 |
 | 5. Páginas | ✅ Hecho | 18/12/2026 |
-| 6. Interacción | En curso: 6a ✅ (falta 6b, visualizador) | 18/12/2026 |
+| 6. Interacción | ✅ Hecho | 18/12/2026 |
 | 7. Paridad y pruebas | Pendiente | — |
 | 8. Despliegue | Pendiente | — |
 | 9. Cierre | Pendiente | — |
@@ -103,9 +103,20 @@ indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
   `?modelo=`, `espacio=`, `m2=` y `nota=` desde la ficha o el visualizador.
 - Probado en Chrome a 1366 y 390 px: galería (flechas, teclado, deslizar, zoom, Esc y
   regreso del foco), miniaturas, filtros, chips y formulario, sin errores en consola.
-- Para el paso 6b: el visualizador debe mandar en `espacio=` el mismo texto de las
-  opciones de Cotizar ("Sala y comedor", "Cocina", "Baño"…); un valor que no exista se
-  ignora.
+- El visualizador manda en `espacio=` el mismo texto de las opciones de Cotizar ("Sala y
+  comedor", "Cocina", "Baño"); un valor que no exista se ignora.
+
+**Paso 6b, qué quedó:**
+- Visualizador en TypeScript, en `src/scripts/visualizador/`: `escenas.ts` (sala, cocina
+  y baño en SVG), `piso.ts` (piso pieza por pieza en canvas, a escala real), `index.ts`
+  (estado, proyección, controles) y `tipos.ts` (datos que entrega la página, tipados
+  también en `visualizador.astro`).
+- Todo lo del prototipo: modelo, color, acabado con reflejo, colocación, dirección,
+  junta, día y noche, comparar con divisor, pantalla completa, calculadora de piezas,
+  filtro por apariencia y `?modelo=` desde la ficha.
+- Probado contra el prototipo a 1366 y 390 px con la misma secuencia de cambios: escena
+  idéntica píxel por píxel, mismos textos y mismo enlace a Cotizar. Recorrido ficha →
+  visualizador → Cotizar con modelo, espacio, m² y nota precargados. Sin errores.
 
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi

@@ -78,3 +78,5 @@
 | 18/12/2026 | El script de cada página vive en su archivo `.astro`; solo la galería y la aparición al hacer scroll van en el layout. | Cada página carga únicamente el JavaScript que usa. |
 | 18/12/2026 | El filtro de acabado acepta modelos con varios acabados (Brillo / Satín). | En el prototipo un modelo con dos acabados solo aparecía con uno de ellos. |
 | 18/12/2026 | Cotizar reutiliza `enlaceWhatsApp` y solo acepta de la URL valores que existan en el formulario. | Una sola forma de armar el enlace; un parámetro inventado en la URL no se cuela al mensaje. |
+| 18/12/2026 | El visualizador se divide en módulos (escenas, piso, control y tipos) y los datos que entrega la página comparten el tipo `ModeloVisualizador`. | El script del prototipo era un solo archivo de 550 líneas; separado se entiende y se cambia por partes, y el build avisa si la página y el script dejan de coincidir. |
+| 18/12/2026 | Los botones de color y acabado, y el resultado de la calculadora, se arman con nodos del DOM en lugar de `innerHTML`. | El texto viene de los datos; así no se interpreta como HTML. |
