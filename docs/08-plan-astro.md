@@ -12,7 +12,7 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 | 5. Páginas | ✅ Hecho | 18/12/2026 |
 | 6. Interacción | ✅ Hecho | 18/12/2026 |
 | 7. Paridad y pruebas | ✅ Hecho | 18/12/2026 |
-| 8. Despliegue | Pendiente | — |
+| 8. Despliegue | ✅ Hecho | 19/12/2026 |
 | 9. Cierre | Pendiente | — |
 
 **Paso 1, qué quedó:** Astro 7.5.2 con TypeScript estricto; Prettier (con soporte de
@@ -146,6 +146,19 @@ indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
 - Capturas "después" en `capturas/despues/2026-12-18_fase-6_*` (inicio, listado, ficha,
   visualizador, cotizar y sucursales, en computadora y celular).
 - Pendiente del usuario: probar en un celular real (gestos, rendimiento y WhatsApp).
+
+**Paso 8, qué quedó:**
+- Proyecto de Vercel con preset Astro y *Root Directory* `sitio`. `sitio/vercel.json` fija el
+  comando de build y la carpeta `dist`, para no depender de lo que diga el panel (el
+  proyecto traía la carpeta `prototipo` de la fase 5 y el primer build falló por eso).
+- Vista previa de la rama `fase-6-astro` publicada. El primer build tardó unos 15 minutos
+  por las 1,605 versiones de fotos.
+- Revisado en la vista previa: `X-Robots-Tag: noindex, nofollow`, `robots.txt` con
+  `Disallow: /`, página 404 y caché permanente en `/_astro/`.
+- Las 86 pruebas automáticas pasan contra la URL publicada (`URL_SITIO=<url> npm run pruebas`).
+- Producción sigue mostrando el prototipo de `main` hasta el cierre (paso 9).
+- Pendiente del usuario: volver a activar la protección de vistas previas si se desea, y
+  probar en un celular real.
 
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi
