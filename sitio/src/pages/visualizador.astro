@@ -1,7 +1,7 @@
 ---
 /**
  * Visualizador de pisos: el piso se arma pieza por pieza a escala real con las caras de
- * cada modelo. Aquí va la estructura y los datos; el script se agrega en el paso 6.
+ * cada modelo. Aquí va la estructura y los datos; la lógica está en src/scripts/visualizador/.
  */
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -11,18 +11,19 @@ import Migas from '../components/Migas.astro';
 import { obtenerProductos } from '../lib/datos';
 import { formatoProducto } from '../lib/productos';
 import '../styles/visualizador.css';
+import type { ModeloVisualizador } from '../scripts/visualizador/tipos';
 
 const productos = await obtenerProductos();
 
 /** Datos que lee el script: medida real, acabados y variantes con sus caras de pieza. */
-const modelos = await Promise.all(
+const modelos: ModeloVisualizador[] = await Promise.all(
   productos.map(async (p) => ({
     slug: p.id,
     marca: (await getEntry(p.data.marca)).data.nombre,
     nombre: p.data.nombre,
     base: p.data.nombreCorto,
     formato: formatoProducto(p),
-    medida: [p.data.medida.ancho, p.data.medida.largo],
+    medida: [p.data.medida.ancho, p.data.medida.largo] as [number, number],
     acabados: p.data.tiposAcabado,
     apariencia: p.data.apariencia,
     variantes: p.data.variantes.map((v) => ({
@@ -198,13 +199,13 @@ const ajustes = [
         <aside class="vz__catalogo" aria-label="Modelos de piso">
           <ul class="chips chips--filtro">
             <li>
-              <button type="button" class="chip activo" data-filtro-viz="">
+              <button type="button" class="chip activo" data-filtro-viz="" aria-pressed="true">
                 Todos
               </button>
             </li>
             {apariencias.map((a) => (
               <li>
-                <button type="button" class="chip" data-filtro-viz={a}>
+                <button type="button" class="chip" data-filtro-viz={a} aria-pressed="false">
                   {a}
                 </button>
               </li>
@@ -228,6 +229,9 @@ const ajustes = [
     </div>
   </section>
   <script type="application/json" id="vz-datos" set:html={JSON.stringify(modelos)} />
+  <script>
+    import '../scripts/visualizador';
+  </script>
   <BloqueAsesoria
     titulo="¿Ya elegiste tu piso?"
     texto="Te hacemos el render 3D de tu espacio real y la cotización con instalación."
