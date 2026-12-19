@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Sin publicar]
+
+## [v0.6-astro] — 19/12/2026
 ### Añadido
 - Fase 6, paso 1: proyecto base de Astro en `sitio/` (TypeScript estricto, Prettier, script `verificar`, configuración de Vercel sin indexar).
 - Fase 6, paso 2: diseño común (tokens, estilos base, encabezado con menú, pie, aviso de prototipo, acceso fijo a WhatsApp, iconos y tipografías autoalojadas).
@@ -10,7 +12,10 @@
 - Fase 6, paso 6a: aparición al hacer scroll, galería con zoom, miniaturas de la ficha, filtros del listado y formulario de cotizar por WhatsApp.
 - Fase 6, paso 6b: visualizador en TypeScript por módulos, idéntico al del prototipo.
 - Fase 6, paso 7: pruebas automáticas con Playwright (86, en celular y computadora), medición con Lighthouse y capturas "después".
+- Fase 6, paso 8: despliegue en Vercel desde `sitio/`; las pruebas pueden correr contra la URL publicada (`URL_SITIO`).
+- Fase 6, paso 9: cierre de la fase; producción pasa del prototipo al sitio en Astro.
 ### Corregido
+- Vercel buscaba la carpeta `prototipo`: `vercel.json` fija el build y la carpeta `dist`.
 - Visualizador sin bloqueos al dibujar el piso; contraste del antetítulo sobre amarillo; orden de títulos en Sucursales y Catálogos.
 ### Retirado
 - Prototipo estático, generador y configuración de Vercel de la raíz (referencia en `v0.5-publicacion`).

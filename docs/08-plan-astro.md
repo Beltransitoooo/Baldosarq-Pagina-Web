@@ -13,7 +13,7 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 | 6. Interacción | ✅ Hecho | 18/12/2026 |
 | 7. Paridad y pruebas | ✅ Hecho | 18/12/2026 |
 | 8. Despliegue | ✅ Hecho | 19/12/2026 |
-| 9. Cierre | Pendiente | — |
+| 9. Cierre | ✅ Hecho | 19/12/2026 |
 
 **Paso 1, qué quedó:** Astro 7.5.2 con TypeScript estricto; Prettier (con soporte de
 Astro), EditorConfig y `.nvmrc` (Node 24); scripts `check`, `format` y `verificar`; salida
@@ -160,6 +160,16 @@ indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
 - Pendiente del usuario: volver a activar la protección de vistas previas si se desea, y
   probar en un celular real.
 
+**Paso 9, qué quedó:**
+- `fase-6-astro` junta en `main` con la etiqueta `v0.6-astro`. Al subir `main`, la URL de
+  producción de Vercel pasa del prototipo al sitio en Astro.
+- Las URLs del prototipo (`/pisos/tivoli.html`, `/visualizador.html`…) dejan de existir en
+  producción y responden con la 404 propia; el sitio nuevo usa URLs limpias.
+- Capturas "después" de la fase en `capturas/despues/2026-12-18_fase-6_*` (paso 7).
+- Criterios de la fase cumplidos: 31 páginas y 404, `astro check` y build sin errores, 86
+  pruebas en verde (en local y contra la URL publicada) y un modelo nuevo solo requiere su
+  archivo de datos y sus fotos.
+
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi
   actual. No se toca ni se reutiliza el código del cliente.
@@ -283,11 +293,10 @@ Cada paso es un commit (o varios) en `fase-6-astro`.
 | Catálogo nuevo | `src/data/catalogos.json` |
 | Textos de una página | La página en `src/pages/` |
 
-Después: `git push` → Vercel publica en uno o dos minutos.
+Después: `npm run verificar`, commit y `git push` a `main` → Vercel publica. Un build con
+fotos nuevas tarda más, porque genera sus versiones; sin fotos nuevas usa la caché.
 
 ## Decisiones abiertas
-- **¿Mismo repo o repo nuevo?** Recomiendo el mismo, en `sitio/`, para conservar la
-  historia. Uno nuevo y limpio se ve mejor como entregable al cliente.
 - **Medición:** el cliente paga Google Ads y Meta. El sitio nuevo necesitaría sus
   etiquetas de conversión (por ejemplo, el clic en "Cotizar por WhatsApp"). Para eso hacen
   falta los accesos del cliente y, con datos personales de por medio, revisar el aviso de

@@ -34,7 +34,12 @@ npm run verificar  # formato + revisión + build, antes de cada commit
 ## Imágenes
 Mientras no haya fotos autorizadas del cliente, se usan las del sitio actual como
 referencia visual temporal, cada una con la leyenda "IMAGEN DE PRUEBA · PRESENTACIÓN
-VISUAL TEMPORAL": son externas y propiedad de su titular. Se incorporan al sitio en el
-paso 4 del plan.
+VISUAL TEMPORAL": son externas y propiedad de su titular. Se reemplazan por las
+autorizadas del cliente en cuanto existan.
+
+## Publicación
+Vercel publica `main` desde la carpeta `sitio/` (preset Astro); cada rama tiene su vista
+previa. El sitio no se indexa en buscadores hasta el lanzamiento. Detalles en
+[`sitio/README.md`](sitio/README.md).
 
 > Prototipo de propuesta: no es el sitio oficial de Baldosarq (https://baldosarq.com/).
