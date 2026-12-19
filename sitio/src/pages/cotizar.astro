@@ -211,6 +211,102 @@ const espacios = [
   </section>
 </Base>
 
+<script>
+  /**
+   * Formulario de cotización: calcula los m², arma el mensaje y abre WhatsApp con la
+   * sucursal elegida. No guarda ni envía datos a ningún servidor.
+   *
+   * Desde una ficha o el visualizador pueden llegar `?modelo=`, `espacio=`, `m2=` y `nota=`.
+   */
+  import { enlaceWhatsApp } from '../lib/whatsapp';
+
+  const MERMA = 1.1; // 10 % extra para cortes y reposición.
+  const MAX_NOTA = 500;
+
+  const form = document.querySelector<HTMLFormElement>('[data-cotizar]');
+
+  if (form) {
+    const campo = <T extends Element>(nombre: string) => form.elements.namedItem(nombre) as unknown as T;
+    const modelo = campo<HTMLSelectElement>('modelo');
+    const espacio = campo<HTMLSelectElement>('espacio');
+    const proyecto = campo<HTMLSelectElement>('proyecto');
+    const largo = campo<HTMLInputElement>('largo');
+    const ancho = campo<HTMLInputElement>('ancho');
+    const m2 = campo<HTMLInputElement>('m2');
+    const sucursal = campo<HTMLSelectElement>('sucursal');
+    const nombre = campo<HTMLInputElement>('nombre');
+    const comentarios = campo<HTMLTextAreaElement>('comentarios');
+    const resumen = document.querySelector('[data-resumen]')!;
+    const merma = document.querySelector('[data-merma]')!;
+    const errorEspacio = espacio.closest('.campo')!.querySelector<HTMLElement>('.campo__error')!;
+
+    // Datos precargados desde la URL; solo se aceptan valores que existan en el formulario.
+    const params = new URLSearchParams(location.search);
+    const elegirSiExiste = (select: HTMLSelectElement, valor: string | null) => {
+      if (valor && [...select.options].some((o) => o.value === valor)) select.value = valor;
+    };
+    elegirSiExiste(modelo, params.get('modelo'));
+    elegirSiExiste(espacio, params.get('espacio'));
+    const m2Inicial = Number.parseFloat(params.get('m2') ?? '');
+    if (m2Inicial > 0) m2.value = m2Inicial.toFixed(2);
+    const nota = params.get('nota');
+    if (nota) comentarios.value = nota.slice(0, MAX_NOTA);
+
+    const calcular = () => {
+      const l = Number.parseFloat(largo.value);
+      const a = Number.parseFloat(ancho.value);
+      if (l > 0 && a > 0) m2.value = (l * a).toFixed(2);
+      const total = Number.parseFloat(m2.value);
+      merma.textContent =
+        total > 0
+          ? `Recomendación general: considera alrededor de ${(total * MERMA).toFixed(1)} m² (10 % extra para cortes y reposición).`
+          : '';
+    };
+
+    const mensaje = () => {
+      const productos = [...form.querySelectorAll<HTMLInputElement>('input[name="producto"]:checked')].map(
+        (c) => c.value,
+      );
+      const opcionModelo = modelo.selectedOptions[0];
+      const instalacion = form.querySelector<HTMLInputElement>('input[name="instalacion"]:checked')!.value;
+      return [
+        'Hola, quiero una cotización.',
+        nombre.value.trim() && `Nombre: ${nombre.value.trim()}`,
+        productos.length > 0 && `Producto: ${productos.join(', ')}`,
+        opcionModelo?.value && `Modelo: ${opcionModelo.dataset.texto}`,
+        espacio.value && `Espacio: ${espacio.value} (${proyecto.value.toLowerCase()})`,
+        m2.value && `Superficie: ${m2.value} m²`,
+        `Instalación: ${instalacion}`,
+        `Sucursal: ${sucursal.selectedOptions[0]!.textContent!.trim()}`,
+        comentarios.value.trim() && `Comentarios: ${comentarios.value.trim()}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+    };
+
+    const actualizar = () => {
+      calcular();
+      resumen.textContent = mensaje();
+    };
+    form.addEventListener('input', actualizar);
+    form.addEventListener('change', actualizar);
+    actualizar();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!espacio.value) {
+        espacio.setAttribute('aria-invalid', 'true');
+        errorEspacio.hidden = false;
+        espacio.focus();
+        return;
+      }
+      espacio.removeAttribute('aria-invalid');
+      errorEspacio.hidden = true;
+      window.open(enlaceWhatsApp(mensaje(), sucursal.selectedOptions[0]!.dataset.wa), '_blank', 'noopener');
+    });
+  }
+</script>
+
 <style>
   .cotizar {
     display: grid;
