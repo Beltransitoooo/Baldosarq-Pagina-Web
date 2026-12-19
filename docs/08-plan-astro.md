@@ -11,7 +11,7 @@ Rama: `fase-6-astro` · Etiqueta al cerrar: `v0.6-astro`.
 | 4. Imágenes | ✅ Hecho | 18/12/2026 |
 | 5. Páginas | ✅ Hecho | 18/12/2026 |
 | 6. Interacción | ✅ Hecho | 18/12/2026 |
-| 7. Paridad y pruebas | Pendiente | — |
+| 7. Paridad y pruebas | ✅ Hecho | 18/12/2026 |
 | 8. Despliegue | Pendiente | — |
 | 9. Cierre | Pendiente | — |
 
@@ -117,6 +117,35 @@ indexar; favicon de la marca. Se retiró el prototipo anterior (queda en
 - Probado contra el prototipo a 1366 y 390 px con la misma secuencia de cambios: escena
   idéntica píxel por píxel, mismos textos y mismo enlace a Cotizar. Recorrido ficha →
   visualizador → Cotizar con modelo, espacio, m² y nota precargados. Sin errores.
+
+**Paso 7, qué quedó:**
+- Pruebas automáticas con Playwright en `sitio/pruebas/` (`npm run pruebas`), con el Chrome
+  instalado y en dos tamaños: 86 pruebas en verde, estables en corridas repetidas.
+  - Cada una de las 31 páginas y la 404: responde, un solo `h1`, aviso de prototipo,
+    `noindex`, sin imágenes rotas, sin desplazamiento hacia los lados y sin errores de
+    consola.
+  - Todos los enlaces internos y anclas del sitio.
+  - Menú, acceso fijo a WhatsApp, animaciones, galería, ficha, filtros, cotización y
+    visualizador (incluido el recorrido ficha → visualizador → Cotizar).
+- Lighthouse (celular, 13 plantillas; computadora, 5 páginas), medido en esta computadora
+  con el sitio construido:
+  - Rendimiento 99–100, accesibilidad 100 y buenas prácticas 100 en todas.
+  - LCP de 1.2 a 1.7 s en celular y 0.4 a 0.5 s en computadora; CLS de 0 a 0.015.
+  - SEO 63–66 solo por el bloqueo a buscadores (`noindex`), que es intencional hasta el
+    lanzamiento; es la única auditoría de SEO que falla.
+- Corregido en la revisión:
+  - Visualizador: rendimiento en celular de 81 a 99. El piso se dibuja por tramos cortos
+    y las fotos de pieza se decodifican fuera del hilo principal (bloqueo de 750 ms a
+    0 ms). Si llega otro cambio a medio dibujo, el dibujo viejo se detiene.
+  - Contraste: el texto rojo sobre amarillo suave (4.41:1) pasa a rojo oscuro en la
+    cabecera sin foto y en la 404.
+  - Orden de títulos: las tarjetas de Sucursales y de Catálogos usan `h2` cuando van
+    directo bajo el `h1`.
+- Paridad con el prototipo: misma altura en todas las páginas y visualizador idéntico
+  píxel por píxel después de estos cambios.
+- Capturas "después" en `capturas/despues/2026-12-18_fase-6_*` (inicio, listado, ficha,
+  visualizador, cotizar y sucursales, en computadora y celular).
+- Pendiente del usuario: probar en un celular real (gestos, rendimiento y WhatsApp).
 
 ## Decisión (18/12/2026)
 - La propuesta es un **sitio nuevo, hecho desde cero**, independiente del WordPress + Divi
