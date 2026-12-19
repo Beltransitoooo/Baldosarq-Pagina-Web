@@ -69,6 +69,11 @@ const conBotones = Astro.slots.has('botones');
     z-index: 1;
   }
 
+  /* Sobre el amarillo suave, el rojo de la marca no llega a 4.5:1; el rojo oscuro sí. */
+  .antetitulo {
+    color: var(--rojo-oscuro);
+  }
+
   .cabecera--foto .antetitulo {
     color: var(--amarillo);
   }

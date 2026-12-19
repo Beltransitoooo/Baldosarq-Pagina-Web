@@ -34,7 +34,7 @@ const descripcion = [...new Set(sucursales.map((s) => s.data.ciudad))]
     <div class="contenedor">
       <ul class="sucursales sucursales--mapas" data-aparecer-grupo>
         {sucursales.map((s) => (
-          <TarjetaSucursal sucursal={s} mapa />
+          <TarjetaSucursal sucursal={s} mapa nivel="h2" />
         ))}
       </ul>
       <div class="redes-bloque" data-aparecer>

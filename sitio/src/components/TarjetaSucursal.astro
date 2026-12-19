@@ -7,9 +7,11 @@ import { enlaceMapa, enlaceMapaIncrustado, enlaceTelefono, textoTelefono } from 
 interface Props {
   sucursal: Sucursal;
   mapa?: boolean;
+  /** Nivel del título: h2 si la tarjeta va directo bajo el h1 de la página. */
+  nivel?: 'h2' | 'h3';
 }
 
-const { sucursal: s, mapa = false } = Astro.props;
+const { sucursal: s, mapa = false, nivel: Titulo = 'h3' } = Astro.props;
 ---
 
 <li class="sucursal" id={s.id}>
@@ -24,7 +26,7 @@ const { sucursal: s, mapa = false } = Astro.props;
   )}
   <div class="cuerpo">
     <p class="ciudad">{s.data.ciudad}</p>
-    <h3>{s.data.nombre}</h3>
+    <Titulo class="nombre">{s.data.nombre}</Titulo>
     <p class="direccion">{s.data.direccion}</p>
     <div class="acciones">
       <a class="boton boton--claro" href={enlaceTelefono(s.data.telefono)}>
@@ -68,7 +70,7 @@ const { sucursal: s, mapa = false } = Astro.props;
     color: var(--gris);
   }
 
-  h3 {
+  .nombre {
     font-size: 1.35rem;
     margin: 0.1rem 0 0.5rem;
   }

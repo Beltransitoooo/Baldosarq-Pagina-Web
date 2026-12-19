@@ -44,7 +44,7 @@ const nombresMarcas = [...new Set(tarjetas.map((c) => c.marca.data.nombre.replac
         {tarjetas.map((c) => (
           <li class="catalogo">
             <Foto nombre={c.marca.data.logo} alt={c.marca.data.nombre} class="catalogo__logo" sizes="240px" />
-            <h3>{c.nombre}</h3>
+            <h2>{c.nombre}</h2>
             <p class="catalogo__peso">
               PDF · {c.pesoMb} MB{c.pesoMb >= MB_PESADO && ' · pesado para datos móviles'}
             </p>
@@ -91,7 +91,7 @@ const nombresMarcas = [...new Set(tarjetas.map((c) => c.marca.data.nombre.replac
     margin-bottom: 0.5rem;
   }
 
-  .catalogo h3 {
+  .catalogo h2 {
     font-size: 1.15rem;
   }
 
