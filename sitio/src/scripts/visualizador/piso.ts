@@ -42,6 +42,8 @@ export const PROPORCION_RECTANGULAR = 1.15;
 const JUNTA_CM = 0.3;
 /** Variación de tono entre piezas (±3 %), como en un piso real. */
 const VARIACION_TONO = 0.06;
+/** Tiempo máximo de dibujo seguido (ms) antes de ceder el turno al navegador. */
+const TRAMO_MS = 12;
 
 export const esRectangular = (m: ModeloVisualizador) => m.medida[1] / m.medida[0] > PROPORCION_RECTANGULAR;
 
@@ -49,12 +51,10 @@ const imagenes = new Map<string, Promise<HTMLImageElement>>();
 function cargarImagen(src: string): Promise<HTMLImageElement> {
   let promesa = imagenes.get(src);
   if (!promesa) {
-    promesa = new Promise((ok, mal) => {
-      const im = new Image();
-      im.onload = () => ok(im);
-      im.onerror = mal;
-      im.src = src;
-    });
+    const im = new Image();
+    im.src = src;
+    // decode() descomprime la foto fuera del hilo principal antes de dibujarla.
+    promesa = im.decode().then(() => im);
     imagenes.set(src, promesa);
   }
   return promesa;
@@ -73,8 +73,17 @@ function aleatorio(semilla: number) {
 const hash = (texto: string) =>
   [...texto].reduce((a, c) => Math.imul(a ^ c.charCodeAt(0), 16777619), 2166136261);
 
-/** Dibuja el piso en `destino` y le da tamaño y posición dentro de la escena. */
-export async function pintarPiso(destino: HTMLCanvasElement, geo: Geometria, o: OpcionesPiso): Promise<void> {
+/**
+ * Dibuja el piso en `destino` y le da tamaño y posición dentro de la escena.
+ * Dibuja por tramos cortos para no congelar la página; si `vigente()` deja de ser
+ * verdadero (llegó otro cambio), se detiene y devuelve `false`.
+ */
+export async function pintarPiso(
+  destino: HTMLCanvasElement,
+  geo: Geometria,
+  o: OpcionesPiso,
+  vigente: () => boolean = () => true,
+): Promise<boolean> {
   const m = o.modelo;
   const caras = await Promise.all(m.variantes[o.variante]!.caras.map(cargarImagen));
   const [corto, largo] = m.medida;
@@ -103,8 +112,14 @@ export async function pintarPiso(destino: HTMLCanvasElement, geo: Geometria, o: 
   const azar = aleatorio(hash(m.slug + o.variante));
   const desfase = DESFASE[o.colocacion];
   const centro = geo.ancho / 2;
+  let inicioTramo = performance.now();
 
   for (let fila = 0, z = 0; z < geo.fondo; fila += 1, z += pd) {
+    if (performance.now() - inicioTramo > TRAMO_MS) {
+      await new Promise((r) => setTimeout(r));
+      if (!vigente()) return false;
+      inicioTramo = performance.now();
+    }
     const corrimiento = ((fila * desfase) % 1) * pw;
     // La primera pieza de cada fila arranca centrada en la pared (como se traza en obra).
     for (let x = centro - pw / 2 + corrimiento - Math.ceil(centro / pw + 1) * pw; x < geo.ancho; x += pw) {
@@ -127,4 +142,5 @@ export async function pintarPiso(destino: HTMLCanvasElement, geo: Geometria, o: 
       ctx.fillRect(px, pz, w, d);
     }
   }
+  return true;
 }

@@ -267,14 +267,16 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
     if (!reducir) lienzo.classList.add('cambiando');
     // Se dibuja fuera de pantalla y se copia al final, para no mostrar un piso a medias.
     const temporal = document.createElement('canvas');
+    const vigente = () => mio === turno; // si llega otro cambio, este dibujo ya no sirve
     try {
-      await pintarPiso(temporal, geo, estado);
+      if (!(await pintarPiso(temporal, geo, estado, vigente))) return;
     } catch {
+      if (!vigente()) return;
       cargando.textContent = 'No se pudieron cargar las piezas de este modelo.';
       cargando.hidden = false;
       return;
     }
-    if (mio !== turno) return; // llegó otro cambio mientras cargaban las imágenes
+    if (!vigente()) return; // llegó otro cambio mientras cargaban las imágenes
     lienzo.width = temporal.width;
     lienzo.height = temporal.height;
     lienzo.style.cssText = temporal.style.cssText;
