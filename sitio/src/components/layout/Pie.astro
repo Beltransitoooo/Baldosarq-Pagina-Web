@@ -1,0 +1,153 @@
+---
+/** Pie de página: marca, redes, enlaces, contacto y aviso legal del prototipo. */
+import Icono from '../iconos/Icono.astro';
+import { CONTACTO, PIE_COLUMNAS, REDES, SITIO } from '../../config/sitio';
+import { enlaceWhatsApp } from '../../lib/whatsapp';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor rejilla">
+    <div class="bloque-marca">
+      <p class="marca">{SITIO.nombre}</p>
+      <p>{SITIO.descripcionPie}</p>
+      <div class="redes">
+        {REDES.map((red) => (
+          <a href={red.url} target="_blank" rel="noopener" aria-label={`${red.nombre} de ${SITIO.nombre}`}>
+            <Icono nombre={red.icono} />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {PIE_COLUMNAS.map((columna) => (
+      <nav aria-label={columna.titulo}>
+        <p class="titulo">{columna.titulo}</p>
+        <ul>
+          {columna.enlaces.map((enlace) => (
+            <li>
+              <a href={enlace.ruta}>{enlace.texto}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+
+    <div>
+      <p class="titulo">Contacto</p>
+      <ul>
+        <li>
+          <a href={enlaceWhatsApp('Hola, quiero información')} target="_blank" rel="noopener">
+            WhatsApp {CONTACTO.whatsappCuliacanTexto}
+          </a>
+        </li>
+        <li>
+          <a href={CONTACTO.telefonoPrincipal.enlace}>Llamar a {CONTACTO.telefonoPrincipal.sucursal}</a>
+        </li>
+        <li>
+          <a href="/cotizar/">Solicitar cotización</a>
+        </li>
+      </ul>
+    </div>
+
+    <p class="legal">
+      Prototipo de propuesta de rediseño ({anio}). No es el sitio oficial de {SITIO.nombre}:{' '}
+      <a href={SITIO.sitioOficial} target="_blank" rel="noopener">
+        baldosarq.com
+      </a>
+      . Marcas, logotipos, textos e imágenes pertenecen a sus titulares y se usan solo como referencia visual
+      temporal. · <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    padding: 3rem 0 2rem;
+    background: var(--tinta);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.92rem;
+  }
+
+  .rejilla {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .marca {
+    margin-bottom: 0.5rem;
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--blanco);
+  }
+
+  .bloque-marca p:not(.marca) {
+    max-width: 36ch;
+  }
+
+  .redes {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .redes a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--blanco);
+  }
+
+  .redes a:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .titulo {
+    margin-bottom: 0.5rem;
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    color: var(--blanco);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  ul a {
+    display: inline-block;
+    padding: 0.3rem 0;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+  }
+
+  ul a:hover {
+    color: var(--blanco);
+    text-decoration: underline;
+  }
+
+  .legal {
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.85rem;
+  }
+
+  .legal a {
+    color: var(--blanco);
+  }
+
+  @media (min-width: 700px) {
+    .rejilla {
+      grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    }
+
+    .legal {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

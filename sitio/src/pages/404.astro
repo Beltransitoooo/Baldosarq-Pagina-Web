@@ -1,0 +1,50 @@
+---
+/** Página no encontrada. Vercel la sirve para cualquier URL que no exista. */
+import Base from '../layouts/Base.astro';
+import Icono from '../components/iconos/Icono.astro';
+---
+
+<Base titulo="Página no encontrada" descripcion="La página que buscas no existe o cambió de dirección.">
+  <section class="seccion no-encontrada">
+    <div class="contenedor">
+      <p class="antetitulo">Error 404</p>
+      <h1 class="titulo-pagina">Esta página no existe</h1>
+      <p class="texto-largo">
+        Puede que la dirección haya cambiado o tenga un error. Te dejamos algunos atajos para seguir.
+      </p>
+      <div class="botones" data-cta-referencia>
+        <a class="boton boton--rojo boton--grande" href="/">
+          Ir al inicio
+        </a>
+        <a class="boton boton--claro boton--grande" href="/pisos-y-azulejos/">
+          Ver pisos
+        </a>
+        <a class="boton boton--claro boton--grande" href="/cotizar/">
+          Cotizar
+        </a>
+      </div>
+      <a class="enlace-flecha" href="/sucursales/">
+        Ver sucursales y teléfonos <Icono nombre="flecha" />
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .no-encontrada {
+    background: var(--amarillo-suave);
+    padding: 5rem 0;
+  }
+
+  /* Sobre el amarillo suave, el rojo de la marca no llega a 4.5:1; el rojo oscuro sí. */
+  .antetitulo {
+    color: var(--rojo-oscuro);
+  }
+
+  .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0 1rem;
+  }
+</style>

@@ -1,0 +1,40 @@
+{
+  "nombre": "Dolomiti Black / Grey / Ivory",
+  "nombreCorto": "Dolomiti",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 60
+  },
+  "rectificado": false,
+  "acabado": "Mate",
+  "tiposAcabado": ["Mate"],
+  "apariencia": "Piedra",
+  "color": "Negro / Gris / Marfil",
+  "superficie": "Semiantiderrapante",
+  "uso": "Piso y muro",
+  "imagenes": {
+    "tarjeta": "dolomiti.jpg",
+    "ambientes": ["ambiente-dolomitti-grey-60x60-min.jpg", "ambiente-dolomitti-black-60x60-min.jpg"],
+    "otras": [],
+    "textura": "tx-dolomitti-ivory-60x60-4-pzas-min.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Black",
+      "piezas": ["pza-dolomitti-black-60x60-min.jpg"]
+    },
+    {
+      "nombre": "Grey",
+      "piezas": ["pza-dolomitti-grey-60x60-min.jpg"]
+    },
+    {
+      "nombre": "Ivory",
+      "piezas": ["pza-dolomitti-ivory-60x60-min.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/05/TX-Dolomitti.zip"
+  }
+}

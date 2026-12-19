@@ -1,0 +1,516 @@
+/*
+ * Visualizador de pisos. Lo carga solo /visualizador/.
+ * Es una hoja global (no con alcance) porque el script del visualizador crea la escena
+ * (capas, piso, reflejos, divisor) en el navegador, y esos elementos no llevan la clase
+ * de ámbito de Astro. Todas las clases empiezan con vz-, selector o segmento.
+ * Portado sin cambios visuales del prototipo (v0.5-publicacion).
+ */
+
+.vz {
+  display: grid;
+  gap: 1.5rem;
+}
+.vz__principal {
+  min-width: 0;
+}
+.vz__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.vz__herramientas {
+  display: flex;
+  gap: 0.4rem;
+}
+.vz-boton {
+  font: 700 0.88rem var(--fuente-titulos);
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 2px solid var(--linea);
+  background: var(--blanco);
+  color: var(--tinta);
+  cursor: pointer;
+  min-height: 40px;
+}
+.vz-boton:hover {
+  border-color: #bdb5a8;
+}
+.vz-boton[aria-pressed='true'] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--blanco);
+}
+.vz-boton--icono {
+  width: 40px;
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+.segmento {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+}
+.segmento__opcion {
+  position: relative;
+  cursor: pointer;
+}
+.segmento__opcion input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.segmento__opcion span {
+  display: block;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font: 700 0.86rem var(--fuente-titulos);
+  color: var(--gris);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+  white-space: nowrap;
+}
+.segmento__opcion:hover span {
+  color: var(--tinta);
+}
+.segmento__opcion input:checked + span {
+  background: var(--tinta);
+  color: var(--blanco);
+}
+.segmento__opcion input:focus-visible + span {
+  outline: 3px solid var(--naranja);
+  outline-offset: 1px;
+}
+
+.vz-escena {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio);
+  aspect-ratio: 4 / 3;
+  background: #e9e2d6;
+  box-shadow: var(--sombra);
+  isolation: isolate;
+  touch-action: pan-y;
+  --vz-vidrio: #dbe8ee;
+  --vz-cielo: #f6fbff;
+  --vz-espejo: #cfd9dc;
+  --vz-divisor: 50%;
+}
+.vz-escena:fullscreen {
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.vz-capa {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vz-pared {
+  bottom: auto;
+  overflow: hidden;
+}
+.vz-zoclo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #f7f4ef;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.vz-elemento {
+  position: absolute;
+}
+.vz-elemento svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.vz-piso {
+  perspective: var(--vz-perspectiva, 1000px);
+  perspective-origin: 50% var(--vz-fuga, 30%);
+  overflow: hidden;
+}
+.vz-piso--a {
+  clip-path: inset(0 calc(100% - var(--vz-divisor)) 0 0);
+}
+.vz-piso__lienzo {
+  position: absolute;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  transition: opacity 0.25s ease;
+  background: #cfc8bd;
+}
+.vz-piso__lienzo.cambiando {
+  opacity: 0.45;
+}
+.vz-sombreado {
+  background:
+    linear-gradient(180deg, rgba(40, 30, 20, 0.28), rgba(40, 30, 20, 0.08) 9%, transparent 30%),
+    radial-gradient(130% 90% at 50% 0%, transparent 55%, rgba(0, 0, 0, 0.18));
+}
+.vz-reflejos {
+  opacity: var(--vz-brillo, 0);
+  transition: opacity 0.3s ease;
+  filter: blur(1px);
+  clip-path: inset(var(--vz-base, 60%) 0 0 0);
+}
+.vz-reflejo-pared {
+  position: absolute;
+  left: 0;
+  right: 0;
+  transform: scaleY(-1);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.9), transparent 60%);
+  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.9), transparent 60%);
+}
+.vz-reflejo {
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent 75%);
+  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent 75%);
+}
+.vz-sombra {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.18) 60%, transparent);
+}
+.vz-noche::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(28, 32, 62);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.vz-luz {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 210, 140, 0.9),
+    rgba(255, 180, 100, 0.3) 50%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.es-noche .vz-noche::before {
+  opacity: 0.62;
+}
+.es-noche .vz-luz {
+  opacity: 1;
+}
+.es-noche {
+  --vz-vidrio: #24304d;
+  --vz-cielo: #3b4a6e;
+  --vz-espejo: #8f8a80;
+}
+
+.vz-escena__cargando[hidden] {
+  display: none;
+}
+.vz-escena__cargando {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-weight: 600;
+  color: var(--gris);
+  z-index: 5;
+}
+.vz-escena__aviso {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  margin: 0;
+  max-width: 70%;
+  text-align: right;
+  font-size: 0.66rem;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.vz-divisor {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.vz-divisor__linea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--vz-divisor);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--blanco);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.vz-divisor__manija {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--tinta);
+  font-weight: 800;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+.vz-divisor__rango {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  opacity: 0;
+  height: 1px;
+}
+.vz-divisor__rango:focus-visible + .vz-divisor__linea .vz-divisor__manija {
+  outline: 3px solid var(--naranja);
+}
+.vz-divisor__etiqueta {
+  position: absolute;
+  top: 0.6rem;
+  max-width: 45%;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  font: 700 0.78rem var(--fuente-titulos);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vz-divisor__etiqueta--a {
+  left: 0.6rem;
+}
+.vz-divisor__etiqueta--b {
+  right: 0.6rem;
+}
+
+.vz__ayuda {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+.vz__resumen {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.vz__modelo {
+  margin: 0;
+  font: 800 1.25rem/1.2 var(--fuente-titulos);
+}
+.vz__datos {
+  margin: 0.2rem 0 0;
+  color: var(--gris);
+  font-size: 0.92rem;
+}
+.vz__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.vz__ajustes {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+.vz-ajuste {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.vz-ajuste[hidden] {
+  display: none;
+}
+.vz-ajuste legend {
+  font: 700 0.8rem var(--fuente-titulos);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gris);
+  margin-bottom: 0.4rem;
+}
+.vz-ajuste .segmento {
+  background: var(--crema);
+}
+.vz-calc {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+.vz-calc__titulo {
+  font-size: 1.05rem;
+  margin: 0 0 0.75rem;
+}
+.vz-calc__campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.vz-calc__resultado {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+.vz-calc__resultado span {
+  display: block;
+  color: var(--gris);
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+.vz__catalogo .selector__opcion span small {
+  display: block;
+  font: 400 0.78rem var(--fuente-texto);
+  color: var(--gris);
+  margin-top: 0.1rem;
+}
+
+.selector {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.selector__opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem;
+  min-height: 56px;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  border: 2px solid var(--linea);
+  cursor: pointer;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  transition: border-color 0.15s ease;
+}
+.selector__opcion:hover {
+  border-color: #bdb5a8;
+}
+.selector__opcion input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.selector__opcion:has(input:checked) {
+  border-color: var(--tinta);
+}
+.selector__opcion:has(input:focus-visible) {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+.selector__opcion[hidden] {
+  display: none;
+}
+.selector__muestra {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  flex: none;
+  object-fit: cover;
+}
+
+@media (min-width: 1060px) {
+  .vz {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .vz-escena {
+    aspect-ratio: 16 / 10;
+  }
+  .vz__resumen {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .vz__ajustes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vz__catalogo {
+    position: sticky;
+    top: 90px;
+  }
+  .selector--lista {
+    max-height: calc(100vh - 190px);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+}
+
+/* Visualizador en celular y tableta: la escena se queda a la vista mientras eliges modelo y ajustes. */
+@media (max-width: 1059px) {
+  .vz__principal {
+    display: contents;
+  }
+  .vz__barra {
+    order: 1;
+    margin-bottom: 0;
+  }
+  .vz-escena {
+    order: 2;
+  }
+  .vz__ayuda {
+    order: 3;
+    margin-top: -0.75rem;
+  }
+  .vz__resumen {
+    order: 4;
+    margin-top: 0;
+  }
+  .vz__catalogo {
+    order: 5;
+  }
+  .vz__ajustes {
+    order: 6;
+    margin-top: 0;
+  }
+  .vz-calc {
+    order: 7;
+    margin-top: 0;
+  }
+  .vz {
+    gap: 1rem;
+  }
+  .vz-escena__aviso {
+    font-size: 0.56rem;
+    max-width: 62%;
+  }
+}
+@media (max-width: 1059px) and (min-height: 640px) {
+  .vz-escena {
+    position: sticky;
+    top: 76px;
+    z-index: 5;
+  }
+}

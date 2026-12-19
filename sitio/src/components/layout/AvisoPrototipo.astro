@@ -1,0 +1,36 @@
+---
+/** Franja superior que aclara que el sitio es un prototipo y no el sitio oficial. */
+import { SITIO } from '../../config/sitio';
+---
+
+<div class="aviso-prototipo" role="note">
+  <p>
+    <strong>Prototipo de propuesta de rediseño.</strong> No es el sitio oficial de {SITIO.nombre}. Las
+    imágenes son de prueba, externas y propiedad de su titular; se usan solo para presentación visual
+    temporal.{' '}
+    <a href={SITIO.sitioOficial} target="_blank" rel="noopener">
+      Ir al sitio oficial
+    </a>
+  </p>
+</div>
+
+<style>
+  .aviso-prototipo {
+    background: var(--tinta);
+    color: #f3efe8;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  p {
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: 0.45rem 1.25rem;
+  }
+
+  a {
+    color: var(--amarillo);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>

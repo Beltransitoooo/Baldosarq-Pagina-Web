@@ -1,0 +1,9 @@
+dist/
+.astro/
+node_modules/
+package-lock.json
+public/
+
+# Resultados de las pruebas de Playwright
+test-results/
+playwright-report/

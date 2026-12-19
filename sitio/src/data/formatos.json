@@ -1,0 +1,276 @@
+[
+  {
+    "id": "10x20",
+    "medida": {
+      "ancho": 10,
+      "largo": 20
+    },
+    "modelos": [
+      {
+        "nombre": "Metro",
+        "imagen": "piso-10x20-metro-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "15x15",
+    "medida": {
+      "ancho": 15,
+      "largo": 15
+    },
+    "modelos": [
+      {
+        "nombre": "Gamma",
+        "imagen": "piso-15x15-gamma-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "30x30",
+    "medida": {
+      "ancho": 30,
+      "largo": 30
+    },
+    "modelos": [
+      {
+        "nombre": "Cubic",
+        "imagen": "piso-30x30-cubic-ambiente.jpg"
+      },
+      {
+        "nombre": "Stick Hexa",
+        "imagen": "piso-30x30-stick-hexa-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "33x33",
+    "medida": {
+      "ancho": 33,
+      "largo": 33
+    },
+    "modelos": [
+      {
+        "nombre": "Mosaico Veneciano",
+        "imagen": "piso-33x33-mosaico-veneciano-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "20x60",
+    "medida": {
+      "ancho": 20,
+      "largo": 60
+    },
+    "modelos": [
+      {
+        "nombre": "Velvet",
+        "imagen": "piso-20x60-velvet-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "30x60",
+    "medida": {
+      "ancho": 30,
+      "largo": 60
+    },
+    "modelos": [
+      {
+        "nombre": "Artico",
+        "imagen": "piso-30x60-artico-ambiente.jpg"
+      },
+      {
+        "nombre": "Black Beauty",
+        "imagen": "piso-30x60-black-beauty-ambiente.jpg"
+      },
+      {
+        "nombre": "Drake",
+        "imagen": "piso-30x60-drake-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "20x120",
+    "medida": {
+      "ancho": 20,
+      "largo": 120
+    },
+    "modelos": [
+      {
+        "nombre": "Ebano",
+        "imagen": "piso-20x120-ebano-ambiente.jpg"
+      },
+      {
+        "nombre": "Nebraska",
+        "imagen": "piso-20x120-nebraska-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "30x90",
+    "medida": {
+      "ancho": 30,
+      "largo": 90
+    },
+    "modelos": [
+      {
+        "nombre": "Cardiff",
+        "imagen": "piso-30x90-cardiff-ambiente.jpg"
+      },
+      {
+        "nombre": "Malibu",
+        "imagen": "piso-30x90-malibu-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "60x60",
+    "medida": {
+      "ancho": 60,
+      "largo": 60
+    },
+    "modelos": [
+      {
+        "nombre": "City",
+        "imagen": "piso-60x60-city-ambiente.jpg"
+      },
+      {
+        "nombre": "Dumas",
+        "imagen": "piso-60x60-dumas-ambiente.jpg"
+      },
+      {
+        "nombre": "Statuario",
+        "imagen": "piso-60x60-statuario-ambiente.jpg"
+      },
+      {
+        "nombre": "Architech",
+        "imagen": "piso-porcelanato-60x60-architech-ambiente.jpg"
+      },
+      {
+        "nombre": "Urbantek",
+        "imagen": "piso-porcelanato-60x60-urbantek-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "80x80",
+    "medida": {
+      "ancho": 80,
+      "largo": 80
+    },
+    "modelos": [
+      {
+        "nombre": "Toscana 80 Plus",
+        "imagen": "piso-80x80-toscana-80-plus-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "60x120",
+    "medida": {
+      "ancho": 60,
+      "largo": 120
+    },
+    "modelos": [
+      {
+        "nombre": "Calpe",
+        "imagen": "pisos-60x120-calpe-ambiente.jpg"
+      },
+      {
+        "nombre": "Cantabria",
+        "imagen": "pisos-60x120-cantabria-ambiente.jpg"
+      },
+      {
+        "nombre": "Ibiza",
+        "imagen": "pisos-60x120-ibiza-ambiente.jpg"
+      },
+      {
+        "nombre": "Aveiro",
+        "imagen": "porcelanato-60x120-aveiro-ambiente.jpg"
+      },
+      {
+        "nombre": "Budapest",
+        "imagen": "porcelanato-60x120-budapest-ambiente.jpg"
+      },
+      {
+        "nombre": "Burlington",
+        "imagen": "porcelanato-60x120-burlington-ambiente.jpg"
+      },
+      {
+        "nombre": "Carrara Gold",
+        "imagen": "porcelanato-60x120-carrara-gold-ambiente.jpg"
+      },
+      {
+        "nombre": "Busan",
+        "imagen": "porcelanato-60x120-marmolizado-busan-ambiente.jpg"
+      },
+      {
+        "nombre": "Carrara Polaris",
+        "imagen": "porcelanato-60x120-marmolizado-carrara-polaris-ambiente.jpg"
+      },
+      {
+        "nombre": "Thassos 120",
+        "imagen": "vitropiso-60x120-thassos-120-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "80x160",
+    "medida": {
+      "ancho": 80,
+      "largo": 160
+    },
+    "modelos": [
+      {
+        "nombre": "Denali",
+        "imagen": "piso-80x160-denali-ambiente.jpg"
+      },
+      {
+        "nombre": "Milos",
+        "imagen": "piso-80x160-milos-ambiente.jpg"
+      },
+      {
+        "nombre": "Rockstone",
+        "imagen": "piso-80x160-rockstone-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "120x120",
+    "medida": {
+      "ancho": 120,
+      "largo": 120
+    },
+    "modelos": [
+      {
+        "nombre": "Dove",
+        "imagen": "piso-120x120-dove-ambiente.jpg"
+      },
+      {
+        "nombre": "Ettiene",
+        "imagen": "piso-120x120-ettiene-ambiente.jpg"
+      },
+      {
+        "nombre": "Opera",
+        "imagen": "piso-120x120-opera-ambiente.jpg"
+      }
+    ]
+  },
+  {
+    "id": "120x240",
+    "medida": {
+      "ancho": 120,
+      "largo": 240
+    },
+    "modelos": [
+      {
+        "nombre": "Dove",
+        "imagen": "piso-120x240-dove-ambiente.jpg"
+      },
+      {
+        "nombre": "Opera",
+        "imagen": "piso-120x240-opera-ambiente.jpg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import BloqueAsesoria from '../components/BloqueAsesoria.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Foto from '../components/Foto.astro';
+import FotoGaleria from '../components/FotoGaleria.astro';
+import Migas from '../components/Migas.astro';
+import Icono from '../components/iconos/Icono.astro';
+import { obtenerProductos, obtenerMarcas, textoCiudades } from '../lib/datos';
+import { formatoProducto } from '../lib/productos';
+
+const [productos, marcas, ciudades] = await Promise.all([
+  obtenerProductos(),
+  obtenerMarcas(),
+  textoCiudades(),
+]);
+
+// "19 modelos de Castel y Arko en formatos de 22.5 × 60 a 60 × 120 cm…", calculado de los datos.
+const marcasPisos = new Intl.ListFormat('es', { type: 'conjunction' }).format(
+  marcas.filter((m) => productos.some((p) => p.data.marca.id === m.id)).map((m) => m.data.nombre),
+);
+const porArea = [...productos].sort(
+  (a, b) => a.data.medida.ancho * a.data.medida.largo - b.data.medida.ancho * b.data.medida.largo,
+);
+const formatoMenor = formatoProducto(porArea[0]!).replace(' cm', '');
+const formatoMayor = formatoProducto(porArea.at(-1)!);
+
+const categorias = [
+  {
+    href: '/pisos-y-azulejos/',
+    nombre: 'Pisos y azulejos',
+    texto: `${productos.length} modelos de ${marcasPisos} en formatos de ${formatoMenor} a ${formatoMayor}, con apariencia de mármol, piedra, cemento y madera.`,
+    foto: 'ambiente-northstone-black-60x120-1.jpg',
+  },
+  {
+    href: '/muebles-de-bano/',
+    nombre: 'Muebles de baño',
+    texto: 'Lavabos, sanitarios y tinas para espacios nuevos o remodelaciones, con diseño previo de tu baño.',
+    foto: 'banera-2-min.jpg',
+  },
+  {
+    href: '/griferia/',
+    nombre: 'Grifería',
+    texto: 'Llaves, mezcladoras, regaderas y accesorios, incluida grifería de bajo consumo.',
+    foto: 'mezcladoras-2-min.jpg',
+  },
+];
+---
+
+<Base titulo="Productos" descripcion={`Pisos, azulejos, muebles de baño y grifería en ${ciudades}.`}>
+  <Migas pasos={[{ texto: 'Productos' }]} />
+  <Cabecera
+    antetitulo="Productos"
+    titulo="Todo para tu piso, baño y cocina"
+    texto="Pisos, azulejos, muebles de baño y grifería de marcas reconocidas, con asesoría para elegir lo que mejor va con tu espacio."
+    imagen="pisos-y-azulejos-6-min.jpg"
+  />
+
+  <section class="seccion">
+    <div class="contenedor">
+      <ul class="cats-grandes" data-aparecer-grupo>
+        {categorias.map((c) => (
+          <li class="cat-grande">
+            <a href={c.href}>
+              <Foto nombre={c.foto} alt="" class="cat-grande__foto" sizes="(min-width: 1060px) 33vw, 100vw" />
+              <span class="cat-grande__cuerpo">
+                <span class="cat-grande__nombre">{c.nombre}</span>
+                <span class="cat-grande__texto">{c.texto}</span>
+                <span class="enlace-flecha">
+                  Ver {c.nombre.toLowerCase()} <Icono nombre="flecha" />
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema">
+    <div class="contenedor dos-columnas" data-aparecer>
+      <div>
+        <p class="antetitulo">Diseño en 3D</p>
+        <h2 class="titulo-seccion">Crea tu espacio ideal con nosotros</h2>
+        <p class="texto-largo">
+          En Baldosarq queremos que tomes una decisión informada y que estés 100% satisfecho con tu compra.
+          Por eso ofrecemos un servicio de diseño en 3D para que veas cómo quedará tu espacio con nuestros
+          productos instalados, antes de invertir.
+        </p>
+        <p class="texto-largo">
+          Nuestro equipo de expertos estará a tu disposición para resolver cualquier duda durante el proceso.
+        </p>
+        <a class="boton boton--rojo boton--grande" href="/servicios/#diseno">
+          Conocer el servicio de diseño
+        </a>
+      </div>
+      <div class="dos-fotos">
+        <FotoGaleria
+          forma="vertical"
+          nombre="pisos-y-azulejos-3-min.jpg"
+          titulo="Proyecto con piso Baldosarq"
+          grupo="productos"
+          sizes="(min-width: 1060px) 25vw, 50vw"
+        />
+        <FotoGaleria
+          forma="vertical"
+          nombre="disenos-baldosarq.jpg"
+          titulo="Diseño de espacios en Baldosarq"
+          grupo="productos"
+          sizes="(min-width: 1060px) 25vw, 50vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <BloqueAsesoria />
+</Base>
+
+<style>
+  .cats-grandes {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .cat-grande a {
+    display: grid;
+    text-decoration: none;
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    overflow: hidden;
+    height: 100%;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .cat-grande a:hover {
+    box-shadow: var(--sombra);
+  }
+
+  .cat-grande__foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .cat-grande__cuerpo {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.25rem 1.25rem 0.75rem;
+  }
+
+  .cat-grande__nombre {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 1.5rem;
+  }
+
+  .cat-grande__texto {
+    color: var(--gris);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 700px) {
+    .cats-grandes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

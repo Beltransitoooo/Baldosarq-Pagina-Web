@@ -1,0 +1,111 @@
+---
+/**
+ * Tarjeta de un modelo de piso: foto de ambiente y, al pasar el cursor, la pieza.
+ * Lleva los datos que usan los filtros del listado (formato, apariencia y acabado).
+ */
+import Foto from './Foto.astro';
+import { getEntry } from 'astro:content';
+import type { Producto } from '../lib/datos';
+import { fotoTarjeta, formatoProducto, textoAcabados, urlProducto } from '../lib/productos';
+
+interface Props {
+  producto: Producto;
+  /** Nivel del título según la jerarquía de la página. */
+  nivel?: 'h2' | 'h3';
+}
+
+const { producto: p, nivel: Titulo = 'h3' } = Astro.props;
+const marca = await getEntry(p.data.marca);
+const formato = formatoProducto(p);
+const acabados = textoAcabados(p);
+const tamano = '(min-width: 1060px) 25vw, (min-width: 700px) 33vw, 50vw';
+---
+
+<li
+  class="tarjeta-prod"
+  data-formato={formato}
+  data-apariencia={p.data.apariencia}
+  data-acabado={p.data.tiposAcabado.join('|')}
+>
+  <a href={urlProducto(p.id)}>
+    <span class="fotos">
+      <Foto nombre={fotoTarjeta(p)} alt={`Ambiente con piso ${p.data.nombre}`} sizes={tamano} />
+      <Foto nombre={p.data.imagenes.tarjeta} alt={`Pieza ${p.data.nombre}`} sizes={tamano} class="pieza" />
+    </span>
+    <span class="marca">{marca.data.nombre}</span>
+    <Titulo class="nombre">{p.data.nombre}</Titulo>
+    <span class="datos">
+      {formato} · {acabados}
+    </span>
+  </a>
+</li>
+
+<style>
+  a {
+    display: block;
+    text-decoration: none;
+  }
+
+  .fotos {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: var(--radio);
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+    background: var(--crema);
+  }
+
+  .fotos :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      opacity 0.35s ease,
+      transform 0.5s var(--curva-salida);
+  }
+
+  .fotos .pieza {
+    opacity: 0;
+    object-fit: contain;
+    background: var(--blanco);
+  }
+
+  a:hover .pieza,
+  a:focus-visible .pieza {
+    opacity: 1;
+  }
+
+  .marca {
+    display: block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gris);
+  }
+
+  .nombre {
+    font-family: var(--fuente-titulos);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0.15rem 0 0.2rem;
+    line-height: 1.2;
+  }
+
+  a:hover .nombre {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .datos {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
+
+  .tarjeta-prod[hidden] {
+    display: none;
+  }
+</style>

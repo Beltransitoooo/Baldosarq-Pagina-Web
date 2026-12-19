@@ -1,0 +1,501 @@
+---
+/**
+ * Formulario de cotización. Arma un mensaje y lo abre en WhatsApp de la sucursal
+ * elegida; el sitio no guarda datos. El script del formulario se agrega en el paso 6.
+ */
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Migas from '../components/Migas.astro';
+import Icono from '../components/iconos/Icono.astro';
+import { obtenerProductos, obtenerSucursales } from '../lib/datos';
+import { formatoProducto } from '../lib/productos';
+
+const [productos, sucursales] = await Promise.all([obtenerProductos(), obtenerSucursales()]);
+const modelos = await Promise.all(
+  productos.map(async (p) => ({
+    id: p.id,
+    nombre: p.data.nombre,
+    formato: formatoProducto(p),
+    marca: (await getEntry(p.data.marca)).data.nombre,
+  })),
+);
+
+const espacios = [
+  'Sala y comedor',
+  'Cocina',
+  'Baño',
+  'Recámara',
+  'Exterior o terraza',
+  'Toda la casa',
+  'Negocio u oficina',
+];
+---
+
+<Base
+  titulo="Cotiza tu proyecto"
+  descripcion="Cotiza pisos, muebles de baño y grifería en Baldosarq. Respuesta por WhatsApp."
+  ctaFijo={false}
+>
+  <Migas pasos={[{ texto: 'Cotizar' }]} />
+
+  <section class="seccion seccion--crema">
+    <div class="contenedor cotizar">
+      <div class="cotizar__intro">
+        <p class="antetitulo">Cotización</p>
+        <h1 class="titulo-pagina">Cotiza tu proyecto</h1>
+        <p>
+          Llena los datos que sepas y te respondemos por WhatsApp. Si no tienes las medidas exactas, no pasa
+          nada: te ayudamos a calcularlas.
+        </p>
+        <ul class="cotizar__ventajas">
+          <li>Respuesta por WhatsApp</li>
+          <li>Con o sin instalación</li>
+          <li>Diseño en 3D si lo necesitas</li>
+        </ul>
+        <Foto
+          nombre="ventas-baldosarq.jpg"
+          alt="Asesoría en sucursal Baldosarq"
+          class="cotizar__foto"
+          sizes="(min-width: 1060px) 35vw, 100vw"
+        />
+      </div>
+
+      <form class="formulario" id="form-cotizar" novalidate data-cotizar>
+        <fieldset>
+          <legend>1. ¿Qué necesitas?</legend>
+          <div class="opciones-botones" role="group" aria-label="Producto">
+            <label>
+              <input type="checkbox" name="producto" value="Pisos y azulejos" checked />
+              <span>Pisos y azulejos</span>
+            </label>
+            <label>
+              <input type="checkbox" name="producto" value="Muebles de baño" />
+              <span>Muebles de baño</span>
+            </label>
+            <label>
+              <input type="checkbox" name="producto" value="Grifería" />
+              <span>Grifería</span>
+            </label>
+          </div>
+          <label class="campo">
+            <span>
+              Modelo de piso <span class="opcional">(opcional)</span>
+            </span>
+            <select name="modelo">
+              <option value="">Aún no sé / quiero asesoría</option>
+              {modelos.map((m) => (
+                <option value={m.id} data-texto={`${m.marca} ${m.nombre} (${m.formato})`}>
+                  {m.nombre} · {m.formato}
+                </option>
+              ))}
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Tu espacio</legend>
+          <div class="campos-2">
+            <label class="campo">
+              Tipo de espacio
+              <select name="espacio" required>
+                <option value="">Elige una opción</option>
+                {espacios.map((e) => (
+                  <option>{e}</option>
+                ))}
+              </select>
+              <span class="campo__error" hidden>
+                Elige el tipo de espacio.
+              </span>
+            </label>
+            <label class="campo">
+              Proyecto
+              <select name="proyecto">
+                <option>Remodelación</option>
+                <option>Construcción nueva</option>
+              </select>
+            </label>
+          </div>
+          <div class="calculadora">
+            <p class="calculadora__titulo">Metros cuadrados</p>
+            <div class="campos-3">
+              <label class="campo">
+                Largo (m)
+                <input type="number" name="largo" min="0" step="0.01" inputmode="decimal" />
+              </label>
+              <label class="campo">
+                Ancho (m)
+                <input type="number" name="ancho" min="0" step="0.01" inputmode="decimal" />
+              </label>
+              <label class="campo">
+                Total (m²)
+                <input
+                  type="number"
+                  name="m2"
+                  min="0"
+                  step="0.01"
+                  inputmode="decimal"
+                  aria-describedby="ayuda-m2"
+                />
+              </label>
+            </div>
+            <p class="campo__ayuda" id="ayuda-m2">
+              Escribe largo y ancho para calcularlo, o el total directo. <span data-merma></span>
+            </p>
+          </div>
+          <fieldset class="sub">
+            <legend>¿Necesitas instalación?</legend>
+            <div class="opciones-botones">
+              <label>
+                <input type="radio" name="instalacion" value="Sí" checked />
+                <span>Sí</span>
+              </label>
+              <label>
+                <input type="radio" name="instalacion" value="No" />
+                <span>No, solo material</span>
+              </label>
+              <label>
+                <input type="radio" name="instalacion" value="No sé" />
+                <span>No sé</span>
+              </label>
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. ¿Dónde te atendemos?</legend>
+          <div class="campos-2">
+            <label class="campo">
+              Sucursal
+              <select name="sucursal">
+                {sucursales.map((s) => (
+                  <option value={s.id} data-wa={s.data.whatsapp}>
+                    {s.data.nombre === s.data.ciudad ? s.data.nombre : `${s.data.nombre} · ${s.data.ciudad}`}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label class="campo">
+              <span>
+                Tu nombre <span class="opcional">(opcional)</span>
+              </span>
+              <input type="text" name="nombre" autocomplete="given-name" maxlength="60" />
+            </label>
+          </div>
+          <label class="campo">
+            <span>
+              Comentarios <span class="opcional">(opcional)</span>
+            </span>
+            <textarea
+              name="comentarios"
+              rows="3"
+              maxlength="500"
+              placeholder="Por ejemplo: quiero quitar el piso actual, tengo fotos del espacio…"
+            ></textarea>
+          </label>
+        </fieldset>
+
+        <div class="formulario__resumen" aria-live="polite">
+          <p class="formulario__resumen-titulo">Tu mensaje</p>
+          <pre data-resumen></pre>
+        </div>
+        <button type="submit" class="boton boton--rojo boton--grande boton--ancho">
+          <Icono nombre="whatsapp" /> Enviar por WhatsApp
+        </button>
+        <p class="formulario__privacidad">
+          Al enviar se abre WhatsApp con tu mensaje; este sitio no guarda tus datos. Consulta el{' '}
+          <a href="/aviso-de-privacidad/">aviso de privacidad</a>.
+        </p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  /**
+   * Formulario de cotización: calcula los m², arma el mensaje y abre WhatsApp con la
+   * sucursal elegida. No guarda ni envía datos a ningún servidor.
+   *
+   * Desde una ficha o el visualizador pueden llegar `?modelo=`, `espacio=`, `m2=` y `nota=`.
+   */
+  import { enlaceWhatsApp } from '../lib/whatsapp';
+
+  const MERMA = 1.1; // 10 % extra para cortes y reposición.
+  const MAX_NOTA = 500;
+
+  const form = document.querySelector<HTMLFormElement>('[data-cotizar]');
+
+  if (form) {
+    const campo = <T extends Element>(nombre: string) => form.elements.namedItem(nombre) as unknown as T;
+    const modelo = campo<HTMLSelectElement>('modelo');
+    const espacio = campo<HTMLSelectElement>('espacio');
+    const proyecto = campo<HTMLSelectElement>('proyecto');
+    const largo = campo<HTMLInputElement>('largo');
+    const ancho = campo<HTMLInputElement>('ancho');
+    const m2 = campo<HTMLInputElement>('m2');
+    const sucursal = campo<HTMLSelectElement>('sucursal');
+    const nombre = campo<HTMLInputElement>('nombre');
+    const comentarios = campo<HTMLTextAreaElement>('comentarios');
+    const resumen = document.querySelector('[data-resumen]')!;
+    const merma = document.querySelector('[data-merma]')!;
+    const errorEspacio = espacio.closest('.campo')!.querySelector<HTMLElement>('.campo__error')!;
+
+    // Datos precargados desde la URL; solo se aceptan valores que existan en el formulario.
+    const params = new URLSearchParams(location.search);
+    const elegirSiExiste = (select: HTMLSelectElement, valor: string | null) => {
+      if (valor && [...select.options].some((o) => o.value === valor)) select.value = valor;
+    };
+    elegirSiExiste(modelo, params.get('modelo'));
+    elegirSiExiste(espacio, params.get('espacio'));
+    const m2Inicial = Number.parseFloat(params.get('m2') ?? '');
+    if (m2Inicial > 0) m2.value = m2Inicial.toFixed(2);
+    const nota = params.get('nota');
+    if (nota) comentarios.value = nota.slice(0, MAX_NOTA);
+
+    const calcular = () => {
+      const l = Number.parseFloat(largo.value);
+      const a = Number.parseFloat(ancho.value);
+      if (l > 0 && a > 0) m2.value = (l * a).toFixed(2);
+      const total = Number.parseFloat(m2.value);
+      merma.textContent =
+        total > 0
+          ? `Recomendación general: considera alrededor de ${(total * MERMA).toFixed(1)} m² (10 % extra para cortes y reposición).`
+          : '';
+    };
+
+    const mensaje = () => {
+      const productos = [...form.querySelectorAll<HTMLInputElement>('input[name="producto"]:checked')].map(
+        (c) => c.value,
+      );
+      const opcionModelo = modelo.selectedOptions[0];
+      const instalacion = form.querySelector<HTMLInputElement>('input[name="instalacion"]:checked')!.value;
+      return [
+        'Hola, quiero una cotización.',
+        nombre.value.trim() && `Nombre: ${nombre.value.trim()}`,
+        productos.length > 0 && `Producto: ${productos.join(', ')}`,
+        opcionModelo?.value && `Modelo: ${opcionModelo.dataset.texto}`,
+        espacio.value && `Espacio: ${espacio.value} (${proyecto.value.toLowerCase()})`,
+        m2.value && `Superficie: ${m2.value} m²`,
+        `Instalación: ${instalacion}`,
+        `Sucursal: ${sucursal.selectedOptions[0]!.textContent!.trim()}`,
+        comentarios.value.trim() && `Comentarios: ${comentarios.value.trim()}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+    };
+
+    const actualizar = () => {
+      calcular();
+      resumen.textContent = mensaje();
+    };
+    form.addEventListener('input', actualizar);
+    form.addEventListener('change', actualizar);
+    actualizar();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!espacio.value) {
+        espacio.setAttribute('aria-invalid', 'true');
+        errorEspacio.hidden = false;
+        espacio.focus();
+        return;
+      }
+      espacio.removeAttribute('aria-invalid');
+      errorEspacio.hidden = true;
+      window.open(enlaceWhatsApp(mensaje(), sucursal.selectedOptions[0]!.dataset.wa), '_blank', 'noopener');
+    });
+  }
+</script>
+
+<style>
+  .cotizar {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .cotizar__intro > p:not(.antetitulo) {
+    color: var(--gris);
+    margin-bottom: 1rem;
+  }
+
+  .cotizar__ventajas {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cotizar__ventajas li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  .cotizar__ventajas li::before {
+    content: '✓';
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--amarillo);
+    font-size: 0.8rem;
+  }
+
+  .cotizar__foto {
+    display: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radio);
+  }
+
+  .formulario {
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: calc(var(--radio) * 1.5);
+    padding: 1.5rem 1.25rem;
+    box-shadow: var(--sombra);
+  }
+
+  .formulario fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.75rem;
+    min-width: 0;
+  }
+
+  .formulario legend {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding: 0;
+  }
+
+  .formulario fieldset.sub legend {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .campos-2,
+  .campos-3 {
+    display: grid;
+    gap: 0 0.75rem;
+  }
+
+  .campos-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .opciones-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .opciones-botones label {
+    position: relative;
+  }
+
+  .opciones-botones input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .opciones-botones span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 1rem;
+    border: 1.5px solid var(--linea);
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .opciones-botones input:checked + span {
+    background: var(--tinta);
+    color: var(--blanco);
+    border-color: var(--tinta);
+  }
+
+  .opciones-botones input:focus-visible + span {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 2px;
+  }
+
+  .calculadora {
+    background: var(--crema);
+    border-radius: var(--radio);
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .calculadora__titulo {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .calculadora .campo {
+    margin-bottom: 0.5rem;
+  }
+
+  .formulario__resumen {
+    background: var(--crema);
+    border-radius: var(--radio);
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .formulario__resumen-titulo {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--gris);
+    margin-bottom: 0.35rem;
+  }
+
+  .formulario__resumen pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: var(--fuente-texto);
+    font-size: 0.9rem;
+  }
+
+  .formulario__privacidad {
+    font-size: 0.82rem;
+    color: var(--gris);
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+
+  @media (min-width: 700px) {
+    .campos-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .cotizar {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .cotizar__intro {
+      position: sticky;
+      top: 100px;
+    }
+
+    .cotizar__foto {
+      display: block;
+    }
+
+    .formulario {
+      padding: 2rem;
+    }
+  }
+</style>

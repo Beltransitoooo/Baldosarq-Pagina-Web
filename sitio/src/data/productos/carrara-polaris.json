@@ -1,0 +1,33 @@
+{
+  "nombre": "Carrara Polaris Pulido / Estructurado",
+  "nombreCorto": "Carrara Polaris",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 120
+  },
+  "rectificado": true,
+  "acabado": "Vitrificado pulido / estructurado mate",
+  "tiposAcabado": ["Brillante", "Mate estructurado"],
+  "apariencia": "Mármol",
+  "color": "Blanco",
+  "superficie": "Liso / Relieve o estructurado",
+  "uso": "Piso y muro",
+  "destacado": 1,
+  "imagenes": {
+    "tarjeta": "carrara-polaris.jpg",
+    "ambientes": ["ambiente-carrara-polaris-pulido-60x120-1.jpg"],
+    "otras": [],
+    "textura": "tx-carrara-polaris-60x120-4-pzas-scaled.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Único",
+      "piezas": ["pza-2-carrara-polaris-60x120-1.jpg", "pza-1-carrara-polaris-60x120.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-CARRARA-POLARIS-60x120-4-pzas-3.zip"
+  }
+}

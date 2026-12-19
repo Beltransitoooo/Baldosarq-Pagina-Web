@@ -1,0 +1,122 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BloqueAsesoria from '../components/BloqueAsesoria.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Foto from '../components/Foto.astro';
+import Migas from '../components/Migas.astro';
+import Icono from '../components/iconos/Icono.astro';
+import { obtenerCatalogos, obtenerProductos } from '../lib/datos';
+
+/** A partir de este peso se avisa que el PDF es pesado para datos móviles. */
+const MB_PESADO = 15;
+
+const [catalogos, productos] = await Promise.all([obtenerCatalogos(), obtenerProductos()]);
+const tarjetas = await Promise.all(
+  catalogos.map(async (c) => ({ ...c.data, marca: await getEntry(c.data.marca) })),
+);
+const nombresMarcas = [...new Set(tarjetas.map((c) => c.marca.data.nombre.replace(' · ', ' ')))];
+---
+
+<Base
+  titulo="Catálogos"
+  descripcion={`Catálogos de ${new Intl.ListFormat('es', { type: 'conjunction' }).format(nombresMarcas)}.`}
+>
+  <Migas pasos={[{ texto: 'Catálogos' }]} />
+  <Cabecera
+    antetitulo="Catálogos"
+    titulo="Catálogos de nuestras marcas"
+    texto="Descubre las últimas tendencias en pisos, azulejos, muebles y equipo para baño. Si necesitas ayuda, escríbenos y te asesoramos."
+    imagen="i.jpg"
+  />
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="aviso-info" data-aparecer>
+        <p>
+          <strong>¿Datos móviles?</strong> Algunos catálogos pesan más de 20 MB. Para elegir más rápido,
+          revisa los <a href="/pisos-y-azulejos/">{productos.length} modelos en línea</a> o pídenos el
+          catálogo por WhatsApp.
+        </p>
+      </div>
+      <ul class="catalogos" data-aparecer-grupo>
+        {tarjetas.map((c) => (
+          <li class="catalogo">
+            <Foto nombre={c.marca.data.logo} alt={c.marca.data.nombre} class="catalogo__logo" sizes="240px" />
+            <h2>{c.nombre}</h2>
+            <p class="catalogo__peso">
+              PDF · {c.pesoMb} MB{c.pesoMb >= MB_PESADO && ' · pesado para datos móviles'}
+            </p>
+            <div class="catalogo__acciones">
+              <a class="boton boton--contorno-oscuro" href={c.pdf} target="_blank" rel="noopener">
+                <Icono nombre="descarga" /> Abrir PDF
+              </a>
+              <BotonWhatsApp mensaje={`Hola, ¿me pueden enviar el ${c.nombre}?`} variante="claro">
+                Por WhatsApp
+              </BotonWhatsApp>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BloqueAsesoria />
+</Base>
+
+<style>
+  .catalogos {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .catalogo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    padding: 1.25rem;
+  }
+
+  .catalogo__logo {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    object-fit: contain;
+    background: var(--crema);
+    border-radius: var(--radio-chico);
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .catalogo h2 {
+    font-size: 1.15rem;
+  }
+
+  .catalogo__peso {
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
+
+  .catalogo__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  @media (min-width: 700px) {
+    .catalogos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .catalogos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

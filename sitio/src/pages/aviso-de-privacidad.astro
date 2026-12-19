@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { Content as Aviso } from '../data/aviso-de-privacidad.md';
+---
+
+<Base titulo="Aviso de privacidad" descripcion="Aviso de privacidad de Grupo Baldosarq.">
+  <Migas pasos={[{ texto: 'Aviso de privacidad' }]} />
+  <section class="seccion">
+    <div class="contenedor prosa">
+      <h1 class="titulo-pagina">Aviso de privacidad</h1>
+      <p class="nota-fuente">
+        Texto tomado del sitio actual de Baldosarq; su contenido legal es responsabilidad del cliente.
+      </p>
+      <Aviso />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nota-fuente {
+    font-size: 0.85rem;
+    color: var(--gris);
+    background: var(--crema);
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radio-chico);
+    margin-bottom: 1.5rem;
+  }
+</style>

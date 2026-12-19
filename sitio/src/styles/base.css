@@ -1,0 +1,244 @@
+/*
+ * Estilos globales: reinicio, tipografía base, utilidades y botones.
+ * Los estilos de cada componente viven en su propio archivo .astro.
+ */
+
+/* ---------- Reinicio ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--alto-encabezado) + 16px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--blanco);
+  overflow-x: clip;
+}
+
+/* Deja espacio para la barra fija de WhatsApp en celular (solo si la página la tiene). */
+body:has(.cta-fijo) {
+  padding-bottom: var(--alto-cta-fijo);
+}
+
+@media (min-width: 1060px) {
+  body:has(.cta-fijo) {
+    padding-bottom: 0;
+  }
+}
+
+/* <picture> (de Foto.astro) no ocupa caja propia: los estilos del prototipo,
+   escritos para <img>, siguen aplicando igual dentro de rejillas y fondos. */
+picture {
+  display: contents;
+}
+
+/* Con display: contents, los <source> generarían cajas propias (p. ej., ocupar celdas de
+   una rejilla). Ocultarlos no afecta la elección de formato del navegador. */
+picture > source {
+  display: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  background: var(--crema);
+  color: var(--gris-claro);
+  font-size: 0.8rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Utilidades ---------- */
+.contenedor {
+  width: min(100% - 2.5rem, var(--ancho));
+  margin-inline: auto;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--tinta);
+  color: var(--blanco);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radio-chico);
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+.icono {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+/* ---------- Textos de apoyo ---------- */
+.antetitulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rojo);
+  margin-bottom: 0.6rem;
+}
+
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  color: var(--rojo);
+  text-decoration: none;
+}
+
+.enlace-flecha .icono {
+  transition: transform 0.2s var(--curva-salida);
+}
+
+.enlace-flecha:hover .icono {
+  transform: translateX(3px);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.boton:hover {
+  transform: translateY(-1px);
+}
+
+.boton--grande {
+  min-height: 52px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.05rem;
+}
+
+.boton--ancho {
+  width: 100%;
+}
+
+.boton--rojo {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.boton--rojo:hover {
+  background: var(--rojo-oscuro);
+}
+
+.boton--amarillo {
+  background: var(--amarillo);
+  color: var(--tinta);
+}
+
+.boton--claro {
+  background: var(--blanco);
+  color: var(--tinta);
+  border-color: var(--linea);
+}
+
+.boton--claro:hover {
+  border-color: var(--tinta);
+}
+
+.boton--contorno-oscuro {
+  border-color: var(--tinta);
+  color: var(--tinta);
+  background: transparent;
+}
+
+.boton--contorno-oscuro:hover {
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

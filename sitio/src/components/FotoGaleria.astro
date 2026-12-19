@@ -1,0 +1,81 @@
+---
+/**
+ * Foto que abre la galería con zoom. Las fotos con el mismo `grupo` se recorren juntas.
+ * La galería (diálogo y script) se agrega en el paso 6; aquí queda el botón con los datos
+ * que necesita: `data-src` es la versión grande en WebP.
+ *
+ * El slot permite superponer una etiqueta (nombre del espacio, del modelo…).
+ */
+import Foto from './Foto.astro';
+import { urlGrande } from '../lib/imagenes';
+
+interface Props {
+  nombre: string;
+  /** Texto de la foto: alt, título en la galería y etiqueta accesible del botón. */
+  titulo: string;
+  grupo: string;
+  sizes?: string;
+  /** Proporción del recuadro: horizontal 4:3 (por omisión), alta 4:5 o vertical 3:4. */
+  forma?: 'horizontal' | 'alta' | 'vertical';
+  class?: string;
+}
+
+const {
+  nombre,
+  titulo,
+  grupo,
+  sizes = '(min-width: 1060px) 33vw, 50vw',
+  forma = 'horizontal',
+  class: clase,
+} = Astro.props;
+const grande = await urlGrande(nombre);
+---
+
+<button
+  type="button"
+  class:list={['foto-galeria', `foto-galeria--${forma}`, clase]}
+  data-galeria={grupo}
+  data-src={grande}
+  data-titulo={titulo}
+  aria-label={`Ampliar: ${titulo}`}
+>
+  <Foto nombre={nombre} alt={titulo} sizes={sizes} />
+  <slot />
+</button>
+
+<style>
+  .foto-galeria {
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--crema);
+    border-radius: var(--radio);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  .foto-galeria--horizontal {
+    aspect-ratio: 4 / 3;
+  }
+
+  .foto-galeria :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--curva-salida);
+  }
+
+  .foto-galeria:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  .foto-galeria--alta {
+    aspect-ratio: 4 / 5;
+  }
+
+  .foto-galeria--vertical {
+    aspect-ratio: 3 / 4;
+  }
+</style>

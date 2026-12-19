@@ -1,0 +1,394 @@
+---
+/** Ficha de un modelo de piso. Una página por archivo de src/data/productos/. */
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BloqueAsesoria from '../../components/BloqueAsesoria.astro';
+import BotonWhatsApp from '../../components/BotonWhatsApp.astro';
+import Foto from '../../components/Foto.astro';
+import Migas from '../../components/Migas.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import Icono from '../../components/iconos/Icono.astro';
+import { obtenerProductos, type Producto } from '../../lib/datos';
+import { urlGrande } from '../../lib/imagenes';
+import { fotosFicha, formatoProducto, relacionados, textoAcabados } from '../../lib/productos';
+
+export const getStaticPaths = (async () => {
+  const productos = await obtenerProductos();
+  return productos.map((producto) => ({
+    params: { slug: producto.id },
+    props: { producto, relacionados: relacionados(producto, productos) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  producto: Producto;
+  relacionados: Producto[];
+}
+
+const { producto: p, relacionados: otros } = Astro.props;
+const marca = await getEntry(p.data.marca);
+const formato = formatoProducto(p);
+const fotos = await Promise.all(
+  fotosFicha(p).map(async (nombre) => ({ nombre, grande: await urlGrande(nombre) })),
+);
+const principal = fotos[0]!;
+
+const especificaciones: [string, string][] = [
+  ['Marca', marca.data.nombre],
+  ['Formato', formato],
+  ['Rectificado', p.data.rectificado ? 'Sí' : 'No'],
+  ['Acabado', p.data.acabado],
+  ['Color', p.data.color],
+  ['Apariencia', p.data.apariencia],
+  ['Textura', p.data.superficie],
+  ['Uso', p.data.uso],
+];
+const { catalogo, textura3d } = p.data.descargas ?? {};
+---
+
+<Base
+  titulo={`${p.data.nombre} · ${marca.data.nombre} ${formato}`}
+  descripcion={`Piso ${marca.data.nombre} ${p.data.nombre}, ${formato}, acabado ${p.data.acabado.toLowerCase()}, apariencia ${p.data.apariencia.toLowerCase()}. Cotiza en Baldosarq.`}
+>
+  <Migas
+    pasos={[
+      { texto: 'Productos', href: '/productos/' },
+      { texto: 'Pisos y azulejos', href: '/pisos-y-azulejos/' },
+      { texto: p.data.nombre },
+    ]}
+  />
+
+  <section class="seccion ficha">
+    <div class="contenedor ficha__rejilla">
+      <div class="ficha__galeria">
+        <button type="button" class="ficha__principal" data-abrir-ficha aria-label="Ampliar foto">
+          <Foto
+            nombre={principal.nombre}
+            alt={`${p.data.nombre} instalado`}
+            sizes="(min-width: 1060px) 55vw, 100vw"
+            prioridad
+          />
+          <span class="ficha__zoom" aria-hidden="true">
+            +
+          </span>
+        </button>
+        <ul class="ficha__minis">
+          {fotos.map((foto, i) => (
+            <li>
+              <button
+                type="button"
+                class:list={['ficha__mini', { activa: i === 0 }]}
+                data-foto={foto.grande}
+                aria-label={`Ver foto ${i + 1} de ${fotos.length}`}
+              >
+                <Foto nombre={foto.nombre} alt="" sizes="96px" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        {fotos.map((foto, i) => (
+          <button
+            type="button"
+            hidden
+            data-galeria="ficha"
+            data-src={foto.grande}
+            data-titulo={`${p.data.nombre} · foto ${i + 1}`}
+          />
+        ))}
+      </div>
+
+      <div class="ficha__info">
+        <Foto nombre={marca.data.logo} alt={marca.data.nombre} class="ficha__logo" sizes="170px" />
+        <h1>{p.data.nombre}</h1>
+        <ul class="ficha__chips">
+          <li>{formato}</li>
+          <li>{textoAcabados(p)}</li>
+          <li>{p.data.apariencia}</li>
+        </ul>
+        <div class="ficha__acciones" data-cta-referencia>
+          <a class="boton boton--rojo boton--grande" href={`/cotizar/?modelo=${p.id}`}>
+            Cotizar este modelo
+          </a>
+          <BotonWhatsApp
+            mensaje={`Hola, me interesa el piso ${marca.data.nombre} ${p.data.nombre} (${formato}). ¿Tienen disponibilidad?`}
+            variante="claro"
+            grande
+          >
+            Preguntar por WhatsApp
+          </BotonWhatsApp>
+        </div>
+        <a class="enlace-flecha" href={`/visualizador/?modelo=${p.id}`}>
+          Verlo en el visualizador <Icono nombre="flecha" />
+        </a>
+
+        <h2 class="ficha__subtitulo">Especificaciones</h2>
+        <table class="ficha__tabla">
+          <tbody>
+            {especificaciones.map(([nombre, valor]) => (
+              <tr>
+                <th scope="row">{nombre}</th>
+                <td>{valor}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        {(catalogo || textura3d) && (
+          <ul class="ficha__descargas">
+            {catalogo && (
+              <li>
+                <a href={catalogo} target="_blank" rel="noopener">
+                  <Icono nombre="descarga" /> Catálogo de la marca (PDF)
+                </a>
+              </li>
+            )}
+            {textura3d && (
+              <li>
+                <a href={textura3d} target="_blank" rel="noopener">
+                  <Icono nombre="descarga" /> Textura 3D para render (ZIP)
+                </a>
+                <span>Para arquitectos y diseñadores</span>
+              </li>
+            )}
+          </ul>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema" aria-labelledby="t-relacionados">
+    <div class="contenedor">
+      <header class="seccion__encabezado">
+        <h2 id="t-relacionados">También te puede gustar</h2>
+      </header>
+      <ul class="rejilla-prod">
+        {otros.map((x) => (
+          <TarjetaProducto producto={x} />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BloqueAsesoria
+    titulo={`¿Te gustó ${p.data.nombre}?`}
+    texto="Dinos cuántos metros necesitas y te preparamos la cotización con o sin instalación."
+  />
+</Base>
+
+<script>
+  import { abrirGaleria } from '../../scripts/galeria';
+
+  // Las miniaturas cambian la foto principal; la principal abre la galería en esa foto.
+  const principal = document.querySelector<HTMLButtonElement>('[data-abrir-ficha]');
+  const minis = [...document.querySelectorAll<HTMLButtonElement>('.ficha__mini')];
+
+  if (principal) {
+    const img = principal.querySelector('img')!;
+    let indice = 0;
+
+    minis.forEach((mini, i) =>
+      mini.addEventListener('click', () => {
+        indice = i;
+        // La foto principal trae varios tamaños; al elegir otra se usa su versión grande.
+        principal.querySelectorAll('source').forEach((s) => s.remove());
+        img.removeAttribute('srcset');
+        img.src = mini.dataset.foto!;
+        minis.forEach((m) => m.classList.toggle('activa', m === mini));
+      }),
+    );
+
+    principal.addEventListener('click', () => abrirGaleria('ficha', indice, principal));
+  }
+</script>
+
+<style>
+  .ficha {
+    padding-top: 1.5rem;
+  }
+
+  .ficha__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .ficha__rejilla > * {
+    min-width: 0;
+  }
+
+  .ficha__principal {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radio);
+    overflow: hidden;
+    cursor: zoom-in;
+    aspect-ratio: 1;
+    background: var(--crema);
+  }
+
+  .ficha__principal :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ficha__zoom {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .ficha__minis {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.75rem 0 0.25rem;
+    scrollbar-width: thin;
+  }
+
+  .ficha__mini {
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: var(--radio-chico);
+    overflow: hidden;
+    cursor: pointer;
+    flex: none;
+    background: var(--crema);
+  }
+
+  .ficha__mini :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ficha__mini.activa {
+    border-color: var(--tinta);
+  }
+
+  .ficha__logo {
+    width: 170px;
+    height: 64px;
+    object-fit: contain;
+    object-position: left;
+    background: none;
+    margin-bottom: 0.75rem;
+  }
+
+  .ficha__info h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .ficha__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ficha__chips li {
+    background: var(--crema);
+    border: 1px solid var(--linea);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .ficha__acciones {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .ficha__subtitulo {
+    font-size: 1.2rem;
+    margin: 2rem 0 0.75rem;
+  }
+
+  .ficha__tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .ficha__tabla th,
+  .ficha__tabla td {
+    text-align: left;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--linea);
+    vertical-align: top;
+  }
+
+  .ficha__tabla th {
+    width: 40%;
+    color: var(--gris);
+    font-weight: 600;
+  }
+
+  .ficha__descargas {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .ficha__descargas li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .ficha__descargas a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--tinta);
+    min-height: 44px;
+  }
+
+  .ficha__descargas span {
+    font-size: 0.82rem;
+    color: var(--gris);
+  }
+
+  @media (min-width: 700px) {
+    .ficha__acciones {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .ficha__rejilla {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .ficha__galeria {
+      position: sticky;
+      top: 90px;
+    }
+
+    .ficha__acciones {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

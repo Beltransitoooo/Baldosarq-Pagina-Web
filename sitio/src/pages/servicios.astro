@@ -1,0 +1,208 @@
+---
+import Base from '../layouts/Base.astro';
+import BloqueAsesoria from '../components/BloqueAsesoria.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import Cabecera from '../components/Cabecera.astro';
+import FotoGaleria from '../components/FotoGaleria.astro';
+import Migas from '../components/Migas.astro';
+import Icono from '../components/iconos/Icono.astro';
+import { CONTACTO } from '../config/sitio';
+import { textoCiudades } from '../lib/datos';
+
+const ciudades = await textoCiudades();
+
+const pasos = [
+  {
+    titulo: 'Nos cuentas tu proyecto',
+    texto: 'En sucursal, por teléfono o por WhatsApp, con medidas o fotos del espacio.',
+  },
+  { titulo: 'Elegimos juntos', texto: 'Te mostramos opciones según estilo, uso y presupuesto.' },
+  { titulo: 'Diseño en 3D', texto: 'Ves cómo quedará y ajustamos antes de comprar.' },
+  { titulo: 'Instalación', texto: 'Colocamos el material con acabados limpios y a tiempo.' },
+];
+---
+
+<Base
+  titulo="Servicios"
+  descripcion={`Venta, diseño en 3D e instalación profesional de pisos y recubrimientos en ${ciudades}.`}
+>
+  <Migas pasos={[{ texto: 'Servicios' }]} />
+  <Cabecera
+    antetitulo="Servicios"
+    titulo="Venta, diseño e instalación en un solo lugar"
+    texto="Te acompañamos desde la elección del material hasta que tu espacio queda listo."
+    imagen="instalaciones-baldosarq.jpg"
+  >
+    <a slot="botones" class="boton boton--rojo" href="/cotizar/">
+      Solicitar cotización
+    </a>
+  </Cabecera>
+
+  <nav class="subnav" aria-label="Servicios">
+    <ul class="contenedor">
+      <li>
+        <a href="#ventas">Ventas</a>
+      </li>
+      <li>
+        <a href="#diseno">Diseño</a>
+      </li>
+      <li>
+        <a href="#instalacion">Instalación</a>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="seccion" id="ventas">
+    <div class="contenedor dos-columnas" data-aparecer>
+      <div>
+        <p class="antetitulo">01 · Ventas</p>
+        <h2 class="titulo-seccion">¡Estamos listos para trabajar en tu proyecto!</h2>
+        <p class="texto-largo">
+          Nuestros asesores te ayudan a elegir el producto adecuado considerando el tamaño del lugar, la
+          iluminación, los colores y el tránsito del espacio.
+        </p>
+        <p class="texto-largo">
+          También tomamos en cuenta el tipo de espacio: sala, comedor, cocina, baño, oficina o local
+          comercial.
+        </p>
+        <p class="nota-destacada">¡Pregunta por nuestras ofertas!</p>
+        <a class="boton boton--claro" href={CONTACTO.telefonoPrincipal.enlace}>
+          <Icono nombre="tel" /> Llámanos
+        </a>
+      </div>
+      <FotoGaleria
+        nombre="ventas-baldosarq.jpg"
+        titulo="Asesoría en sucursal"
+        grupo="servicios"
+        forma="alta"
+        sizes="(min-width: 1060px) 50vw, 100vw"
+      />
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema" id="diseno">
+    <div class="contenedor dos-columnas dos-columnas--invertida" data-aparecer>
+      <div>
+        <p class="antetitulo">02 · Diseño</p>
+        <h2 class="titulo-seccion">Diseñamos espacios personalizados y únicos</h2>
+        <p class="texto-largo">
+          Creamos un render en 3D para mostrarte cómo se verá tu espacio con nuestros productos instalados.
+          Así tienes una idea clara del resultado, puedes hacer cambios y elegir con seguridad.
+        </p>
+        <ul class="etiquetas">
+          <li>Negocios</li>
+          <li>Residencial</li>
+          <li>Baños</li>
+        </ul>
+        <BotonWhatsApp mensaje="Hola, me interesa el servicio de diseño en 3D">Pedir mi diseño</BotonWhatsApp>
+      </div>
+      <div class="dos-fotos">
+        <FotoGaleria
+          forma="vertical"
+          nombre="diseno-baldosarq.jpg"
+          titulo="Render 3D de una sala"
+          grupo="servicios"
+          sizes="(min-width: 1060px) 25vw, 50vw"
+        />
+        <FotoGaleria
+          forma="vertical"
+          nombre="diseno-profesional-baldosarq.jpg"
+          titulo="Render 3D de un espacio"
+          grupo="servicios"
+          sizes="(min-width: 1060px) 25vw, 50vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="instalacion">
+    <div class="contenedor dos-columnas" data-aparecer>
+      <div>
+        <p class="antetitulo">03 · Instalación</p>
+        <h2 class="titulo-seccion">Instalación profesional</h2>
+        <p class="texto-largo">
+          Realizamos un trabajo limpio y de calidad, con acabados finos y detallados. Nuestros instaladores
+          están capacitados para colocar cada producto según las especificaciones del fabricante.
+        </p>
+        <p class="texto-largo">
+          Cumplimos los tiempos acordados para que disfrutes tu espacio lo antes posible, y seguimos
+          disponibles para cualquier duda.
+        </p>
+        <a class="boton boton--rojo" href="/cotizar/">
+          Cotizar con instalación
+        </a>
+      </div>
+      <FotoGaleria
+        nombre="instalaciones-profesionales-baldosarq.jpg"
+        titulo="Instalación de piso"
+        grupo="servicios"
+        forma="alta"
+        sizes="(min-width: 1060px) 50vw, 100vw"
+      />
+    </div>
+  </section>
+
+  <section class="seccion seccion--oscura">
+    <div class="contenedor">
+      <header data-aparecer class="seccion__encabezado">
+        <p class="antetitulo">Cómo trabajamos</p>
+        <h2>De la idea a tu espacio terminado</h2>
+      </header>
+      <ol class="pasos pasos--cuatro" data-aparecer-grupo>
+        {pasos.map((paso, i) => (
+          <li>
+            <span class="pasos__numero">{i + 1}</span>
+            <h3>{paso.titulo}</h3>
+            <p>{paso.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <BloqueAsesoria />
+</Base>
+
+<style>
+  .subnav {
+    position: sticky;
+    top: var(--alto-encabezado);
+    z-index: 20;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .subnav ul {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+  }
+
+  .subnav a {
+    display: block;
+    padding: 0.9rem 0;
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .subnav a:hover {
+    border-color: var(--amarillo);
+  }
+
+  .etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .etiquetas li {
+    background: var(--amarillo-suave);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+</style>

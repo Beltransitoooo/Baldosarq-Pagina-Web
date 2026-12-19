@@ -1,0 +1,32 @@
+{
+  "nombre": "Voss Grey",
+  "nombreCorto": "Voss Grey",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 60
+  },
+  "rectificado": false,
+  "acabado": "Mate",
+  "tiposAcabado": ["Mate"],
+  "apariencia": "Cemento",
+  "color": "Gris",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "imagenes": {
+    "tarjeta": "voss.jpg",
+    "ambientes": ["ambiente-voss-grey-60x60-1.jpg"],
+    "otras": [],
+    "textura": "tx-voss-grey-60x60-4-pzas.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Único",
+      "piezas": ["pza-voss-grey-60x60-1.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Nacional-Castel-2023_.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Voss-Grey-1.zip"
+  }
+}

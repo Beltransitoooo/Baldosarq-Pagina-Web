@@ -1,0 +1,132 @@
+---
+/**
+ * Página de categoría sin catálogo en línea (muebles de baño, grifería): cabecera con
+ * catálogo PDF, bloques de texto con foto alternados, galería y enlace a la otra categoría.
+ */
+import Base from '../layouts/Base.astro';
+import BloqueAsesoria from './BloqueAsesoria.astro';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Cabecera from './Cabecera.astro';
+import Foto from './Foto.astro';
+import FotoGaleria from './FotoGaleria.astro';
+import Migas from './Migas.astro';
+import Icono from './iconos/Icono.astro';
+
+interface Bloque {
+  titulo: string;
+  parrafos: string[];
+  foto: string;
+}
+
+interface Props {
+  /** Nombre de la categoría: título de la página, migas y antetítulo. */
+  nombre: string;
+  descripcion: string;
+  titulo: string;
+  intro: string;
+  fotoCabecera: string;
+  catalogoPdf: string;
+  bloques: Bloque[];
+  galeria: { foto: string; titulo: string }[];
+  /** Grupo de la galería con zoom. */
+  grupo: string;
+  /** Enlace a la categoría complementaria. */
+  cruzado: { nombre: string; texto: string; href: string; foto: string };
+}
+
+const { nombre, descripcion, titulo, intro, fotoCabecera, catalogoPdf, bloques, galeria, grupo, cruzado } =
+  Astro.props;
+---
+
+<Base titulo={nombre} descripcion={descripcion}>
+  <Migas pasos={[{ texto: 'Productos', href: '/productos/' }, { texto: nombre }]} />
+  <Cabecera antetitulo={nombre} titulo={titulo} texto={intro} imagen={fotoCabecera}>
+    <Fragment slot="botones">
+      <a class="boton boton--amarillo" href={catalogoPdf} target="_blank" rel="noopener">
+        <Icono nombre="descarga" /> Ver catálogo (PDF)
+      </a>
+      <BotonWhatsApp mensaje={`Hola, quiero información sobre ${nombre.toLowerCase()}`} variante="claro">
+        Preguntar por WhatsApp
+      </BotonWhatsApp>
+    </Fragment>
+  </Cabecera>
+
+  {bloques.map((b, i) => (
+    <section class:list={['seccion', { 'seccion--crema': i % 2 }]}>
+      <div class:list={['contenedor dos-columnas', { 'dos-columnas--invertida': i % 2 }]} data-aparecer>
+        <div>
+          <h2 class="titulo-seccion">{b.titulo}</h2>
+          {b.parrafos.map((texto) => (
+            <p class="texto-largo">{texto}</p>
+          ))}
+        </div>
+        <FotoGaleria
+          nombre={b.foto}
+          titulo={b.titulo}
+          grupo={grupo}
+          forma="alta"
+          sizes="(min-width: 1060px) 50vw, 100vw"
+        />
+      </div>
+    </section>
+  ))}
+
+  <section class="seccion">
+    <div class="contenedor">
+      <header data-aparecer class="seccion__encabezado">
+        <p class="antetitulo">Galería</p>
+        <h2>Ideas para tu baño</h2>
+      </header>
+      <ul class="galeria-rejilla" data-aparecer-grupo>
+        {galeria.map((g) => (
+          <li>
+            <FotoGaleria
+              nombre={g.foto}
+              titulo={g.titulo}
+              grupo={grupo}
+              sizes="(min-width: 1060px) 25vw, 50vw"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema">
+    <div class="contenedor cruzado" data-aparecer>
+      <Foto nombre={cruzado.foto} alt="" class="cruzado__foto" sizes="(min-width: 1060px) 40vw, 100vw" />
+      <div>
+        <p class="antetitulo">Complementa tu baño</p>
+        <h2 class="titulo-seccion">{cruzado.nombre}</h2>
+        <p class="texto-largo">{cruzado.texto}</p>
+        <a class="boton boton--rojo" href={cruzado.href}>
+          Ver {cruzado.nombre.toLowerCase()}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <BloqueAsesoria />
+</Base>
+
+<style>
+  .cruzado {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .cruzado__foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radio);
+  }
+
+  @media (min-width: 1060px) {
+    .cruzado {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

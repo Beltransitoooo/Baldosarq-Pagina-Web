@@ -1,0 +1,69 @@
+# Sitio Baldosarq (Astro)
+
+Sitio nuevo para Baldosarq, hecho desde cero con [Astro](https://astro.build) y salida
+estática. El plan completo está en [`../docs/08-plan-astro.md`](../docs/08-plan-astro.md).
+
+## Requisitos
+
+- Node.js 24 (ver `.nvmrc`; el mínimo que pide Astro está en `package.json` → `engines`).
+- Google Chrome instalado, para las pruebas (Playwright lo usa en lugar de descargar un navegador).
+
+## Comandos
+
+Desde esta carpeta (`sitio/`):
+
+| Comando             | Qué hace                                                        |
+| ------------------- | --------------------------------------------------------------- |
+| `npm install`       | Instala dependencias.                                           |
+| `npm run dev`       | Servidor de desarrollo en http://localhost:4321/.               |
+| `npm run build`     | Genera el sitio estático en `dist/`.                            |
+| `npm run preview`   | Sirve `dist/` para revisarlo como quedará publicado.            |
+| `npm run check`     | Revisa tipos y errores de Astro.                                |
+| `npm run format`    | Da formato a todo el código con Prettier.                       |
+| `npm run verificar` | Formato + revisión + build: correrlo antes de cada commit.      |
+| `npm run pruebas`   | Pruebas de Playwright sobre `dist/` (correr después del build). |
+
+Las pruebas (`pruebas/`) recorren cada página en celular (390 px) y computadora (1366 px):
+respuesta, un solo `h1`, aviso de prototipo, `noindex`, imágenes rotas, desplazamiento
+hacia los lados y errores de consola; además revisan todos los enlaces internos y las
+funciones interactivas (menú, galería, ficha, filtros, cotización y visualizador).
+
+Para probar el sitio ya publicado: `URL_SITIO=https://tu-url.vercel.app npm run pruebas`.
+
+## Notas de código
+
+- Al compactar el HTML, Astro elimina el salto de línea entre un texto y una etiqueta en
+  línea. Si un enlace va después de un texto en otra línea, escribe `{' '}` al final del
+  texto para conservar el espacio.
+
+## Contenido
+
+Los datos viven en `src/data/` y se validan al hacer el build (`src/content.config.ts`).
+Si algo está mal, el build se detiene y dice en qué archivo.
+
+| Cambio                             | Archivo                                                                                                  |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Agregar o editar un modelo de piso | `src/data/productos/<slug>.json` (el nombre es su URL)                                                   |
+| Modelos destacados de la portada   | Campo `destacado` (1 a 8) en el modelo                                                                   |
+| Promoción                          | `src/data/promociones.json`: `texto`, `inicio` y `fin` (AAAA-MM-DD), y opcional `enlace` + `textoEnlace` |
+| Sucursal, teléfono o WhatsApp      | `src/data/sucursales.json`                                                                               |
+| Catálogo PDF                       | `src/data/catalogos.json`                                                                                |
+| Marca                              | `src/data/marcas.json`                                                                                   |
+| Aviso de privacidad                | `src/data/aviso-de-privacidad.md`                                                                        |
+
+Una apariencia o un tipo de acabado nuevo se agrega primero en las listas de
+`src/content.config.ts`.
+
+## Despliegue
+
+En Vercel: proyecto con _Root Directory_ `sitio` y preset **Astro**. `vercel.json` fija el
+comando de build y la carpeta de salida (`dist`), así que no dependen de lo que diga el
+panel, y agrega los encabezados `noindex` y la caché de los archivos generados.
+
+El primer build tarda unos 15 minutos en Vercel porque genera las versiones de las 210
+fotos (1,605 archivos); en los siguientes, la caché de imágenes debería acortarlo.
+
+## Mientras sea prototipo
+
+El sitio no se indexa (`robots.txt`, `X-Robots-Tag` y `<meta name="robots">`) y debe
+mostrar en todas las páginas que no es el sitio oficial de Baldosarq.

@@ -1,0 +1,36 @@
+{
+  "nombre": "Northstone Gray / Black",
+  "nombreCorto": "Northstone",
+  "marca": "castel",
+  "medida": {
+    "ancho": 60,
+    "largo": 120
+  },
+  "rectificado": true,
+  "acabado": "Vitrificado pulido",
+  "tiposAcabado": ["Brillante"],
+  "apariencia": "Piedra",
+  "color": "Negro / Gris",
+  "superficie": "Liso",
+  "uso": "Piso y muro",
+  "imagenes": {
+    "tarjeta": "northstone.jpg",
+    "ambientes": ["ambiente-northstone-black-60x120-1.jpg"],
+    "otras": [],
+    "textura": "tx-northstone-black-60x120-4-pzas.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Black",
+      "piezas": ["pza-northstone-black-60x120-1.jpg"]
+    },
+    {
+      "nombre": "Gray",
+      "piezas": ["pza-northstone-gray-60x120-1.jpg"]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/05/Catalogo-Castel-2023.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Northstone.zip"
+  }
+}

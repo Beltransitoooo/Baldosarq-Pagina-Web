@@ -1,0 +1,42 @@
+/*
+ * Tokens de diseño de Baldosarq.
+ * Paleta de la marca (amarillo, naranja, rojo, negro) con menos saturación y más aire.
+ * Origen: prototipo v0.5-publicacion; ver docs/decisiones.md.
+ *
+ * Puntos de quiebre (mobile-first; CSS aún no permite variables en @media):
+ *   tableta     → @media (min-width: 700px)
+ *   computadora → @media (min-width: 1060px)
+ */
+:root {
+  /* Color */
+  --amarillo: #f5cf3a;
+  --amarillo-suave: #fdf4d3;
+  --naranja: #ef6a1f;
+  --rojo: #cf3b2b;
+  --rojo-oscuro: #b13022;
+  --tinta: #1c1b19;
+  --gris: #5d5a55;
+  --gris-claro: #8a867f;
+  --linea: #e7e2d9;
+  --crema: #faf8f4;
+  --blanco: #ffffff;
+  --verde-wa: #25d366;
+  --verde-wa-texto: #0b3d1e;
+
+  /* Tipografía */
+  --fuente-titulos: 'Urbanist', system-ui, sans-serif;
+  --fuente-texto: 'Open Sans', system-ui, sans-serif;
+
+  /* Forma y profundidad */
+  --radio: 10px;
+  --radio-chico: 6px;
+  --sombra: 0 1px 2px rgba(28, 27, 25, 0.06), 0 8px 24px rgba(28, 27, 25, 0.08);
+
+  /* Medidas */
+  --ancho: 1200px;
+  --alto-encabezado: 68px;
+  --alto-cta-fijo: 64px;
+
+  /* Movimiento */
+  --curva-salida: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

@@ -1,0 +1,56 @@
+---
+/**
+ * Aparición suave al hacer scroll. Marca con `data-aparecer` un bloque, o con
+ * `data-aparecer-grupo` una lista cuyos hijos entran escalonados.
+ *
+ * Sin JavaScript o con "reducir movimiento" no se anima nada: la clase `.anim` en <html>
+ * solo se agrega cuando sí hay animación, así que el contenido nunca queda oculto.
+ */
+---
+
+<script>
+  const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reducir && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('anim');
+
+    document.querySelectorAll<HTMLElement>('[data-aparecer-grupo]').forEach((grupo) => {
+      [...grupo.children].forEach((hijo, i) =>
+        (hijo as HTMLElement).style.setProperty('--i', String(Math.min(i, 6))),
+      );
+    });
+
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const entrada of entradas) {
+          // También se muestra si ya quedó arriba de la pantalla (al saltar con el menú o un ancla).
+          if (entrada.isIntersecting || entrada.boundingClientRect.top < 0) {
+            entrada.target.classList.add('visible');
+            observador.unobserve(entrada.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+    );
+    document
+      .querySelectorAll('[data-aparecer], [data-aparecer-grupo]')
+      .forEach((el) => observador.observe(el));
+  }
+</script>
+
+<style is:global>
+  .anim [data-aparecer],
+  .anim [data-aparecer-grupo] > * {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.5s var(--curva-salida),
+      transform 0.5s var(--curva-salida);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .anim [data-aparecer].visible,
+  .anim [data-aparecer-grupo].visible > * {
+    opacity: 1;
+    transform: none;
+  }
+</style>

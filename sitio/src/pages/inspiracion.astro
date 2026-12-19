@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import BloqueAsesoria from '../components/BloqueAsesoria.astro';
+import Cabecera from '../components/Cabecera.astro';
+import FotoGaleria from '../components/FotoGaleria.astro';
+import Migas from '../components/Migas.astro';
+import { obtenerFormatos, obtenerProductos } from '../lib/datos';
+import { textoMedida } from '../lib/formato';
+import { formatoProducto, fotosAmbiente, urlProducto } from '../lib/productos';
+
+const [productos, formatos] = await Promise.all([obtenerProductos(), obtenerFormatos()]);
+
+const delCatalogo = productos.flatMap((p) => fotosAmbiente(p).map((foto) => ({ foto, producto: p })));
+const otrasLineas = formatos.flatMap((f) =>
+  f.data.modelos.map((m) => ({ ...m, formato: textoMedida(f.data.medida) })),
+);
+---
+
+<Base
+  titulo="Inspiración"
+  descripcion="Galería de ambientes con pisos Baldosarq: salas, cocinas, recámaras, terrazas y negocios."
+>
+  <Migas pasos={[{ texto: 'Inspiración' }]} />
+  <Cabecera
+    antetitulo="Inspiración"
+    titulo="Ideas para cada espacio"
+    texto={`${delCatalogo.length + otrasLineas.length} ambientes reales con nuestros pisos: salas, cocinas, recámaras, terrazas y negocios. Toca una foto para verla en grande.`}
+    imagen="ambiente-dolomitti-grey-60x60-min.jpg"
+  />
+
+  <section class="seccion">
+    <div class="contenedor">
+      <header data-aparecer class="seccion__encabezado">
+        <p class="antetitulo">Modelos en exhibición</p>
+        <h2>Del catálogo</h2>
+      </header>
+      <ul class="inspiracion" data-aparecer-grupo>
+        {delCatalogo.map(({ foto, producto: p }) => (
+          <li>
+            <FotoGaleria
+              nombre={foto}
+              titulo={`${p.data.nombre} · ${formatoProducto(p)}`}
+              grupo="inspiracion"
+              sizes="(min-width: 1060px) 25vw, (min-width: 700px) 33vw, 50vw"
+            />
+            <a class="inspiracion__enlace" href={urlProducto(p.id)}>
+              {p.data.nombre} <span>{formatoProducto(p)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema">
+    <div class="contenedor">
+      <header data-aparecer class="seccion__encabezado">
+        <p class="antetitulo">Más líneas</p>
+        <h2>Más modelos por formato</h2>
+        <p>Pregunta por disponibilidad en tu sucursal.</p>
+      </header>
+      <ul class="inspiracion inspiracion--chica" data-aparecer-grupo>
+        {otrasLineas.map((m) => (
+          <li>
+            <FotoGaleria
+              nombre={m.imagen}
+              titulo={`${m.nombre} · ${m.formato}`}
+              grupo="inspiracion-mas"
+              sizes="(min-width: 1060px) 20vw, (min-width: 700px) 25vw, 50vw"
+            />
+            <p class="inspiracion__enlace">
+              {m.nombre} <span>{m.formato}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BloqueAsesoria
+    titulo="¿Te inspiró algún espacio?"
+    texto="Te ayudamos a lograrlo: diseño en 3D, material e instalación."
+  />
+</Base>
+
+<style>
+  .inspiracion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 0.75rem;
+  }
+
+  .inspiracion__enlace {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  a.inspiracion__enlace:hover {
+    text-decoration: underline;
+  }
+
+  .inspiracion__enlace span {
+    font-family: var(--fuente-texto);
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--gris);
+  }
+
+  @media (min-width: 700px) {
+    .inspiracion {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .inspiracion--chica {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .inspiracion {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .inspiracion--chica {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+</style>

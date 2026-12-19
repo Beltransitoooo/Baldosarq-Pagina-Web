@@ -1,0 +1,44 @@
+[
+  {
+    "id": "castel",
+    "nombre": "Castel",
+    "logo": "2-min.jpg",
+    "orden": 1
+  },
+  {
+    "id": "vitromex",
+    "nombre": "Vitromex",
+    "logo": "17-min.jpg",
+    "orden": 2
+  },
+  {
+    "id": "arko",
+    "nombre": "Arko",
+    "logo": "5-min-2-1.jpg",
+    "orden": 3
+  },
+  {
+    "id": "armavico",
+    "nombre": "Armavico",
+    "logo": "armavico.jpg",
+    "orden": 4
+  },
+  {
+    "id": "maximus-versace",
+    "nombre": "Maximus · Versace",
+    "logo": "maximus-versace.jpg",
+    "orden": 5
+  },
+  {
+    "id": "real",
+    "nombre": "Real",
+    "logo": "14.jpg",
+    "orden": 6
+  },
+  {
+    "id": "kolorines",
+    "nombre": "Kolorines",
+    "logo": "11-min.jpg",
+    "orden": 7
+  }
+]

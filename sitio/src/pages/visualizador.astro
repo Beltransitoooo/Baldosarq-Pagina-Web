@@ -1,0 +1,239 @@
+---
+/**
+ * Visualizador de pisos: el piso se arma pieza por pieza a escala real con las caras de
+ * cada modelo. Aquí va la estructura y los datos; la lógica está en src/scripts/visualizador/.
+ */
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BloqueAsesoria from '../components/BloqueAsesoria.astro';
+import Foto from '../components/Foto.astro';
+import Migas from '../components/Migas.astro';
+import { obtenerProductos } from '../lib/datos';
+import { formatoProducto } from '../lib/productos';
+import '../styles/visualizador.css';
+import type { ModeloVisualizador } from '../scripts/visualizador/tipos';
+
+const productos = await obtenerProductos();
+
+/** Datos que lee el script: medida real, acabados y variantes con sus caras de pieza. */
+const modelos: ModeloVisualizador[] = await Promise.all(
+  productos.map(async (p) => ({
+    slug: p.id,
+    marca: (await getEntry(p.data.marca)).data.nombre,
+    nombre: p.data.nombre,
+    base: p.data.nombreCorto,
+    formato: formatoProducto(p),
+    medida: [p.data.medida.ancho, p.data.medida.largo] as [number, number],
+    acabados: p.data.tiposAcabado,
+    apariencia: p.data.apariencia,
+    variantes: p.data.variantes.map((v) => ({
+      nombre: v.nombre,
+      caras: v.piezas.map((pieza) => `/img/visualizador/${pieza}`),
+    })),
+  })),
+);
+const apariencias = [...new Set(productos.map((p) => p.data.apariencia))].sort((a, b) =>
+  a.localeCompare(b, 'es'),
+);
+
+const ajustes = [
+  {
+    nombre: 'vz-colocacion',
+    titulo: 'Colocación',
+    opciones: [
+      ['recta', 'Recta'],
+      ['1/2', 'Trabada 1/2'],
+      ['1/3', 'Trabada 1/3'],
+    ],
+  },
+  {
+    nombre: 'vz-direccion',
+    titulo: 'Dirección',
+    opciones: [
+      ['ancho', 'A lo ancho'],
+      ['largo', 'A lo largo'],
+    ],
+    soloRectangular: true,
+  },
+  {
+    nombre: 'vz-junta',
+    titulo: 'Junta',
+    opciones: [
+      ['gris', 'Gris'],
+      ['clara', 'Clara'],
+      ['oscura', 'Oscura'],
+    ],
+  },
+];
+---
+
+<Base
+  titulo="Visualizador de pisos"
+  descripcion={`Prueba los ${productos.length} modelos de piso de Baldosarq en una sala, cocina o baño, a escala real.`}
+>
+  <Migas pasos={[{ texto: 'Visualizador' }]} />
+
+  <section class="seccion seccion--crema vz-pagina">
+    <div class="contenedor">
+      <header class="seccion__encabezado">
+        <p class="antetitulo">Pruébalo</p>
+        <h1 class="titulo-pagina">Visualiza tu piso</h1>
+        <p>
+          Elige el espacio, el modelo y cómo se coloca. El piso se arma pieza por pieza, a escala real, con
+          las fotos de cada modelo. En tienda te hacemos el render 3D con tus medidas.
+        </p>
+      </header>
+
+      <div class="vz">
+        <div class="vz__principal">
+          <div class="vz__barra">
+            <fieldset class="vz-ajuste vz-ajuste--barra" data-vz-grupo="vz-espacio">
+              <legend class="visualmente-oculto">Espacio</legend>
+              <div class="segmento">
+                <label class="segmento__opcion">
+                  <input type="radio" name="vz-espacio" value="sala" checked />
+                  <span>Sala</span>
+                </label>
+                <label class="segmento__opcion">
+                  <input type="radio" name="vz-espacio" value="cocina" />
+                  <span>Cocina</span>
+                </label>
+                <label class="segmento__opcion">
+                  <input type="radio" name="vz-espacio" value="bano" />
+                  <span>Baño</span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="vz__herramientas">
+              <button type="button" class="vz-boton" data-vz-luz aria-pressed="false">
+                Noche
+              </button>
+              <button type="button" class="vz-boton" data-vz-comparar aria-pressed="false">
+                Comparar
+              </button>
+              <button
+                type="button"
+                class="vz-boton vz-boton--icono"
+                data-vz-pantalla
+                aria-label="Pantalla completa"
+              >
+                ⤢
+              </button>
+            </div>
+          </div>
+
+          <div class="vz-escena" data-vz-escena>
+            <p class="vz-escena__cargando" data-vz-cargando>
+              Cargando piezas…
+            </p>
+            <noscript>
+              <p class="vz-escena__cargando">El visualizador necesita JavaScript.</p>
+            </noscript>
+          </div>
+          <p class="vz__ayuda" data-vz-ayuda hidden>
+            Comparando: el lado izquierdo es el piso que fijaste; elige otro modelo u opción para el lado
+            derecho y arrastra el divisor.
+          </p>
+
+          <div class="vz__resumen">
+            <div>
+              <p class="vz__modelo" data-vz-nombre aria-live="polite"></p>
+              <p class="vz__datos" data-vz-datos></p>
+            </div>
+            <div class="vz__acciones">
+              <a class="boton boton--rojo" data-vz-cotizar href="/cotizar/">
+                Cotizar con estas opciones
+              </a>
+              <a class="boton boton--claro" data-vz-ficha href="/pisos-y-azulejos/">
+                Ver ficha
+              </a>
+            </div>
+          </div>
+
+          <div class="vz__ajustes">
+            <fieldset class="vz-ajuste" data-vz-grupo="vz-variante" hidden>
+              <legend>Color</legend>
+              <div class="segmento" data-vz-variantes></div>
+            </fieldset>
+            <fieldset class="vz-ajuste" data-vz-grupo="vz-acabado" hidden>
+              <legend>Acabado</legend>
+              <div class="segmento" data-vz-acabados></div>
+            </fieldset>
+            {ajustes.map((grupo) => (
+              <fieldset
+                class="vz-ajuste"
+                data-vz-grupo={grupo.nombre}
+                data-solo-rectangular={grupo.soloRectangular}
+              >
+                <legend>{grupo.titulo}</legend>
+                <div class="segmento">
+                  {grupo.opciones.map(([valor, texto], i) => (
+                    <label class="segmento__opcion">
+                      <input type="radio" name={grupo.nombre} value={valor} checked={i === 0} />
+                      <span>{texto}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+
+          <form class="vz-calc" data-vz-calc>
+            <h2 class="vz-calc__titulo">¿Cuántas piezas necesitas?</h2>
+            <div class="vz-calc__campos">
+              <label class="campo">
+                <span>Largo (m)</span>
+                <input type="number" name="largo" min="0" step="0.01" inputmode="decimal" placeholder="5" />
+              </label>
+              <label class="campo">
+                <span>Ancho (m)</span>
+                <input type="number" name="ancho" min="0" step="0.01" inputmode="decimal" placeholder="4" />
+              </label>
+            </div>
+            <p class="vz-calc__resultado" data-vz-resultado aria-live="polite">
+              Escribe las medidas de tu espacio.
+            </p>
+          </form>
+        </div>
+
+        <aside class="vz__catalogo" aria-label="Modelos de piso">
+          <ul class="chips chips--filtro">
+            <li>
+              <button type="button" class="chip activo" data-filtro-viz="" aria-pressed="true">
+                Todos
+              </button>
+            </li>
+            {apariencias.map((a) => (
+              <li>
+                <button type="button" class="chip" data-filtro-viz={a} aria-pressed="false">
+                  {a}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <fieldset class="selector selector--lista">
+            <legend class="visualmente-oculto">Modelo de piso</legend>
+            {productos.map((p, i) => (
+              <label class="selector__opcion" data-apariencia={p.data.apariencia}>
+                <input type="radio" name="piso" value={p.id} checked={i === 0} />
+                <Foto nombre={p.data.imagenes.tarjeta} alt="" class="selector__muestra" sizes="48px" />
+                <span>
+                  {p.data.nombre}
+                  <small>{formatoProducto(p)}</small>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="vz-datos" set:html={JSON.stringify(modelos)} />
+  <script>
+    import '../scripts/visualizador';
+  </script>
+  <BloqueAsesoria
+    titulo="¿Ya elegiste tu piso?"
+    texto="Te hacemos el render 3D de tu espacio real y la cotización con instalación."
+  />
+</Base>

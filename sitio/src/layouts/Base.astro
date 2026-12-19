@@ -1,0 +1,68 @@
+---
+/**
+ * Layout común de todas las páginas: <head>, aviso de prototipo, encabezado, pie,
+ * acceso fijo a WhatsApp, galería con zoom, aparición al hacer scroll y sprite de iconos.
+ */
+import '@fontsource/urbanist/latin-600.css';
+import '@fontsource/urbanist/latin-700.css';
+import '@fontsource/urbanist/latin-800.css';
+import '@fontsource/open-sans/latin-400.css';
+import '@fontsource/open-sans/latin-600.css';
+import '@fontsource/open-sans/latin-700.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/secciones.css';
+
+import AvisoPrototipo from '../components/layout/AvisoPrototipo.astro';
+import FranjaPromocion from '../components/layout/FranjaPromocion.astro';
+import Encabezado from '../components/layout/Encabezado.astro';
+import Pie from '../components/layout/Pie.astro';
+import CtaFijo from '../components/layout/CtaFijo.astro';
+import Galeria from '../components/layout/Galeria.astro';
+import Aparecer from '../components/layout/Aparecer.astro';
+import SpriteIconos from '../components/iconos/SpriteIconos.astro';
+import { SITIO } from '../config/sitio';
+
+interface Props {
+  /** Título de la página; se completa con " · Baldosarq". Sin título se usa el de la portada. */
+  titulo?: string;
+  descripcion: string;
+  /** Muestra el acceso fijo a WhatsApp (por defecto, sí). */
+  ctaFijo?: boolean;
+}
+
+const { titulo, descripcion, ctaFijo = true } = Astro.props;
+const tituloCompleto = `${titulo ?? SITIO.tituloPorDefecto} · ${SITIO.nombre}`;
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content={SITIO.colorTema} />
+    <!-- Prototipo de propuesta: no se indexa hasta el lanzamiento. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">
+      Saltar al contenido
+    </a>
+    <AvisoPrototipo />
+    <FranjaPromocion />
+    <Encabezado />
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <Pie />
+    {ctaFijo && <CtaFijo />}
+    <Galeria />
+    <Aparecer />
+    <SpriteIconos />
+  </body>
+</html>

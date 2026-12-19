@@ -1,0 +1,38 @@
+{
+  "nombre": "Toreo Antracita",
+  "nombreCorto": "Toreo Antracita",
+  "marca": "arko",
+  "medida": {
+    "ancho": 59.6,
+    "largo": 119.4
+  },
+  "rectificado": true,
+  "acabado": "Mate",
+  "tiposAcabado": ["Mate"],
+  "apariencia": "Piedra",
+  "color": "Gris antracita",
+  "superficie": "Antiderrapante / granulado",
+  "uso": "Piso y muro",
+  "destacado": 8,
+  "imagenes": {
+    "tarjeta": "toreo.jpg",
+    "ambientes": ["ambiente-toreo-antracita-59.6x119.4.jpg"],
+    "otras": [],
+    "textura": "tx-toreo-antracita-59.6x119.4-4-pzas-scaled.jpg"
+  },
+  "variantes": [
+    {
+      "nombre": "Único",
+      "piezas": [
+        "pza-1-toreo-mt-antracita-59.6x119.4.jpg",
+        "pza-2-toreo-mt-antracita-59.6x119.4.jpg",
+        "pza-3-toreo-mt-antracita-59.6x119.4.jpg",
+        "pza-4-toreo-mt-antracita-59.6x119.4.jpg"
+      ]
+    }
+  ],
+  "descargas": {
+    "catalogo": "https://baldosarq.com/wp-content/uploads/2023/04/Catalogo-Arko-2021-2.pdf",
+    "textura3d": "https://baldosarq.com/wp-content/uploads/2023/04/TX-Toreo-antracita.zip"
+  }
+}
