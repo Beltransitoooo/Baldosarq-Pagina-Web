@@ -7,7 +7,7 @@
  *
  * Las imágenes se nombran solo por archivo ("tivoli.jpg") y el esquema comprueba que
  * existan: las fotos en src/assets/img/ y las piezas del visualizador en
- * public/img/visualizador/. Se prefirió a `image()` de Astro, que obliga a escribir rutas
+ * src/assets/piezas/. Se prefirió a `image()` de Astro, que obliga a escribir rutas
  * relativas ("../../assets/img/tivoli.jpg") en cada JSON.
  */
 import { existsSync } from 'node:fs';
@@ -28,8 +28,8 @@ const archivoEn = (carpeta: string) =>
 
 /** Foto del sitio, en src/assets/img/ (Astro la optimiza). */
 const foto = archivoEn('src/assets/img');
-/** Cara de pieza del visualizador, en public/img/visualizador/ (se usa tal cual en el canvas). */
-const pieza = archivoEn('public/img/visualizador');
+/** Cara de pieza del visualizador, en src/assets/piezas/ (el canvas usa el archivo original). */
+const pieza = archivoEn('src/assets/piezas');
 
 /** Medida de la pieza en centímetros; el lado corto va en `ancho`. */
 const medida = z

@@ -2,8 +2,8 @@
  * Visualizador de pisos. Lo carga solo /visualizador/.
  * Es una hoja global (no con alcance) porque el script del visualizador crea la escena
  * (capas, piso, reflejos, divisor) en el navegador, y esos elementos no llevan la clase
- * de ámbito de Astro. Todas las clases empiezan con vz-, selector o segmento.
- * Portado sin cambios visuales del prototipo (v0.5-publicacion).
+ * de ámbito de Astro. Todas las clases empiezan con vz- o segmento.
+ * Portado del prototipo (v0.5-publicacion); el menú de modelos se rediseñó en la fase 7.
  */
 
 .vz {
@@ -383,63 +383,192 @@
   font-size: 0.85rem;
   margin-top: 0.2rem;
 }
-.vz__catalogo .selector__opcion span small {
-  display: block;
-  font: 400 0.78rem var(--fuente-texto);
-  color: var(--gris);
-  margin-top: 0.1rem;
-}
-
-.selector {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
+/* ---------- Menú de modelos ---------- */
+.vz-catalogo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   min-width: 0;
 }
-.selector__opcion {
-  position: relative;
+.vz-catalogo__cabeza {
   display: flex;
-  align-items: center;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.vz-catalogo__titulo {
+  margin: 0;
+  font: 700 1.15rem var(--fuente-titulos);
+}
+.vz-catalogo__cuenta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--gris);
+  white-space: nowrap;
+}
+
+/* Filtros: en una sola fila que se desliza en celular; en computadora se acomodan en renglones. */
+.vz-filtros {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.15rem 0.1rem 0.35rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vz-filtros::-webkit-scrollbar {
+  display: none;
+}
+.vz-filtro {
+  flex: none;
+  min-height: 36px;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--linea);
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 600 0.85rem var(--fuente-texto);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.vz-filtro:hover {
+  border-color: var(--tinta);
+}
+.vz-filtro.activo {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--blanco);
+}
+.vz-filtro:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+/* Lista de modelos. */
+.vz-modelos {
+  position: relative;
+  min-width: 0;
+  padding: 0.25rem;
+  display: flex;
   gap: 0.6rem;
-  padding: 0.4rem;
-  min-height: 56px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  scrollbar-width: thin;
+}
+.vz-modelo {
+  position: relative;
+  flex: 0 0 124px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.45rem;
   border-radius: var(--radio);
   background: var(--blanco);
   border: 2px solid var(--linea);
   cursor: pointer;
-  font-family: var(--fuente-titulos);
-  font-weight: 700;
-  font-size: 0.92rem;
-  line-height: 1.15;
-  transition: border-color 0.15s ease;
+  scroll-snap-align: start;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
-.selector__opcion:hover {
+.vz-modelo[hidden] {
+  display: none;
+}
+.vz-modelo:hover {
   border-color: #bdb5a8;
 }
-.selector__opcion input {
+.vz-modelo input {
   position: absolute;
+  inset: 0;
   opacity: 0;
+  margin: 0;
   pointer-events: none;
 }
-.selector__opcion:has(input:checked) {
+.vz-modelo:has(input:checked) {
   border-color: var(--tinta);
+  box-shadow: 0 6px 16px rgb(28 27 25 / 0.12);
 }
-.selector__opcion:has(input:focus-visible) {
+.vz-modelo:has(input:focus-visible) {
   outline: 3px solid var(--tinta);
   outline-offset: 2px;
 }
-.selector__opcion[hidden] {
-  display: none;
-}
-.selector__muestra {
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
+.vz-modelo__muestra {
+  position: relative;
+  display: block;
   flex: none;
+  border-radius: var(--radio-chico);
+  overflow: hidden;
+  background: var(--linea);
+  box-shadow: inset 0 0 0 1px rgb(28 27 25 / 0.08);
+}
+.vz-modelo__muestra img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
+}
+/* Palomita sobre la muestra del modelo elegido. */
+.vz-modelo__muestra::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tinta)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+  box-shadow: 0 0 0 2px var(--blanco);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.vz-modelo:has(input:checked) .vz-modelo__muestra::after {
+  opacity: 1;
+  transform: none;
+}
+.vz-modelo__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.vz-modelo__nombre {
+  font: 700 0.9rem/1.2 var(--fuente-titulos);
+  overflow-wrap: anywhere;
+}
+.vz-modelo__datos {
+  font: 400 0.78rem/1.3 var(--fuente-texto);
+  color: var(--gris);
+}
+.vz-modelo__colores {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+.vz-modelo__color {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgb(28 27 25 / 0.15);
+}
+.vz-modelo__color.activo {
+  box-shadow:
+    0 0 0 1.5px var(--blanco),
+    0 0 0 3px var(--tinta);
 }
 
 @media (min-width: 1060px) {
@@ -461,10 +590,60 @@
     position: sticky;
     top: 90px;
   }
-  .selector--lista {
-    max-height: calc(100vh - 190px);
+  .vz-catalogo {
+    max-height: calc(100vh - 110px);
+  }
+  .vz-filtros {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  /* En computadora la lista es una columna doble con su propio desplazamiento. */
+  .vz-modelos {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 0.5rem;
+    overflow-x: hidden;
     overflow-y: auto;
-    padding-right: 0.25rem;
+    scroll-snap-type: none;
+    overscroll-behavior: contain;
+    /* Espacio al final para que el botón flotante de WhatsApp no tape la última fila. */
+    padding: 0.35rem 0.35rem 4.5rem;
+    /* Desvanecido arriba y abajo solo cuando hay más modelos en esa dirección (lo marca el script). */
+    --vz-fundido-arriba: 0px;
+    --vz-fundido-abajo: 0px;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--vz-fundido-arriba),
+      #000 calc(100% - var(--vz-fundido-abajo)),
+      transparent
+    );
+  }
+  .vz-modelos.hay-arriba {
+    --vz-fundido-arriba: 32px;
+  }
+  .vz-modelos.hay-abajo {
+    --vz-fundido-abajo: 48px;
+  }
+  .vz-modelo {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.4rem 0.55rem 0.4rem 0.4rem;
+  }
+  .vz-modelo__muestra {
+    width: 56px;
+  }
+  .vz-modelo__muestra::after {
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    background-size: 11px;
   }
 }
 
@@ -490,6 +669,13 @@
   }
   .vz__catalogo {
     order: 5;
+  }
+  /* Filtros y carrusel llegan al borde de la pantalla, con el inicio alineado al contenido. */
+  .vz-filtros,
+  .vz-modelos {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
   }
   .vz__ajustes {
     order: 6;

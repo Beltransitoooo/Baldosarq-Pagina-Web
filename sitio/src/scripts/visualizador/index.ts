@@ -361,17 +361,49 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
   calc.addEventListener('input', actualizarTextos);
   calc.addEventListener('submit', (e) => e.preventDefault());
 
-  /* ---------- Controles ---------- */
+  /* ---------- Menú de modelos ---------- */
   const opciones = $$<HTMLInputElement>('input[name="piso"]');
+  const lista = $('[data-vz-modelos]');
+  const tarjetasModelo = $$<HTMLLabelElement>('.vz-modelo', lista);
+  const cuenta = $('[data-vz-cuenta]');
+
+  /** Desplaza solo la lista (no la página) para que la tarjeta quede a la vista. */
+  function mostrarEnLista(tarjeta: HTMLElement) {
+    const l = lista.getBoundingClientRect();
+    const r = tarjeta.getBoundingClientRect();
+    const margen = 8;
+    if (r.top < l.top || r.bottom > l.bottom) lista.scrollTop += r.top - l.top - margen;
+    if (r.left < l.left || r.right > l.right) lista.scrollLeft += r.left - l.left - margen;
+  }
+
+  /** Avisa con un desvanecido si hay más modelos arriba o abajo de lo visible. */
+  function marcarBordes() {
+    const resto = lista.scrollHeight - lista.clientHeight - lista.scrollTop;
+    lista.classList.toggle('hay-arriba', lista.scrollTop > 2);
+    lista.classList.toggle('hay-abajo', resto > 2);
+  }
+  lista.addEventListener('scroll', marcarBordes, { passive: true });
+  new ResizeObserver(marcarBordes).observe(lista);
+
+  /** Marca, en la tarjeta del modelo elegido, el punto del color que se ve en la escena. */
+  function marcarColor() {
+    const tarjeta = opciones.find((op) => op.checked)?.closest('label');
+    tarjeta
+      ?.querySelectorAll('.vz-modelo__color')
+      .forEach((punto, i) => punto.classList.toggle('activo', i === estado.variante));
+  }
 
   function elegirModelo(slug: string) {
     estado.modelo = modelos.find((m) => m.slug === slug) ?? modelos[0]!;
     estado.variante = 0;
     estado.acabado = 0;
     prepararModelo();
+    marcarColor();
     void render({ escena: true });
   }
   opciones.forEach((op) => op.addEventListener('change', () => elegirModelo(op.value)));
+
+  /* ---------- Controles ---------- */
 
   document.addEventListener('change', (e) => {
     const t = e.target;
@@ -395,6 +427,7 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
         break;
       case 'vz-variante':
         estado.variante = Number(t.value);
+        marcarColor();
         void render();
         break;
       case 'vz-acabado':
@@ -418,7 +451,6 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
   });
 
   const chips = $$<HTMLButtonElement>('[data-filtro-viz]');
-  const etiquetasModelo = $$('.vz__catalogo .selector__opcion');
   chips.forEach((chip) =>
     chip.addEventListener('click', () => {
       const elegida = chip.dataset.filtroViz;
@@ -426,7 +458,13 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
         c.classList.toggle('activo', c === chip);
         c.setAttribute('aria-pressed', String(c === chip));
       });
-      etiquetasModelo.forEach((l) => (l.hidden = !!elegida && l.dataset.apariencia !== elegida));
+      tarjetasModelo.forEach((l) => (l.hidden = !!elegida && l.dataset.apariencia !== elegida));
+      const visibles = tarjetasModelo.filter((l) => !l.hidden).length;
+      cuenta.textContent = `${visibles} ${visibles === 1 ? 'modelo' : 'modelos'}`;
+      // La lista vuelve al inicio; si el modelo elegido sigue visible, se muestra ese.
+      lista.scrollTo({ top: 0, left: 0 });
+      const elegido = opciones.find((op) => op.checked)?.closest('label');
+      if (elegido && !elegido.hidden) mostrarEnLista(elegido);
     }),
   );
 
@@ -441,9 +479,10 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
   const pedido = new URLSearchParams(location.search).get('modelo');
   const inicial = opciones.find((op) => op.value === pedido) ?? opciones[0]!;
   inicial.checked = true;
-  if (pedido) inicial.closest('label')!.scrollIntoView({ block: 'nearest' });
   estado.modelo = modelos.find((m) => m.slug === inicial.value) ?? modelos[0]!;
+  if (pedido) mostrarEnLista(inicial.closest('label')!);
   prepararModelo();
+  marcarColor();
   void render({ escena: true });
 }
 
