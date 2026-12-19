@@ -13,3 +13,7 @@ dist/
 .env.*
 !.env.example
 npm-debug.log*
+
+# Resultados de las pruebas de Playwright
+test-results/
+playwright-report/

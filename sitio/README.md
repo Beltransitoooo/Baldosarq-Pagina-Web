@@ -6,20 +6,27 @@ estática. El plan completo está en [`../docs/08-plan-astro.md`](../docs/08-pla
 ## Requisitos
 
 - Node.js 24 (ver `.nvmrc`; el mínimo que pide Astro está en `package.json` → `engines`).
+- Google Chrome instalado, para las pruebas (Playwright lo usa en lugar de descargar un navegador).
 
 ## Comandos
 
 Desde esta carpeta (`sitio/`):
 
-| Comando             | Qué hace                                                   |
-| ------------------- | ---------------------------------------------------------- |
-| `npm install`       | Instala dependencias.                                      |
-| `npm run dev`       | Servidor de desarrollo en http://localhost:4321/.          |
-| `npm run build`     | Genera el sitio estático en `dist/`.                       |
-| `npm run preview`   | Sirve `dist/` para revisarlo como quedará publicado.       |
-| `npm run check`     | Revisa tipos y errores de Astro.                           |
-| `npm run format`    | Da formato a todo el código con Prettier.                  |
-| `npm run verificar` | Formato + revisión + build: correrlo antes de cada commit. |
+| Comando             | Qué hace                                                        |
+| ------------------- | --------------------------------------------------------------- |
+| `npm install`       | Instala dependencias.                                           |
+| `npm run dev`       | Servidor de desarrollo en http://localhost:4321/.               |
+| `npm run build`     | Genera el sitio estático en `dist/`.                            |
+| `npm run preview`   | Sirve `dist/` para revisarlo como quedará publicado.            |
+| `npm run check`     | Revisa tipos y errores de Astro.                                |
+| `npm run format`    | Da formato a todo el código con Prettier.                       |
+| `npm run verificar` | Formato + revisión + build: correrlo antes de cada commit.      |
+| `npm run pruebas`   | Pruebas de Playwright sobre `dist/` (correr después del build). |
+
+Las pruebas (`pruebas/`) recorren cada página en celular (390 px) y computadora (1366 px):
+respuesta, un solo `h1`, aviso de prototipo, `noindex`, imágenes rotas, desplazamiento
+hacia los lados y errores de consola; además revisan todos los enlaces internos y las
+funciones interactivas (menú, galería, ficha, filtros, cotización y visualizador).
 
 ## Notas de código
 
