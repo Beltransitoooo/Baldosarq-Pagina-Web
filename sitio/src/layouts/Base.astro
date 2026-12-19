@@ -1,7 +1,7 @@
 ---
 /**
  * Layout común de todas las páginas: <head>, aviso de prototipo, encabezado, pie,
- * acceso fijo a WhatsApp y sprite de iconos.
+ * acceso fijo a WhatsApp, galería con zoom, aparición al hacer scroll y sprite de iconos.
  */
 import '@fontsource/urbanist/latin-600.css';
 import '@fontsource/urbanist/latin-700.css';
@@ -18,6 +18,8 @@ import FranjaPromocion from '../components/layout/FranjaPromocion.astro';
 import Encabezado from '../components/layout/Encabezado.astro';
 import Pie from '../components/layout/Pie.astro';
 import CtaFijo from '../components/layout/CtaFijo.astro';
+import Galeria from '../components/layout/Galeria.astro';
+import Aparecer from '../components/layout/Aparecer.astro';
 import SpriteIconos from '../components/iconos/SpriteIconos.astro';
 import { SITIO } from '../config/sitio';
 
@@ -59,6 +61,8 @@ const tituloCompleto = `${titulo ?? SITIO.tituloPorDefecto} · ${SITIO.nombre}`;
 
     <Pie />
     {ctaFijo && <CtaFijo />}
+    <Galeria />
+    <Aparecer />
     <SpriteIconos />
   </body>
 </html>

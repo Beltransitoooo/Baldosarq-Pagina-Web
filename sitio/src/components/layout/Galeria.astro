@@ -1,0 +1,148 @@
+---
+/**
+ * Diálogo de la galería con zoom; uno por página. La lógica está en src/scripts/galeria.ts.
+ */
+---
+
+<dialog class="galeria" aria-labelledby="galeria-titulo" data-galeria-dialogo>
+  <div class="galeria__barra">
+    <p id="galeria-titulo" class="galeria__titulo" data-galeria-titulo></p>
+    <p class="galeria__contador" aria-live="polite" data-galeria-contador></p>
+    <button type="button" class="galeria__boton" data-accion="cerrar" aria-label="Cerrar">
+      ✕
+    </button>
+  </div>
+  <div class="galeria__lienzo" data-galeria-fondo>
+    <button type="button" class="galeria__boton galeria__nav" data-accion="anterior" aria-label="Anterior">
+      ‹
+    </button>
+    <div class="galeria__marco" data-galeria-fondo>
+      <img class="galeria__imagen" alt="" data-galeria-imagen />
+    </div>
+    <button type="button" class="galeria__boton galeria__nav" data-accion="siguiente" aria-label="Siguiente">
+      ›
+    </button>
+  </div>
+  <p class="galeria__ayuda">Toca la imagen para acercar. Desliza o usa las flechas para cambiar.</p>
+</dialog>
+
+<script>
+  import '../../scripts/galeria';
+</script>
+
+<style>
+  .galeria {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #141412;
+    color: var(--blanco);
+    display: none;
+    flex-direction: column;
+  }
+  .galeria[open] {
+    display: flex;
+    animation: galeria-entra 0.22s var(--curva-salida);
+  }
+  .galeria::backdrop {
+    background: rgba(20, 20, 18, 0.85);
+  }
+  @keyframes galeria-entra {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  .galeria__barra {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .galeria__titulo {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .galeria__contador {
+    margin-left: auto;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .galeria__boton {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--blanco);
+    font-size: 1.3rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .galeria__boton:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .galeria__lienzo {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+    min-height: 0;
+  }
+  .galeria__nav {
+    font-size: 2rem;
+  }
+  .galeria__marco {
+    flex: 1;
+    max-width: 1100px;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--radio);
+    touch-action: pan-y;
+  }
+  .galeria__imagen {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    background: none;
+    cursor: zoom-in;
+    transition: transform 0.3s var(--curva-salida);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .galeria__imagen.zoom {
+    transform: scale(2.2);
+    cursor: zoom-out;
+  }
+  .galeria__ayuda {
+    text-align: center;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 0.75rem 1rem 1.25rem;
+  }
+
+  @media (min-width: 1060px) {
+    .galeria {
+      width: min(94vw, 1200px);
+      height: min(92dvh, 900px);
+      margin: auto;
+      border-radius: calc(var(--radio) * 1.5);
+    }
+  }
+</style>
