@@ -26,15 +26,27 @@ Desde esta carpeta (`sitio/`):
 Las pruebas (`pruebas/`) recorren cada página en celular (390 px) y computadora (1366 px):
 respuesta, un solo `h1`, aviso de prototipo, `noindex`, imágenes rotas, desplazamiento
 hacia los lados y errores de consola; además revisan todos los enlaces internos y las
-funciones interactivas (menú, galería, ficha, filtros, cotización y visualizador).
+funciones interactivas (menú, galería, ficha, filtros, cotización, visualizador,
+cuestionario y favoritos).
 
 Para probar el sitio ya publicado: `URL_SITIO=https://tu-url.vercel.app npm run pruebas`.
+La prueba de que la foto del piso viaja a la ficha corre solo así: `astro preview` envía
+`Cache-Control: no-cache` y con eso Chrome omite la transición entre páginas.
 
 ## Notas de código
 
 - Al compactar el HTML, Astro elimina el salto de línea entre un texto y una etiqueta en
   línea. Si un enlace va después de un texto en otra línea, escribe `{' '}` al final del
   texto para conservar el espacio.
+- La transición entre páginas es CSS (`@view-transition` en `src/styles/base.css`); la foto
+  principal de la ficha se llama `piso-<id>` y `src/scripts/transiciones.ts` le da ese
+  nombre solo a la tarjeta que se abre. Un elemento nuevo que deba "viajar" necesita un
+  nombre único en cada página.
+- El cuestionario recomienda con los datos de cada modelo (`src/lib/cuestionario.ts`): el
+  tono se deduce del campo `color`. Un color con una palabra nueva (por ejemplo "verde")
+  se agrega en `TONOS_POR_PALABRA`.
+- Los favoritos viven en el navegador de cada persona (`localStorage`); no se envían a
+  ningún lado.
 
 ## Contenido
 
