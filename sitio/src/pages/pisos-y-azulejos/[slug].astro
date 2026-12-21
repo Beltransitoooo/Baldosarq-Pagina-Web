@@ -12,7 +12,13 @@ import TarjetaProducto from '../../components/TarjetaProducto.astro';
 import Icono from '../../components/iconos/Icono.astro';
 import { obtenerProductos, type Producto } from '../../lib/datos';
 import { urlGrande } from '../../lib/imagenes';
-import { fotosFicha, formatoProducto, relacionados, textoAcabados } from '../../lib/productos';
+import {
+  fotosFicha,
+  formatoProducto,
+  nombreTransicion,
+  relacionados,
+  textoAcabados,
+} from '../../lib/productos';
 
 export const getStaticPaths = (async () => {
   const productos = await obtenerProductos();
@@ -63,7 +69,13 @@ const { catalogo, textura3d } = p.data.descargas ?? {};
   <section class="seccion ficha">
     <div class="contenedor ficha__rejilla">
       <div class="ficha__galeria">
-        <button type="button" class="ficha__principal" data-abrir-ficha aria-label="Ampliar foto">
+        <button
+          type="button"
+          class="ficha__principal"
+          data-abrir-ficha
+          aria-label="Ampliar foto"
+          style={nombreTransicion(p.id)}
+        >
           <Foto
             nombre={principal.nombre}
             alt={`${p.data.nombre} instalado`}
