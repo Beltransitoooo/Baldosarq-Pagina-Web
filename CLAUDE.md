@@ -22,7 +22,7 @@ y documento de propuesta por fases. NO se modifica el sitio real.
 6. No hay formulario de cotización.
 7. Pie con "2024", espacios vacíos y botones del encabezado desalineados.
 8. Lo rescatable: la página "Pisos y azulejos" tiene hero con foto y botón de WhatsApp.
-9. Por confirmar: el teléfono de la sucursal Zapata tiene lada 669 (Mazatlán).
+9. El teléfono de la sucursal Zapata tiene lada 669 (Mazatlán) y es correcto (confirmado el 21/12/2026).
 10. Validado y ampliado el 18/12/2026 (16 hallazgos): ver docs/01-diagnostico.md.
 
 ## Fases de la propuesta
