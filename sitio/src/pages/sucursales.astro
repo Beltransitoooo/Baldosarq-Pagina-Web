@@ -68,9 +68,13 @@ const descripcion = [...new Set(sucursales.map((s) => s.data.ciudad))]
     flex: 1 1 100%;
   }
 
+  /* Con mapa, las tarjetas van una bajo otra en tableta y en fila de tres en computadora. */
+  .sucursales--mapas {
+    grid-template-columns: 1fr;
+  }
   @media (min-width: 1060px) {
     .sucursales--mapas {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>
