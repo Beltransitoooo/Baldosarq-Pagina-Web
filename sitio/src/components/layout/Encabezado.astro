@@ -4,6 +4,7 @@
  * Celular y tableta: menú desplegable con botón. Computadora: menú en línea con submenú al pasar el cursor.
  * La sección actual se marca con aria-current (página exacta = "page"; dentro de la sección = "true").
  */
+import Icono from '../iconos/Icono.astro';
 import { NAVEGACION, SITIO } from '../../config/sitio';
 
 const ruta = Astro.url.pathname;
@@ -21,6 +22,19 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
       <span class="marca__icono" aria-hidden="true"></span>
       <span class="marca__texto">
         {SITIO.nombre} <small>{SITIO.lema}</small>
+      </span>
+    </a>
+
+    <a
+      class="favoritos-enlace"
+      href="/favoritos/"
+      aria-label="Mis favoritos"
+      aria-current={ruta === '/favoritos/' ? 'page' : undefined}
+      data-favoritos-enlace
+    >
+      <Icono nombre="corazon" />
+      <span class="favoritos-enlace__cuenta" data-favoritos-cuenta hidden>
+        0
       </span>
     </a>
 
@@ -237,9 +251,66 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
   }
 
   /* ---------- Menú en computadora ---------- */
+  /* ---------- Acceso a favoritos (corazón con contador) ---------- */
+  .favoritos-enlace {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    margin-right: -0.75rem;
+    border-radius: 8px;
+    color: var(--tinta);
+  }
+
+  :global(html:not(.con-js)) .favoritos-enlace {
+    display: none;
+  }
+
+  .favoritos-enlace :global(.icono) {
+    width: 24px;
+    height: 24px;
+    fill: transparent;
+  }
+
+  .favoritos-enlace:has(.favoritos-enlace__cuenta:not([hidden])) :global(.icono) {
+    color: var(--rojo);
+    fill: currentColor;
+  }
+
+  .favoritos-enlace__cuenta {
+    position: absolute;
+    top: 3px;
+    right: 1px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--blanco);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+  }
+
+  .favoritos-enlace__cuenta[hidden] {
+    display: none;
+  }
+
   @media (min-width: 1060px) {
     .menu-boton {
       display: none;
+    }
+
+    .favoritos-enlace {
+      order: 3;
+      margin: 0 -0.5rem 0 0;
+    }
+
+    .menu {
+      margin-left: auto;
     }
 
     .menu {

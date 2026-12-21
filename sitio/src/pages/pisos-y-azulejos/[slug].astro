@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import BloqueAsesoria from '../../components/BloqueAsesoria.astro';
+import BotonFavorito from '../../components/BotonFavorito.astro';
 import BotonWhatsApp from '../../components/BotonWhatsApp.astro';
 import Foto from '../../components/Foto.astro';
 import Migas from '../../components/Migas.astro';
@@ -118,9 +119,12 @@ const { catalogo, textura3d } = p.data.descargas ?? {};
             Preguntar por WhatsApp
           </BotonWhatsApp>
         </div>
-        <a class="enlace-flecha" href={`/visualizador/?modelo=${p.id}`}>
-          Verlo en el visualizador <Icono nombre="flecha" />
-        </a>
+        <div class="ficha__extra">
+          <a class="enlace-flecha" href={`/visualizador/?modelo=${p.id}`}>
+            Verlo en el visualizador <Icono nombre="flecha" />
+          </a>
+          <BotonFavorito id={p.id} nombre={p.data.nombre} variante="texto" />
+        </div>
 
         <h2 class="ficha__subtitulo">Especificaciones</h2>
         <table class="ficha__tabla">
@@ -315,6 +319,14 @@ const { catalogo, textura3d } = p.data.descargas ?? {};
     display: grid;
     gap: 0.6rem;
     margin-bottom: 0.75rem;
+  }
+
+  .ficha__extra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
   }
 
   .ficha__subtitulo {

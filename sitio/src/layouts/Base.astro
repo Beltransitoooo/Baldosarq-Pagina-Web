@@ -46,6 +46,10 @@ const tituloCompleto = `${titulo ?? SITIO.tituloPorDefecto} · ${SITIO.nombre}`;
     <!-- Prototipo de propuesta: no se indexa hasta el lanzamiento. -->
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Marca que hay JavaScript antes del primer pintado: favoritos y cuestionario se muestran sin saltos. -->
+    <script is:inline>
+      document.documentElement.classList.add('con-js');
+    </script>
   </head>
   <body>
     <a class="saltar" href="#contenido">
@@ -66,3 +70,9 @@ const tituloCompleto = `${titulo ?? SITIO.tituloPorDefecto} · ${SITIO.nombre}`;
     <SpriteIconos />
   </body>
 </html>
+
+<script>
+  import { iniciarFavoritos } from '../scripts/favoritos';
+
+  iniciarFavoritos();
+</script>
