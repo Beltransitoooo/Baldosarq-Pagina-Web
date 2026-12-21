@@ -277,3 +277,8 @@
     order: 2;
   }
 }
+
+/* Invitación al cuestionario debajo de los destacados de la portada. */
+.invitacion-portada {
+  margin-top: 3rem;
+}

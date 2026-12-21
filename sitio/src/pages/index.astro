@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import BloqueAsesoria from '../components/BloqueAsesoria.astro';
 import Foto from '../components/Foto.astro';
 import FotoGaleria from '../components/FotoGaleria.astro';
+import InvitacionCuestionario from '../components/InvitacionCuestionario.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
 import TarjetaSucursal from '../components/TarjetaSucursal.astro';
 import Icono from '../components/iconos/Icono.astro';
@@ -175,6 +176,9 @@ const marcasEjemplo = marcas
           <TarjetaProducto producto={p} />
         ))}
       </ul>
+      <div class="invitacion-portada">
+        <InvitacionCuestionario />
+      </div>
     </div>
   </section>
 

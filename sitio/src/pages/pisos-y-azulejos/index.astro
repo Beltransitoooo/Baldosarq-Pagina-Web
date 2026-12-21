@@ -4,6 +4,7 @@ import BloqueAsesoria from '../../components/BloqueAsesoria.astro';
 import BotonWhatsApp from '../../components/BotonWhatsApp.astro';
 import Cabecera from '../../components/Cabecera.astro';
 import FotoGaleria from '../../components/FotoGaleria.astro';
+import InvitacionCuestionario from '../../components/InvitacionCuestionario.astro';
 import Migas from '../../components/Migas.astro';
 import TarjetaProducto from '../../components/TarjetaProducto.astro';
 import { TIPOS_ACABADO } from '../../content.config';
@@ -66,6 +67,8 @@ const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
           <strong data-contador>{productos.length}</strong> modelos
         </p>
       </header>
+
+      <InvitacionCuestionario compacta />
 
       <form class="filtros" aria-label="Filtrar modelos" data-filtros>
         <label>
