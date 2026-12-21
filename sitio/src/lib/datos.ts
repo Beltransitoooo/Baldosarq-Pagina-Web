@@ -50,7 +50,7 @@ export async function obtenerFormatos(): Promise<Formato[]> {
   return (await getCollection('formatos')).sort((a, b) => area(a) - area(b));
 }
 
-/** "Culiacán y Mazatlán": ciudades con sucursal, sin repetir y en orden. */
+/** Ciudades con sucursal, sin repetir y en orden ("Culiacán"; "Culiacán y Mazatlán" si hubiera dos). */
 export async function textoCiudades(): Promise<string> {
   const ciudades = [...new Set((await obtenerSucursales()).map((s) => s.data.ciudad))];
   return new Intl.ListFormat('es', { type: 'conjunction' }).format(ciudades);
