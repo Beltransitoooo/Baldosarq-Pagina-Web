@@ -1,8 +1,11 @@
 ---
 /**
  * Tarjeta de un modelo de piso: foto de ambiente y, al pasar el cursor, la pieza.
- * Lleva los datos que usan los filtros del listado (formato, apariencia y acabado).
+ * Lleva los datos que usan los filtros del listado (formato, apariencia y acabado) y el
+ * corazón de favoritos. Al abrir la ficha, su foto "viaja" a la foto principal
+ * (scripts/transiciones.ts la marca solo en la tarjeta que se abre).
  */
+import BotonFavorito from './BotonFavorito.astro';
 import Foto from './Foto.astro';
 import { getEntry } from 'astro:content';
 import type { Producto } from '../lib/datos';
@@ -12,9 +15,11 @@ interface Props {
   producto: Producto;
   /** Nivel del título según la jerarquía de la página. */
   nivel?: 'h2' | 'h3';
+  /** Nace oculta; la muestra un script (favoritos, cuestionario). */
+  oculta?: boolean;
 }
 
-const { producto: p, nivel: Titulo = 'h3' } = Astro.props;
+const { producto: p, nivel: Titulo = 'h3', oculta = false } = Astro.props;
 const marca = await getEntry(p.data.marca);
 const formato = formatoProducto(p);
 const acabados = textoAcabados(p);
@@ -23,6 +28,9 @@ const tamano = '(min-width: 1060px) 25vw, (min-width: 700px) 33vw, 50vw';
 
 <li
   class="tarjeta-prod"
+  hidden={oculta}
+  data-id={p.id}
+  data-texto={`${marca.data.nombre} ${p.data.nombre} (${formato})`}
   data-formato={formato}
   data-apariencia={p.data.apariencia}
   data-acabado={p.data.tiposAcabado.join('|')}
@@ -38,9 +46,14 @@ const tamano = '(min-width: 1060px) 25vw, (min-width: 700px) 33vw, 50vw';
       {formato} · {acabados}
     </span>
   </a>
+  <BotonFavorito id={p.id} nombre={p.data.nombre} />
 </li>
 
 <style>
+  .tarjeta-prod {
+    position: relative;
+  }
+
   a {
     display: block;
     text-decoration: none;

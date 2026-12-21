@@ -1,0 +1,207 @@
+---
+/**
+ * Mis favoritos: los modelos que la persona guardó con el corazón (ver scripts/favoritos.ts).
+ * Se generan todas las tarjetas ocultas y el script muestra las guardadas, en el orden en
+ * que se guardaron. Desde aquí se cotizan todas juntas o se mandan por WhatsApp.
+ */
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import TarjetaProducto from '../components/TarjetaProducto.astro';
+import Icono from '../components/iconos/Icono.astro';
+import { obtenerProductos } from '../lib/datos';
+
+const productos = await obtenerProductos();
+---
+
+<Base titulo="Mis favoritos" descripcion="Los pisos que guardaste para cotizarlos juntos.">
+  <Migas pasos={[{ texto: 'Pisos y azulejos', href: '/pisos-y-azulejos/' }, { texto: 'Mis favoritos' }]} />
+
+  <section class="seccion favoritos" aria-labelledby="t-favoritos">
+    <div class="contenedor">
+      <header class="favoritos__encabezado" data-cta-referencia>
+        <div>
+          <p class="antetitulo">Tu selección</p>
+          <h1 id="t-favoritos">Mis favoritos</h1>
+          <p class="favoritos__cuenta" aria-live="polite" data-fav-resumen></p>
+        </div>
+        <div class="favoritos__acciones" data-fav-acciones hidden>
+          <a class="boton boton--rojo boton--grande" href="/cotizar/" data-fav-cotizar>
+            Cotizar mis favoritos
+          </a>
+          <a
+            class="boton boton--claro boton--grande"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            data-fav-whatsapp
+          >
+            <Icono nombre="whatsapp" /> Enviar por WhatsApp
+          </a>
+          <button type="button" class="favoritos__borrar" data-fav-borrar>
+            Borrar la lista
+          </button>
+        </div>
+      </header>
+
+      <ul class="rejilla-prod" data-fav-lista>
+        {productos.map((p) => (
+          <TarjetaProducto producto={p} nivel="h2" oculta />
+        ))}
+      </ul>
+
+      <div class="favoritos__vacio" data-fav-vacio hidden>
+        <span class="favoritos__icono" aria-hidden="true">
+          <Icono nombre="corazon" />
+        </span>
+        <h2>Aún no guardas ningún piso</h2>
+        <p>Toca el corazón de cualquier modelo y aparecerá aquí para cotizarlos todos juntos.</p>
+        <div class="favoritos__salidas">
+          <a class="boton boton--rojo" href="/pisos-y-azulejos/">
+            Ver pisos y azulejos
+          </a>
+          <a class="boton boton--claro" href="/que-piso-va-contigo/">
+            ¿Qué piso va contigo?
+          </a>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="favoritos__sin-js">
+          Para guardar favoritos necesitas activar JavaScript en tu navegador. Mientras tanto, puedes
+          <a href="/cotizar/">pedir tu cotización aquí</a>.
+        </p>
+      </noscript>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { alCambiarFavoritos, borrarFavoritos } from '../scripts/favoritos';
+  import { enlaceWhatsApp } from '../lib/whatsapp';
+
+  const lista = document.querySelector<HTMLElement>('[data-fav-lista]')!;
+  const tarjetas = new Map(
+    [...lista.querySelectorAll<HTMLElement>('.tarjeta-prod')].map((t) => [t.dataset.id!, t]),
+  );
+  const resumen = document.querySelector<HTMLElement>('[data-fav-resumen]')!;
+  const acciones = document.querySelector<HTMLElement>('[data-fav-acciones]')!;
+  const vacio = document.querySelector<HTMLElement>('[data-fav-vacio]')!;
+  const cotizar = document.querySelector<HTMLAnchorElement>('[data-fav-cotizar]')!;
+  const whatsapp = document.querySelector<HTMLAnchorElement>('[data-fav-whatsapp]')!;
+
+  document.querySelector('[data-fav-borrar]')!.addEventListener('click', () => {
+    if (confirm('¿Borrar todos tus favoritos?')) borrarFavoritos();
+  });
+
+  alCambiarFavoritos((ids) => {
+    // Solo los modelos que siguen existiendo en el catálogo.
+    const guardados = ids.filter((id) => tarjetas.has(id));
+    tarjetas.forEach((t, id) => {
+      const i = guardados.indexOf(id);
+      t.hidden = i === -1;
+      t.style.order = String(i);
+    });
+
+    const hay = guardados.length > 0;
+    acciones.hidden = !hay;
+    vacio.hidden = hay;
+    resumen.textContent = hay
+      ? `${guardados.length} ${guardados.length === 1 ? 'modelo guardado' : 'modelos guardados'}`
+      : '';
+
+    const textos = guardados.map((id) => tarjetas.get(id)!.dataset.texto!);
+    const nota = `Me interesan estos pisos que guardé: ${textos.join('; ')}.`;
+    const params = new URLSearchParams({ modelo: guardados[0] ?? '', nota });
+    cotizar.href = `/cotizar/?${params}`;
+    whatsapp.href = enlaceWhatsApp(
+      ['Hola, me interesan estos pisos:', ...textos.map((t) => `• ${t}`), '¿Me pueden cotizar?'].join('\n'),
+    );
+  });
+</script>
+
+<style>
+  .favoritos__encabezado {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .favoritos__encabezado h1 {
+    margin: 0;
+  }
+
+  .favoritos__cuenta {
+    margin: 0.4rem 0 0;
+    color: var(--gris);
+  }
+
+  .favoritos__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.75rem;
+  }
+
+  .favoritos__acciones[hidden],
+  .favoritos__vacio[hidden] {
+    display: none;
+  }
+
+  .favoritos__borrar {
+    padding: 0.6rem 0.25rem;
+    border: 0;
+    background: none;
+    color: var(--gris);
+    font: inherit;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .favoritos__vacio {
+    max-width: 34rem;
+    margin: 1rem auto 0;
+    padding: 2.5rem 1.5rem;
+    border: 2px dashed var(--linea);
+    border-radius: var(--radio);
+    text-align: center;
+  }
+
+  .favoritos__icono :global(.icono) {
+    width: 44px;
+    height: 44px;
+    fill: transparent;
+    color: var(--rojo);
+  }
+
+  .favoritos__vacio h2 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.35rem;
+  }
+
+  .favoritos__vacio p {
+    margin: 0 0 1.5rem;
+    color: var(--gris);
+  }
+
+  .favoritos__salidas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .favoritos__sin-js {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radio);
+    background: var(--amarillo-suave);
+  }
+
+  @media (min-width: 900px) {
+    .favoritos__encabezado {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+</style>

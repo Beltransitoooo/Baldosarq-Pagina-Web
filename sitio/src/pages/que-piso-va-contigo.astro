@@ -1,0 +1,514 @@
+---
+/**
+ * Cuestionario "¿Qué piso va contigo?": cuatro preguntas y tres modelos recomendados.
+ * La lógica está en src/lib/cuestionario.ts; aquí se arman los perfiles de los modelos
+ * con sus datos y se generan todas las tarjetas ocultas (el script muestra las elegidas).
+ * Las respuestas quedan en la URL, así el resultado se puede compartir o recargar.
+ */
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import TarjetaProducto from '../components/TarjetaProducto.astro';
+import { obtenerProductos } from '../lib/datos';
+import { PREGUNTAS, tonosDeColor, type PerfilModelo } from '../lib/cuestionario';
+import { formatoProducto } from '../lib/productos';
+
+const productos = await obtenerProductos();
+const perfiles: PerfilModelo[] = productos.map((p) => ({
+  id: p.id,
+  apariencia: p.data.apariencia,
+  tonos: tonosDeColor(p.data.color),
+  acabados: p.data.tiposAcabado,
+  superficie: p.data.superficie,
+  largo: p.data.medida.largo,
+  formato: formatoProducto(p),
+  destacado: p.data.destacado,
+}));
+---
+
+<Base
+  titulo="¿Qué piso va contigo?"
+  descripcion={`Responde cuatro preguntas y te recomendamos tres de los ${productos.length} modelos de pisos de Baldosarq.`}
+>
+  <Migas
+    pasos={[{ texto: 'Pisos y azulejos', href: '/pisos-y-azulejos/' }, { texto: '¿Qué piso va contigo?' }]}
+  />
+
+  <section class="seccion cuest" aria-labelledby="t-cuestionario">
+    <div class="contenedor cuest__contenedor">
+      <header class="cuest__encabezado" data-cta-referencia>
+        <p class="antetitulo">Encuentra tu piso</p>
+        <h1 id="t-cuestionario">¿Qué piso va contigo?</h1>
+        <p>Cuatro preguntas rápidas y te recomendamos 3 de nuestros {productos.length} modelos.</p>
+      </header>
+
+      <div class="cuest__tarjeta" data-cuestionario data-perfiles={JSON.stringify(perfiles)}>
+        <div class="cuest__progreso" aria-hidden="true">
+          <span data-barra></span>
+        </div>
+        <p class="cuest__paso-texto" data-paso-texto>
+          Pregunta 1 de {PREGUNTAS.length}
+        </p>
+
+        {PREGUNTAS.map((pregunta, i) => (
+          <div
+            class:list={['cuest__paso', { activo: i === 0 }]}
+            data-pregunta={pregunta.id}
+            role="group"
+            aria-labelledby={`p-${pregunta.id}`}
+          >
+            <h2 id={`p-${pregunta.id}`} tabindex="-1">
+              {pregunta.titulo}
+            </h2>
+            <div class="cuest__opciones">
+              {pregunta.opciones.map((opcion) => (
+                <button type="button" class="cuest__opcion" data-valor={opcion.valor} aria-pressed="false">
+                  <span class="cuest__opcion-texto">{opcion.texto}</span>
+                  {opcion.detalle && <span class="cuest__opcion-detalle">{opcion.detalle}</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <button type="button" class="cuest__atras" data-atras hidden>
+          ← Pregunta anterior
+        </button>
+        <noscript>
+          <p class="cuest__sin-js">
+            El cuestionario necesita JavaScript. Mientras tanto, revisa
+            <a href="/pisos-y-azulejos/">todos los modelos</a> con sus filtros.
+          </p>
+        </noscript>
+      </div>
+
+      <div class="cuest__resultado" data-resultado hidden>
+        <p class="antetitulo">Tu resultado</p>
+        <h2 tabindex="-1" data-resultado-titulo>
+          Estos pisos van contigo
+        </h2>
+        <ul class="cuest__elegido" data-resumen aria-label="Tus respuestas"></ul>
+
+        <ul class="rejilla-prod cuest__recomendados" data-recomendados>
+          {productos.map((p) => (
+            <TarjetaProducto producto={p} oculta />
+          ))}
+        </ul>
+
+        <div class="cuest__acciones">
+          <a class="boton boton--rojo boton--grande" href="/cotizar/" data-cotizar>
+            Cotizar estos pisos
+          </a>
+          <a class="boton boton--claro boton--grande" href="/visualizador/" data-visualizar>
+            Probar el primero en el visualizador
+          </a>
+          <button type="button" class="cuest__reiniciar" data-reiniciar>
+            Volver a empezar
+          </button>
+        </div>
+        <p class="cuest__nota">
+          Es una recomendación orientativa según el estilo y los datos de cada modelo. En sucursal te ayudamos
+          a confirmar el piso adecuado para tu espacio.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import {
+    ESPACIO_COTIZAR,
+    PREGUNTAS,
+    recomendar,
+    respuestasDeUrl,
+    type PerfilModelo,
+    type Respuestas,
+  } from '../lib/cuestionario';
+
+  const raiz = document.querySelector<HTMLElement>('[data-cuestionario]')!;
+  const perfiles: PerfilModelo[] = JSON.parse(raiz.dataset.perfiles!);
+  const pasos = [...raiz.querySelectorAll<HTMLElement>('[data-pregunta]')];
+  const barra = raiz.querySelector<HTMLElement>('[data-barra]')!;
+  const pasoTexto = raiz.querySelector<HTMLElement>('[data-paso-texto]')!;
+  const atras = raiz.querySelector<HTMLButtonElement>('[data-atras]')!;
+  const resultado = document.querySelector<HTMLElement>('[data-resultado]')!;
+  const tituloResultado = resultado.querySelector<HTMLElement>('[data-resultado-titulo]')!;
+  const resumen = resultado.querySelector<HTMLElement>('[data-resumen]')!;
+  const lista = resultado.querySelector<HTMLElement>('[data-recomendados]')!;
+  const tarjetas = new Map(
+    [...lista.querySelectorAll<HTMLElement>('.tarjeta-prod')].map((t) => [t.dataset.id!, t]),
+  );
+  const cotizar = resultado.querySelector<HTMLAnchorElement>('[data-cotizar]')!;
+  const visualizar = resultado.querySelector<HTMLAnchorElement>('[data-visualizar]')!;
+
+  const respuestas: Partial<Respuestas> = {};
+  let actual = 0;
+
+  /** Muestra la pregunta `i`; `enfocar` lleva el foco a su título (al avanzar o regresar). */
+  function irA(i: number, enfocar = true) {
+    actual = i;
+    pasos.forEach((paso, j) => paso.classList.toggle('activo', j === i));
+    barra.style.width = `${(i / PREGUNTAS.length) * 100}%`;
+    pasoTexto.textContent = `Pregunta ${i + 1} de ${PREGUNTAS.length}`;
+    atras.hidden = i === 0;
+    if (enfocar) pasos[i]!.querySelector('h2')!.focus({ preventScroll: true });
+  }
+
+  function textoDe(id: keyof Respuestas, valor: string): string {
+    return PREGUNTAS.find((p) => p.id === id)!.opciones.find((o) => o.valor === valor)!.texto;
+  }
+
+  function mostrarResultado(r: Respuestas, enfocar = true) {
+    raiz.hidden = true;
+    resultado.hidden = false;
+    history.replaceState(null, '', `?${new URLSearchParams(r)}`);
+
+    resumen.replaceChildren(
+      ...PREGUNTAS.filter((p) => r[p.id] !== 'cualquiera').map((p) => {
+        const li = document.createElement('li');
+        li.textContent = textoDe(p.id, r[p.id]);
+        return li;
+      }),
+    );
+
+    const recomendados = recomendar(perfiles, r);
+    tarjetas.forEach((t) => {
+      t.hidden = true;
+      t.querySelector('.cuest__motivos')?.remove();
+    });
+    recomendados.forEach((rec, i) => {
+      const tarjeta = tarjetas.get(rec.id)!;
+      tarjeta.hidden = false;
+      tarjeta.style.order = String(i);
+      tarjeta.style.setProperty('--i', String(i));
+      if (rec.motivos.length) {
+        const motivos = document.createElement('ul');
+        motivos.className = 'cuest__motivos';
+        motivos.setAttribute('aria-label', 'Por qué te lo recomendamos');
+        for (const m of rec.motivos) {
+          const li = document.createElement('li');
+          li.textContent = m;
+          motivos.append(li);
+        }
+        tarjeta.append(motivos);
+      }
+    });
+
+    const textos = recomendados.map((rec) => tarjetas.get(rec.id)!.dataset.texto!);
+    cotizar.href = `/cotizar/?${new URLSearchParams({
+      modelo: recomendados[0]!.id,
+      espacio: ESPACIO_COTIZAR[r.espacio]!,
+      nota: `Me recomendaron estos pisos en el cuestionario: ${textos.join('; ')}.`,
+    })}`;
+    visualizar.href = `/visualizador/?modelo=${recomendados[0]!.id}`;
+
+    if (enfocar) {
+      tituloResultado.focus({ preventScroll: true });
+      resultado.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+  }
+
+  pasos.forEach((paso, i) => {
+    const id = paso.dataset.pregunta as keyof Respuestas;
+    paso.addEventListener('click', (e) => {
+      const opcion = e.target instanceof Element ? e.target.closest<HTMLButtonElement>('[data-valor]') : null;
+      if (!opcion) return;
+      respuestas[id] = opcion.dataset.valor!;
+      paso
+        .querySelectorAll('[data-valor]')
+        .forEach((b) => b.setAttribute('aria-pressed', String(b === opcion)));
+      // Una pausa breve para que se vea la opción elegida antes de avanzar.
+      setTimeout(() => {
+        if (i < pasos.length - 1) irA(i + 1);
+        else mostrarResultado(respuestas as Respuestas);
+      }, 220);
+    });
+  });
+
+  atras.addEventListener('click', () => irA(Math.max(0, actual - 1)));
+
+  resultado.querySelector('[data-reiniciar]')!.addEventListener('click', () => {
+    for (const k of Object.keys(respuestas)) delete respuestas[k as keyof Respuestas];
+    raiz.querySelectorAll('[data-valor]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    history.replaceState(null, '', location.pathname);
+    resultado.hidden = true;
+    raiz.hidden = false;
+    irA(0);
+    raiz.scrollIntoView({ block: 'center' });
+  });
+
+  // Resultado compartido o recargado: las respuestas vienen en la URL.
+  const deUrl = respuestasDeUrl(location.search);
+  if (deUrl) {
+    Object.assign(respuestas, deUrl);
+    mostrarResultado(deUrl, false);
+  } else {
+    irA(0, false);
+  }
+</script>
+
+<style>
+  .cuest__contenedor {
+    max-width: 960px;
+  }
+
+  .cuest__encabezado {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .cuest__encabezado h1 {
+    margin: 0 0 0.5rem;
+  }
+
+  .cuest__encabezado p:last-child {
+    margin: 0;
+    color: var(--gris);
+  }
+
+  .cuest__tarjeta {
+    padding: 1.5rem 1.25rem 1.75rem;
+    border-radius: calc(var(--radio) * 1.6);
+    background: var(--amarillo-suave);
+  }
+
+  .cuest__tarjeta[hidden],
+  .cuest__resultado[hidden] {
+    display: none;
+  }
+
+  .cuest__progreso {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(28, 27, 25, 0.1);
+    overflow: hidden;
+  }
+
+  .cuest__progreso span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--rojo);
+    transition: width 0.4s var(--curva-salida);
+  }
+
+  .cuest__paso-texto {
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gris);
+  }
+
+  /* Sin JavaScript se ven todas las preguntas (solo de referencia); con JavaScript, una a la vez. */
+  :global(html.con-js) .cuest__paso:not(.activo) {
+    display: none;
+  }
+
+  :global(html:not(.con-js)) .cuest__progreso,
+  :global(html:not(.con-js)) .cuest__paso-texto {
+    display: none;
+  }
+
+  .cuest__paso h2 {
+    margin: 0.35rem 0 1.25rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    outline: none;
+  }
+
+  .cuest__opciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .cuest__opcion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 72px;
+    padding: 0.85rem 1rem;
+    border: 2px solid transparent;
+    border-radius: var(--radio);
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+    color: var(--tinta);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .cuest__opcion:hover {
+    border-color: var(--tinta);
+  }
+
+  .cuest__opcion:active {
+    transform: scale(0.97);
+  }
+
+  .cuest__opcion:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+  }
+
+  .cuest__opcion[aria-pressed='true'] {
+    border-color: var(--rojo);
+    background: #fff4f2;
+  }
+
+  .cuest__opcion-texto {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .cuest__opcion-detalle {
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
+
+  .cuest__atras {
+    margin-top: 1.25rem;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cuest__atras[hidden] {
+    display: none;
+  }
+
+  .cuest__sin-js {
+    margin: 1rem 0 0;
+  }
+
+  /* ---------- Resultado ---------- */
+  .cuest__resultado {
+    scroll-margin-top: calc(var(--alto-encabezado) + 1rem);
+  }
+
+  .cuest__resultado h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    outline: none;
+  }
+
+  .cuest__elegido {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Los elementos los crea el script: no llevan la clase de alcance del componente. */
+  .cuest__elegido :global(li) {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--amarillo-suave);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .cuest__recomendados {
+    grid-template-columns: 1fr;
+    margin-bottom: 1.75rem;
+  }
+
+  .cuest__recomendados :global(.cuest__motivos) {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+  }
+
+  .cuest__recomendados :global(.cuest__motivos li) {
+    position: relative;
+    padding-left: 1.2rem;
+  }
+
+  .cuest__recomendados :global(.cuest__motivos li)::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--rojo);
+    font-weight: 700;
+  }
+
+  .cuest__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.75rem;
+  }
+
+  .cuest__reiniciar {
+    padding: 0.6rem 0.25rem;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .cuest__nota {
+    margin: 1.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
+
+  @media (min-width: 700px) {
+    .cuest__tarjeta {
+      padding: 2rem 2.5rem 2.25rem;
+    }
+
+    .cuest__opciones {
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+
+    .cuest__recomendados {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Movimiento: cada pregunta entra deslizándose y las recomendaciones aparecen una tras otra. */
+  @media (prefers-reduced-motion: no-preference) {
+    .cuest__paso.activo {
+      animation: entra-paso 0.35s var(--curva-salida);
+    }
+
+    .cuest__resultado:not([hidden]) :global(.tarjeta-prod:not([hidden])) {
+      animation: entra-tarjeta 0.5s var(--curva-salida) both;
+      animation-delay: calc(var(--i, 0) * 0.1s + 0.1s);
+    }
+  }
+
+  @keyframes entra-paso {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+
+  @keyframes entra-tarjeta {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+</style>

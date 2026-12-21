@@ -17,6 +17,13 @@ export const fotosAmbiente = (p: Producto): string[] => [
   ...p.data.imagenes.otras,
 ];
 
+/**
+ * Estilo de la foto principal de la ficha para la transición entre páginas: se une con la
+ * foto de la tarjeta que se abrió (scripts/transiciones.ts le pone el mismo nombre).
+ */
+export const nombreTransicion = (id: string): string =>
+  `view-transition-name: piso-${id}; view-transition-class: piso`;
+
 /** Foto de ambiente para tarjetas; si no hay, la foto de la pieza. */
 export const fotoTarjeta = (p: Producto): string => fotosAmbiente(p)[0] ?? p.data.imagenes.tarjeta;
 

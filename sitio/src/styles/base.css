@@ -229,6 +229,39 @@ button {
   color: var(--blanco);
 }
 
+/* ---------- Transiciones entre páginas ----------
+ * Navegación entre páginas con View Transitions (sin JavaScript): la página nueva entra con
+ * un fundido corto y la foto del piso que se abre "viaja" de su tarjeta a la foto principal
+ * de la ficha (nombres piso-<id>: ver scripts/transiciones.ts). Los navegadores que no lo
+ * soportan navegan como siempre. Con "reducir movimiento" no se activa.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.25s;
+}
+
+::view-transition-group(.piso) {
+  animation-duration: 0.4s;
+  animation-timing-function: var(--curva-salida);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+::view-transition-old(.piso),
+::view-transition-new(.piso) {
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

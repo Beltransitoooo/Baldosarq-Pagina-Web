@@ -1,0 +1,123 @@
+---
+/**
+ * Corazón para guardar un modelo en favoritos (ver src/scripts/favoritos.ts).
+ * "flotante": círculo sobre la foto de una tarjeta. "texto": botón con leyenda, para la ficha.
+ * Sin JavaScript el botón no hace nada, por eso nace oculto y el script lo muestra.
+ */
+import Icono from './iconos/Icono.astro';
+
+interface Props {
+  id: string;
+  nombre: string;
+  variante?: 'flotante' | 'texto';
+}
+
+const { id, nombre, variante = 'flotante' } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['favorito', `favorito--${variante}`]}
+  data-favorito={id}
+  aria-pressed="false"
+  aria-label={variante === 'flotante' ? `Guardar ${nombre} en favoritos` : undefined}
+>
+  <Icono nombre="corazon" />
+  {variante === 'texto' && <span data-favorito-texto>Guardar en favoritos</span>}
+</button>
+
+<style>
+  .favorito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 0;
+    cursor: pointer;
+    color: var(--tinta);
+    font: inherit;
+  }
+
+  /* Sin JavaScript no hay favoritos: se oculta hasta que el script esté listo. */
+  :global(html:not(.con-js)) .favorito {
+    display: none;
+  }
+
+  .favorito :global(.icono) {
+    fill: transparent;
+    transition:
+      fill 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .favorito[aria-pressed='true'] {
+    color: var(--rojo);
+  }
+
+  .favorito[aria-pressed='true'] :global(.icono) {
+    fill: currentColor;
+  }
+
+  .favorito--flotante {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 1px 2px rgba(28, 27, 25, 0.12),
+      0 4px 12px rgba(28, 27, 25, 0.12);
+  }
+
+  .favorito--flotante :global(.icono) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .favorito--flotante:hover {
+    background: var(--blanco);
+  }
+
+  .favorito--texto {
+    padding: 0.6rem 0.2rem;
+    background: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .favorito--texto:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .favorito--texto :global(.icono) {
+    width: 1.35em;
+    height: 1.35em;
+  }
+
+  .favorito:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .favorito:global(.late) :global(.icono) {
+      animation: latido 0.45s var(--curva-salida);
+    }
+  }
+
+  @keyframes latido {
+    0% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.3);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+</style>
