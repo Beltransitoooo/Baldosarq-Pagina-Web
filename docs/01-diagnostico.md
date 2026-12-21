@@ -27,7 +27,7 @@ Leyenda de estado: ✅ confirmado · ⚠️ confirmado con matices · 🆕 halla
 | 6 | ✅ | No hay formulario en ninguna página. El único contacto es WhatsApp y el botón "Llámanos", ambos al número de Costera. | Ambas | 4 | — |
 | 7 | ✅ | Pie con "2024 ©" en todas las páginas, franja naranja vacía y espacios grandes sin contenido. En el encabezado, el botón del catálogo queda debajo de "Llámanos" y fuera de la línea del menú. | Ambas | 1 | inicio_computadora |
 | 8 | ⚠️ | Rescatable: "Pisos y azulejos" tiene H1, botón de WhatsApp y 19 productos con foto. Las fichas de producto tienen fotos de ambiente y de pieza en buena calidad: material útil para la nueva portada. | Ambas | Ref. 2 | pisos-y-azulejos_celular |
-| 9 | ⚠️ | El teléfono de Zapata aparece como "669 1543866" (lada de Mazatlán). Sigue por confirmar con el cliente. | Ambas | 1 | inicio_computadora |
+| 9 | ✅ | El teléfono de Zapata aparece como "669 1543866" (lada de Mazatlán). Confirmado como correcto el 21/12/2026. | Ambas | 1 | inicio_computadora |
 | 10 | 🆕 | En computadora la página mide 2591 px de ancho con una ventana de 1366 px: hay desplazamiento horizontal causado por el slider Depicter. Confirmar en Chrome normal. | Computadora | 1 | inicio_computadora (zona gris a la derecha) |
 | 11 | 🆕 | La portada no tiene H1; el título de la pestaña está en mayúsculas ("PISOS Y RECUBRIMIENTOS EN SINALOA"). Afecta SEO y accesibilidad. | Ambas | 1 | — |
 | 12 | 🆕 | Ícono de carrito en el menú que lleva a la portada; /tienda/ y /carrito/ dan 404 y las fichas no tienen precio ni botón de compra. WooCommerce se usa solo como catálogo. | Ambas | 1 | — |
@@ -37,7 +37,7 @@ Leyenda de estado: ✅ confirmado · ⚠️ confirmado con matices · 🆕 halla
 | 16 | 🆕 | El producto Dolomiti enlaza a /productos/dolomitti/ (con redirección y nombre mal escrito); los otros 18 usan /producto/…. Todos los enlaces de producto y PDF responden 200. | Ambas | 1 | — |
 | 17 | 🆕 | La página /disenos/ es pública y muestra contenido de plantilla en latín ("Lorem ipsum", "Beauty & Cosmetic Products"). Aparece en el mapa del sitio, así que buscadores la pueden indexar. | Ambas | 1 | — |
 | 18 | 🆕 | El mapa del sitio tiene unas 80 páginas de aterrizaje para Culiacán y Mazatlán (una por formato o modelo) que no se enlazan desde el menú. Tienen fotos de ambiente y un formulario de contacto propio. | Ambas | 4 | — |
-| 19 | 🆕 | Esas páginas mencionan una sucursal en Mazatlán (Av. Óscar Pérez Escobosa 2600) con su propio WhatsApp, que no aparece en el menú ni en "Sucursales". | Ambas | 1 | — |
+| 19 | 🆕 | Esas páginas mencionan una sucursal en Mazatlán (Av. Óscar Pérez Escobosa 2600) con su propio WhatsApp, que no aparece en el menú ni en "Sucursales". Ya no existe (confirmado el 21/12/2026). | Ambas | 1 | — |
 | 20 | 🆕 | Inconsistencias en los datos de producto: Amani dice acabado "Verificado" (debe ser "Vitrificado"); Marmo Royal Black aparece como 20 × 120 cm en el listado y 60 × 120 cm en su ficha. | Ambas | 1 | — |
 
 ## Lo que funciona

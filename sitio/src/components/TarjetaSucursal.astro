@@ -21,7 +21,7 @@ const { sucursal: s, mapa = false, nivel: Titulo = 'h3' } = Astro.props;
       title={`Mapa de la sucursal ${s.data.nombre}`}
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
-      src={enlaceMapaIncrustado(s.data.busquedaMapa)}
+      src={enlaceMapaIncrustado(s.data.lugarGoogle)}
     />
   )}
   <div class="cuerpo">
@@ -35,7 +35,7 @@ const { sucursal: s, mapa = false, nivel: Titulo = 'h3' } = Astro.props;
       </a>
       <a
         class="boton boton--contorno-oscuro"
-        href={enlaceMapa(s.data.busquedaMapa)}
+        href={enlaceMapa(s.data.lugarGoogle)}
         target="_blank"
         rel="noopener"
       >

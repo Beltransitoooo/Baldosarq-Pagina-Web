@@ -1,6 +1,6 @@
 # Dudas para el cliente
 
-- [ ] Teléfono de la sucursal Zapata: tiene lada 669 (Mazatlán). ¿Es correcto?
+- [x] Teléfono de la sucursal Zapata: la lada 669 es correcta (confirmado el 21/12/2026).
 - [ ] ¿Qué promoción debe aparecer en la portada (o ninguna)?
 - [ ] ¿Pueden compartir fotos de producto y de proyectos instalados?
 - [ ] ¿Tienen testimonios de clientes que podamos usar?
@@ -10,11 +10,11 @@
 - [ ] ¿Cada sucursal tiene su propio WhatsApp, o todo va al número de Costera?
 - [ ] ¿Usan Google Analytics u otra herramienta para medir visitas?
 - [ ] ¿Hay alguna promoción vigente para el hero? ¿Hasta qué fecha?
-- [ ] Horarios de cada sucursal y enlace a su ficha de Google Maps, si existe.
+- [x] Enlace a la ficha de Google Maps de cada sucursal (recibido el 21/12/2026).
 - [ ] Fotos de proyectos instalados para hero, categorías y ambientes (sala, cocina, baño, exterior, negocio).
 - [ ] ¿Qué productos quieren destacar en la portada?
 - [ ] ¿Tienen reseñas en Google u otro lugar que podamos usar como testimonios?
-- [ ] ¿La sucursal Mazatlán (Av. Óscar Pérez Escobosa 2600, int. 4) sigue operando? ¿Su WhatsApp es el 669 139 1661?
+- [x] La sucursal Mazatlán ya no existe; se quitó del sitio (21/12/2026).
 - [ ] Marmo Royal Black: ¿el formato es 60 × 120 cm (ficha) o 20 × 120 cm (listado)?
 - [ ] ¿Las ~80 páginas de aterrizaje por formato se usan en campañas de Google Ads? (definen si se conservan o se integran al catálogo).
 - [ ] ¿Se puede retirar la página /disenos/ (contenido de plantilla)?

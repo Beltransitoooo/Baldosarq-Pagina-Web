@@ -253,8 +253,9 @@
   .pasos--cuatro {
     grid-template-columns: repeat(2, 1fr);
   }
+  /* Tres sucursales: una fila de tres en lugar de dos y una sola. */
   .sucursales {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -267,9 +268,7 @@
   .pasos--cuatro {
     grid-template-columns: repeat(4, 1fr);
   }
-  .sucursales {
-    grid-template-columns: repeat(4, 1fr);
-  }
+
   .dos-columnas {
     grid-template-columns: 1fr 1fr;
     gap: 4rem;

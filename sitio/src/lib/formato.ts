@@ -18,12 +18,12 @@ export function enlaceTelefono(telefono: string): string {
   return `tel:+52${telefono}`;
 }
 
-/** Abre la búsqueda en Google Maps ("Cómo llegar"). */
-export function enlaceMapa(busqueda: string): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(busqueda)}`;
+/** Abre la ficha de la sucursal en Google Maps, con su botón de cómo llegar. */
+export function enlaceMapa(lugarGoogle: string): string {
+  return `https://maps.google.com/?cid=${lugarGoogle}`;
 }
 
-/** Mapa incrustable de Google Maps, sin llave de API. */
-export function enlaceMapaIncrustado(busqueda: string): string {
-  return `https://maps.google.com/maps?q=${encodeURIComponent(busqueda)}&z=15&output=embed`;
+/** Mapa incrustable de Google Maps con la ficha de la sucursal, sin llave de API. */
+export function enlaceMapaIncrustado(lugarGoogle: string): string {
+  return `https://maps.google.com/maps?cid=${lugarGoogle}&output=embed`;
 }

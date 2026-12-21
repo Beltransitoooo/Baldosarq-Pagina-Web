@@ -8,7 +8,7 @@ export const SITIO = {
   lema: 'Pisos y recubrimientos',
   tituloPorDefecto: 'Pisos y recubrimientos en Culiacán, Sinaloa',
   descripcionPie:
-    'Pisos, azulejos, muebles de baño y grifería. Asesoría, diseño en 3D e instalación en Culiacán y Mazatlán.',
+    'Pisos, azulejos, muebles de baño y grifería. Asesoría, diseño en 3D e instalación en Culiacán.',
   sitioOficial: 'https://baldosarq.com/',
   colorTema: '#f5cf3a',
 } as const;
@@ -17,8 +17,6 @@ export const CONTACTO = {
   /** WhatsApp de las sucursales de Culiacán (formato internacional, sin "+"). */
   whatsappCuliacan: '526674019987',
   whatsappCuliacanTexto: '667 401 9987',
-  /** WhatsApp de la sucursal Mazatlán (dato de las páginas de aterrizaje; vigencia por confirmar). */
-  whatsappMazatlan: '526691391661',
   telefonoPrincipal: { enlace: 'tel:+526674019987', sucursal: 'Costera' },
 } as const;
 
