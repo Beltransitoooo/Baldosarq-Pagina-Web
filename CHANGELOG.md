@@ -7,6 +7,7 @@
 - Transición entre páginas: la foto del piso viaja de su tarjeta a la ficha (y de regreso), con un fundido corto en el resto de la página.
 - Pruebas automáticas del cuestionario, los favoritos y la transición.
 ### Cambiado
+- Portada: la franja amarilla de beneficios bajo el hero pasa a ser una tira con las 3 sucursales y su enlace "Cómo llegar".
 - Visualizador: menú de modelos rediseñado (muestra real de cada pieza, puntos de color, contador al filtrar, lista doble con desplazamiento propio en computadora y carrusel en celular).
 - Sucursales: "Cómo llegar" y los mapas abren la ficha real de cada sucursal en Google Maps.
 - Sucursales en una fila de tres en tableta y computadora.
