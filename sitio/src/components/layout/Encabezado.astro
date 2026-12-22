@@ -73,28 +73,42 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
   </div>
 </header>
 
+<div class="menu-fondo" data-menu-fondo aria-hidden="true"></div>
+
 <script>
   // Menú en celular y tableta: abre y cierra con el botón, al elegir un enlace o con Esc.
   const boton = document.querySelector<HTMLButtonElement>('[data-menu-boton]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const fondo = document.querySelector<HTMLElement>('[data-menu-fondo]');
+  // Con el menú abierto, la página de atrás no se desplaza (clase en <html>).
+  const raiz = document.documentElement;
+  const escritorio = window.matchMedia('(min-width: 1060px)');
 
   if (boton && menu) {
+    const fijar = (abierto: boolean) => {
+      menu.classList.toggle('abierto', abierto);
+      raiz.classList.toggle('menu-abierto', abierto);
+      boton.setAttribute('aria-expanded', String(abierto));
+    };
     const cerrar = (devolverFoco = false) => {
-      menu.classList.remove('abierto');
-      boton.setAttribute('aria-expanded', 'false');
+      fijar(false);
       if (devolverFoco) boton.focus();
     };
 
-    boton.addEventListener('click', () => {
-      const abierto = menu.classList.toggle('abierto');
-      boton.setAttribute('aria-expanded', String(abierto));
-    });
+    boton.addEventListener('click', () => fijar(!menu.classList.contains('abierto')));
     menu.addEventListener('click', (evento) => {
       if (evento.target instanceof Element && evento.target.closest('a')) cerrar();
     });
+    fondo?.addEventListener('click', () => cerrar());
     document.addEventListener('keydown', (evento) => {
       if (evento.key === 'Escape' && menu.classList.contains('abierto')) cerrar(true);
     });
+    // Si la pantalla crece a escritorio, el menú desplegable ya no aplica.
+    escritorio.addEventListener('change', (evento) => {
+      if (evento.matches) cerrar();
+    });
+    // Al volver con «atrás», el navegador puede restaurar la página con el menú abierto.
+    window.addEventListener('pageshow', () => cerrar());
   }
 </script>
 
@@ -208,6 +222,7 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
     display: none;
     max-height: calc(100dvh - var(--alto-encabezado));
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.5rem 1.25rem 1.5rem;
     background: var(--blanco);
     border-bottom: 1px solid var(--linea);
@@ -215,6 +230,28 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
   }
 
   .menu.abierto {
+    display: block;
+  }
+
+  /* Bloquea el desplazamiento de la página mientras el menú está abierto */
+  :global(html.menu-abierto) {
+    overflow: hidden;
+  }
+
+  :global(html.menu-abierto .cta-fijo) {
+    visibility: hidden;
+  }
+
+  /* Fondo oscuro bajo el menú: tocarlo lo cierra */
+  .menu-fondo {
+    display: none;
+    position: fixed;
+    inset: var(--alto-encabezado) 0 0 0;
+    z-index: 29;
+    background: rgb(26 26 26 / 0.45);
+  }
+
+  :global(html.menu-abierto) .menu-fondo {
     display: block;
   }
 
