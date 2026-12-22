@@ -1,35 +1,27 @@
 /**
  * Visualizador de pisos.
  *
- * El piso se arma pieza por pieza en un <canvas> (piso.ts) y se pone en perspectiva con
- * CSS 3D. La cámara mira de frente a la pared del fondo: la pared coincide con el plano
- * de la pantalla y el piso es un plano a 90°. Los muebles (escenas.ts) se colocan con la
- * misma proyección, así que quedan apoyados en el piso.
+ * El piso se arma pieza por pieza en un <canvas> (piso.ts), a escala real, y se coloca en
+ * un espacio 3D que se recorre en 360° (visor.ts y espacios.ts). Este archivo conecta los
+ * controles de la página con el visor.
  */
-import { ARTE, ESCENAS, type IdEscena } from './escenas';
-import {
-  esRectangular,
-  pintarPiso,
-  type Colocacion,
-  type Direccion,
-  type Geometria,
-  type Junta,
-} from './piso';
+import { NOMBRE_ESPACIO, type IdEscena } from './espacios';
+import { esRectangular, pintarPiso, type Colocacion, type Direccion, type Junta } from './piso';
 import type { ModeloVisualizador } from './tipos';
+import { crearVisor, hayWebGL, type Acabado, type Visor } from './visor';
 
 /* ---------- Constantes ---------- */
 
-const CAMARA = {
-  anchoPared: 560, // cm de pared visibles a lo ancho
-  ojo: 150, // altura de los ojos (cm)
-  distancia: 520, // de la cámara a la pared (cm)
-  base: 0.62, // dónde termina la pared, como fracción del alto de la escena
-};
-
-/** Intensidad del reflejo según el acabado (se compara con el inicio del nombre). */
-const BRILLO: Record<string, number> = { brillante: 0.42, pulido: 0.42, satín: 0.2, semimate: 0.1 };
+/** Cómo se ve cada acabado (se compara con el inicio del nombre, en minúsculas). */
+const ACABADOS: [string, Acabado][] = [
+  ['brillante', { reflejo: 1, aspereza: 0.08, desenfoque: 0.6 }],
+  ['pulido', { reflejo: 1, aspereza: 0.08, desenfoque: 0.6 }],
+  ['satín', { reflejo: 0.45, aspereza: 0.24, desenfoque: 2.8 }],
+  ['semimate', { reflejo: 0.2, aspereza: 0.4, desenfoque: 4.5 }],
+  ['mate estructurado', { reflejo: 0, aspereza: 0.78, desenfoque: 0 }],
+  ['mate', { reflejo: 0, aspereza: 0.62, desenfoque: 0 }],
+];
 const MERMA = 1.1; // 10 % extra para cortes.
-const ALTO_ZOCLO = 8; // cm
 const TEXTO_COLOCACION: Record<Colocacion, string> = {
   recta: 'recta',
   '1/2': 'trabada a 1/2',
@@ -37,27 +29,22 @@ const TEXTO_COLOCACION: Record<Colocacion, string> = {
 };
 
 const CAPAS = `
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <linearGradient id="vz-sombra-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>
-  </defs></svg>
-  <div class="vz-capa vz-pared" data-capa="pared"></div>
-  <div class="vz-capa vz-piso" data-capa="piso"><canvas class="vz-piso__lienzo" data-lienzo="actual"></canvas></div>
-  <div class="vz-capa vz-piso vz-piso--a" data-capa="piso-a" hidden><canvas class="vz-piso__lienzo" data-lienzo="fijo"></canvas></div>
-  <div class="vz-capa vz-sombreado" data-capa="sombreado"></div>
-  <div class="vz-capa vz-reflejos" data-capa="reflejos"></div>
-  <div class="vz-capa vz-objetos" data-capa="objetos"></div>
-  <div class="vz-capa vz-noche" data-capa="noche"></div>
   <div class="vz-divisor" data-vz-divisor hidden>
     <span class="vz-divisor__etiqueta vz-divisor__etiqueta--a" data-etiqueta-a></span>
     <span class="vz-divisor__etiqueta vz-divisor__etiqueta--b" data-etiqueta-b></span>
     <input class="vz-divisor__rango" type="range" min="5" max="95" value="50" aria-label="Divisor de la comparación">
     <span class="vz-divisor__linea" aria-hidden="true"><span class="vz-divisor__manija">⟷</span></span>
   </div>
+  <p class="vz-escena__pista" aria-hidden="true"><span class="vz-escena__pista-icono">⟲</span> Arrastra para mirar alrededor · 360°</p>
+  <div class="vz-giro" role="group" aria-label="Girar la vista">
+    <button type="button" class="vz-giro__boton" data-vz-girar="1" aria-label="Girar a la izquierda">‹</button>
+    <button type="button" class="vz-giro__boton vz-giro__boton--centro" data-vz-reiniciar aria-label="Volver a la vista inicial">360°</button>
+    <button type="button" class="vz-giro__boton" data-vz-girar="-1" aria-label="Girar a la derecha">›</button>
+  </div>
   <p class="vz-escena__etiqueta" data-vz-etiqueta aria-hidden="true"></p>
   <p class="vz-escena__aviso">Simulación ilustrativa · piezas tomadas de baldosarq.com (imágenes externas, propiedad de su titular)</p>`;
 
-function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
-  const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[], visor: Visor) {
   const $ = <T extends Element = HTMLElement>(selector: string, contexto: ParentNode = document) =>
     contexto.querySelector<T>(selector)!;
   const $$ = <T extends Element = HTMLElement>(selector: string, contexto: ParentNode = document) => [
@@ -78,112 +65,12 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
   };
 
   raiz.insertAdjacentHTML('beforeend', CAPAS);
-  const capa = (nombre: string) => $(`[data-capa="${nombre}"]`, raiz);
-  const lienzo = $<HTMLCanvasElement>('[data-lienzo="actual"]', raiz);
-  const lienzoFijo = $<HTMLCanvasElement>('[data-lienzo="fijo"]', raiz);
   const cargando = $('[data-vz-cargando]', raiz);
-  let geo!: Geometria;
+  let medidas = { ancho: 0, fondo: 0 };
 
-  /* ---------- Proyección ---------- */
-  function medir(): Geometria {
-    const W = raiz.clientWidth;
-    const H = raiz.clientHeight;
-    const esc = W / CAMARA.anchoPared;
-    const yb = H * CAMARA.base;
-    const y0 = yb - CAMARA.ojo * esc;
-    const P = CAMARA.distancia * esc;
-    // Profundidad visible hasta el borde inferior (con margen).
-    const k = (H - y0) / (yb - y0);
-    const fondo = Math.min(CAMARA.distancia * 0.92, CAMARA.distancia * (1 - 1 / k) + 40);
-    return { W, H, esc, yb, y0, P, fondo, ancho: CAMARA.anchoPared * 1.1 };
-  }
-
-  function proyectar(x: number, z: number, h: number) {
-    const k = CAMARA.distancia / (CAMARA.distancia - z);
-    return { X: geo.W / 2 + x * geo.esc * k, Y: geo.y0 + (geo.yb - h * geo.esc - geo.y0) * k, k };
-  }
-
-  /* ---------- Escena: pared, muebles, reflejos y luces ---------- */
-  function caja(el: HTMLElement, X: number, Ybase: number, w: number, h: number) {
-    Object.assign(el.style, {
-      left: `${X - w / 2}px`,
-      top: `${Ybase - h}px`,
-      width: `${w}px`,
-      height: `${h}px`,
-    });
-  }
-
-  function brillo() {
-    const acabado = (estado.modelo.acabados[estado.acabado] ?? '').toLowerCase();
-    const clave = Object.keys(BRILLO).find((b) => acabado.startsWith(b));
-    return clave ? BRILLO[clave]! : 0;
-  }
-
-  function armarEscena() {
-    const escena = ESCENAS[estado.espacio];
-    const pared = capa('pared');
-    const objetos = capa('objetos');
-    const reflejos = capa('reflejos');
-    const noche = capa('noche');
-    pared.innerHTML = objetos.innerHTML = reflejos.innerHTML = noche.innerHTML = '';
-    pared.style.height = `${geo.yb}px`;
-    pared.style.background = `linear-gradient(180deg, ${escena.pared[0]}, ${escena.pared[1]})`;
-
-    const zoclo = document.createElement('div');
-    zoclo.className = 'vz-zoclo';
-    Object.assign(zoclo.style, {
-      top: `${geo.yb - ALTO_ZOCLO * geo.esc}px`,
-      height: `${ALTO_ZOCLO * geo.esc}px`,
-    });
-    pared.append(zoclo);
-
-    for (const o of escena.enPared) {
-      const el = document.createElement('div');
-      el.className = 'vz-elemento';
-      el.innerHTML = o.arte;
-      caja(el, geo.W / 2 + o.x * geo.esc, geo.yb - o.h * geo.esc, o.w * geo.esc, o.alto * geo.esc);
-      pared.append(el);
-    }
-    // Reflejo de la pared en pisos brillantes: espejo de la capa respecto a la línea del zoclo.
-    const reflejoPared = pared.cloneNode(true) as HTMLElement;
-    reflejoPared.className = 'vz-reflejo-pared';
-    Object.assign(reflejoPared.style, { top: `${geo.yb}px`, height: `${geo.yb}px` });
-    reflejos.append(reflejoPared);
-
-    const luces = (escena.lucesPared ?? []).map((l) => ({ ...proyectar(l.x, 0, l.h), r: l.r }));
-    // De atrás hacia adelante, para que lo cercano tape a lo lejano.
-    for (const o of [...escena.objetos].sort((a, b) => a.z - b.z)) {
-      const base = proyectar(o.x, o.z, o.elev ?? 0);
-      const w = o.w * geo.esc * base.k;
-      const h = o.h * geo.esc * base.k;
-      if (!o.sinSombra) {
-        const sombra = document.createElement('div');
-        sombra.className = 'vz-sombra';
-        caja(sombra, base.X, base.Y + 6 * geo.esc * base.k, w * 1.08, 14 * geo.esc * base.k);
-        objetos.append(sombra);
-      }
-      const el = document.createElement('div');
-      el.className = 'vz-elemento';
-      el.innerHTML = ARTE[o.arte];
-      caja(el, base.X, base.Y, w, h);
-      objetos.append(el);
-      if (!o.elev) {
-        const reflejo = el.cloneNode(true) as HTMLElement;
-        reflejo.className = 'vz-elemento vz-reflejo';
-        reflejo.style.top = `${base.Y}px`;
-        reflejos.append(reflejo);
-      }
-      if (o.luz) luces.push({ ...proyectar(o.x, o.z, o.luz.h), r: o.luz.r * base.k });
-    }
-
-    for (const l of luces) {
-      const luz = document.createElement('span');
-      luz.className = 'vz-luz';
-      const d = l.r * 2 * geo.esc;
-      caja(luz, l.X, l.Y + d / 2, d, d);
-      noche.append(luz);
-    }
-    capa('sombreado').style.top = `${geo.yb}px`;
+  function acabado(): Acabado {
+    const nombre = (estado.modelo.acabados[estado.acabado] ?? '').toLowerCase();
+    return ACABADOS.find(([clave]) => nombre.startsWith(clave))?.[1] ?? ACABADOS.at(-1)![1];
   }
 
   /* ---------- Textos y enlaces ---------- */
@@ -218,7 +105,7 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
     etiquetaEl.textContent = `${m.base}${color} · ${m.formato}`;
     fichaEl.href = `/pisos-y-azulejos/${estado.modelo.slug}/`;
     const m2 = calcular();
-    const q = new URLSearchParams({ modelo: estado.modelo.slug, espacio: ESCENAS[estado.espacio].espacio });
+    const q = new URLSearchParams({ modelo: estado.modelo.slug, espacio: NOMBRE_ESPACIO[estado.espacio] });
     if (m2) q.set('m2', m2.toFixed(2));
     q.set('nota', `Desde el visualizador: ${titulo} · ${detalle}`);
     cotizarEl.href = `/cotizar/?${q}`;
@@ -260,40 +147,37 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
 
   /* ---------- Render ---------- */
   let turno = 0;
-  async function render({ escena = false } = {}) {
+  async function render({ espacio = false } = {}) {
     const mio = ++turno;
-    geo = medir();
-    if (escena) armarEscena();
-    raiz.style.setProperty('--vz-perspectiva', `${geo.P}px`);
-    raiz.style.setProperty('--vz-fuga', `${geo.y0}px`);
-    raiz.style.setProperty('--vz-base', `${geo.yb}px`);
-    raiz.style.setProperty('--vz-brillo', String(brillo()));
+    if (espacio) medidas = visor.ponerEspacio(estado.espacio);
     raiz.classList.toggle('es-noche', estado.noche);
     actualizarTextos();
-    if (!reducir) lienzo.classList.add('cambiando');
-    // Se dibuja fuera de pantalla y se copia al final, para no mostrar un piso a medias.
-    const temporal = document.createElement('canvas');
+    raiz.classList.add('vz-cambiando');
+    const lado = visor.ladoTextura();
     const vigente = () => mio === turno; // si llega otro cambio, este dibujo ya no sirve
     try {
-      if (!(await pintarPiso(temporal, geo, estado, vigente))) return;
+      const textura = await pintarPiso(
+        { ...medidas, resolucion: lado / Math.max(medidas.ancho, medidas.fondo) },
+        estado,
+        vigente,
+      );
+      if (!textura || !vigente()) return;
+      visor.ponerPiso(textura, acabado());
     } catch {
       if (!vigente()) return;
       cargando.textContent = 'No se pudieron cargar las piezas de este modelo.';
       cargando.hidden = false;
       return;
     }
-    if (!vigente()) return; // llegó otro cambio mientras cargaban las imágenes
-    lienzo.width = temporal.width;
-    lienzo.height = temporal.height;
-    lienzo.style.cssText = temporal.style.cssText;
-    lienzo.getContext('2d')!.drawImage(temporal, 0, 0);
-    lienzo.classList.remove('cambiando');
+    raiz.classList.remove('vz-cambiando');
     cargando.hidden = true;
-    if (estado.comparando) {
-      const { width, height, left, top } = lienzo.style;
-      Object.assign(lienzoFijo.style, { width, height, left, top });
-    }
   }
+
+  /* ---------- Girar la vista ---------- */
+  $$<HTMLButtonElement>('[data-vz-girar]', raiz).forEach((b) =>
+    b.addEventListener('click', () => visor.girar(Number(b.dataset.vzGirar) * (Math.PI / 4))),
+  );
+  $('[data-vz-reiniciar]', raiz).addEventListener('click', () => visor.reiniciar());
 
   /* ---------- Comparar ---------- */
   const divisor = $('[data-vz-divisor]', raiz);
@@ -304,19 +188,18 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
   const ponerDivisor = (valor: number) => {
     raiz.style.setProperty('--vz-divisor', `${valor}%`);
     rango.value = String(valor);
+    visor.ponerDivisor(valor / 100);
   };
 
   botonComparar.addEventListener('click', () => {
     estado.comparando = !estado.comparando;
     botonComparar.setAttribute('aria-pressed', String(estado.comparando));
     botonComparar.textContent = estado.comparando ? 'Dejar de comparar' : 'Comparar';
-    capa('piso-a').hidden = divisor.hidden = ayuda.hidden = !estado.comparando;
+    divisor.hidden = ayuda.hidden = !estado.comparando;
+    raiz.classList.toggle('vz-comparando', estado.comparando);
+    // El lado A se queda con el piso actual; los cambios siguientes van al lado B.
+    visor.comparar(estado.comparando);
     if (estado.comparando) {
-      // El lado A se queda con el piso actual; los cambios siguientes van al lado B.
-      lienzoFijo.width = lienzo.width;
-      lienzoFijo.height = lienzo.height;
-      lienzoFijo.style.cssText = lienzo.style.cssText;
-      lienzoFijo.getContext('2d')!.drawImage(lienzo, 0, 0);
       $('[data-etiqueta-a]', raiz).textContent = `A · ${describir().titulo}`;
       ponerDivisor(50);
     }
@@ -405,7 +288,7 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
     estado.acabado = 0;
     prepararModelo();
     marcarColor();
-    void render({ escena: true });
+    void render();
   }
   opciones.forEach((op) => op.addEventListener('change', () => elegirModelo(op.value)));
 
@@ -417,7 +300,7 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
     switch (t.name) {
       case 'vz-espacio':
         estado.espacio = t.value as IdEscena;
-        void render({ escena: true });
+        void render({ espacio: true });
         break;
       case 'vz-colocacion':
         estado.colocacion = t.value as Colocacion;
@@ -438,7 +321,8 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
         break;
       case 'vz-acabado':
         estado.acabado = Number(t.value);
-        void render();
+        actualizarTextos();
+        visor.ponerAcabado(acabado());
         break;
     }
   });
@@ -449,6 +333,7 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
     botonLuz.setAttribute('aria-pressed', String(estado.noche));
     botonLuz.textContent = estado.noche ? 'Día' : 'Noche';
     raiz.classList.toggle('es-noche', estado.noche);
+    visor.ponerNoche(estado.noche);
   });
 
   $('[data-vz-pantalla]').addEventListener('click', () => {
@@ -474,13 +359,6 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
     }),
   );
 
-  // Al cambiar el tamaño (girar el celular, pantalla completa) se vuelve a dibujar todo.
-  let espera: number | undefined;
-  new ResizeObserver(() => {
-    clearTimeout(espera);
-    espera = window.setTimeout(() => void render({ escena: true }), 120);
-  }).observe(raiz);
-
   /* ---------- Inicio: modelo pedido en ?modelo= o el primero ---------- */
   const pedido = new URLSearchParams(location.search).get('modelo');
   const inicial = opciones.find((op) => op.value === pedido) ?? opciones[0]!;
@@ -489,10 +367,18 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[]) {
   if (pedido) mostrarEnLista(inicial.closest('label')!);
   prepararModelo();
   marcarColor();
-  void render({ escena: true });
+  void render({ espacio: true });
 }
 
 /* ---------- Arranque ---------- */
 const raiz = document.querySelector<HTMLElement>('[data-vz-escena]');
 const fuente = document.getElementById('vz-datos');
-if (raiz && fuente) iniciar(raiz, JSON.parse(fuente.textContent ?? '[]') as ModeloVisualizador[]);
+if (raiz && fuente) {
+  if (hayWebGL()) {
+    const visor = crearVisor(raiz);
+    iniciar(raiz, JSON.parse(fuente.textContent ?? '[]') as ModeloVisualizador[], visor);
+  } else {
+    raiz.querySelector('[data-vz-cargando]')!.textContent =
+      'Tu navegador no puede mostrar la vista 3D. Prueba con una versión reciente de Chrome, Safari o Edge.';
+  }
+}

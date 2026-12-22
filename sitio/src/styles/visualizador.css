@@ -95,124 +95,137 @@
   overflow: hidden;
   border-radius: var(--radio);
   aspect-ratio: 4 / 3;
-  background: #e9e2d6;
+  background: #1c1b19;
   box-shadow: var(--sombra);
   isolation: isolate;
+  /* El arrastre horizontal gira la vista; el vertical sigue desplazando la página. */
   touch-action: pan-y;
-  --vz-vidrio: #dbe8ee;
-  --vz-cielo: #f6fbff;
-  --vz-espejo: #cfd9dc;
   --vz-divisor: 50%;
 }
 .vz-escena:fullscreen {
   aspect-ratio: auto;
   border-radius: 0;
+  touch-action: none;
 }
-.vz-capa {
+.vz-lienzo {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-}
-.vz-pared {
-  bottom: auto;
-  overflow: hidden;
-}
-.vz-zoclo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  background: #f7f4ef;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-}
-.vz-elemento {
-  position: absolute;
-}
-.vz-elemento svg {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-}
-.vz-piso {
-  perspective: var(--vz-perspectiva, 1000px);
-  perspective-origin: 50% var(--vz-fuga, 30%);
-  overflow: hidden;
-}
-.vz-piso--a {
-  clip-path: inset(0 calc(100% - var(--vz-divisor)) 0 0);
-}
-.vz-piso__lienzo {
-  position: absolute;
-  transform-origin: 50% 0;
-  transform: rotateX(90deg);
+  cursor: grab;
+  outline: none;
   transition: opacity 0.25s ease;
-  background: #cfc8bd;
 }
-.vz-piso__lienzo.cambiando {
-  opacity: 0.45;
+.vz-arrastrando .vz-lienzo {
+  cursor: grabbing;
 }
-.vz-sombreado {
-  background:
-    linear-gradient(180deg, rgba(40, 30, 20, 0.28), rgba(40, 30, 20, 0.08) 9%, transparent 30%),
-    radial-gradient(130% 90% at 50% 0%, transparent 55%, rgba(0, 0, 0, 0.18));
+.vz-lienzo:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--naranja);
 }
-.vz-reflejos {
-  opacity: var(--vz-brillo, 0);
-  transition: opacity 0.3s ease;
-  filter: blur(1px);
-  clip-path: inset(var(--vz-base, 60%) 0 0 0);
+.vz-cambiando .vz-lienzo {
+  opacity: 0.82;
 }
-.vz-reflejo-pared {
+
+/* Pista de que la vista gira; se va después del primer arrastre. */
+.vz-escena__pista {
   position: absolute;
-  left: 0;
-  right: 0;
-  transform: scaleY(-1);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.9), transparent 60%);
-  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.9), transparent 60%);
+  left: 50%;
+  bottom: 3.6rem;
+  z-index: 4;
+  margin: 0;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgb(28 27 25 / 0.62);
+  backdrop-filter: blur(6px);
+  color: var(--blanco);
+  font: 600 0.82rem var(--fuente-titulos);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
 }
-.vz-reflejo {
-  transform: scaleY(-1);
-  -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent 75%);
-  mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent 75%);
+.vz-escena__pista-icono {
+  display: inline-block;
+  margin-right: 0.25rem;
 }
-.vz-sombra {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.18) 60%, transparent);
-}
-.vz-noche::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgb(28, 32, 62);
-  mix-blend-mode: multiply;
+.vz-girado .vz-escena__pista,
+.vz-comparando .vz-escena__pista {
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transform: translate(-50%, 6px);
 }
-.vz-luz {
+@media (prefers-reduced-motion: no-preference) {
+  .vz-escena__pista-icono {
+    animation: vz-girar 2.4s ease-in-out infinite;
+  }
+}
+@keyframes vz-girar {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-180deg);
+  }
+}
+
+/* Botones para girar la vista sin arrastrar. */
+.vz-giro {
   position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 210, 140, 0.9),
-    rgba(255, 180, 100, 0.3) 50%,
-    transparent
-  );
-  mix-blend-mode: screen;
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 4;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 2px 10px rgb(28 27 25 / 0.2);
 }
-.es-noche .vz-noche::before {
-  opacity: 0.62;
+.vz-giro__boton {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta);
+  font: 700 1.05rem/1 var(--fuente-titulos);
+  cursor: pointer;
 }
-.es-noche .vz-luz {
-  opacity: 1;
+.vz-giro__boton--centro {
+  font-size: 0.78rem;
 }
-.es-noche {
-  --vz-vidrio: #24304d;
-  --vz-cielo: #3b4a6e;
-  --vz-espejo: #8f8a80;
+.vz-giro__boton:hover {
+  background: rgb(28 27 25 / 0.08);
+}
+.vz-giro__boton:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: -3px;
+}
+@media (max-width: 699px) {
+  .vz-escena__pista {
+    bottom: auto;
+    top: 50%;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.72rem;
+    transform: translate(-50%, -50%);
+  }
+  .vz-girado .vz-escena__pista,
+  .vz-comparando .vz-escena__pista {
+    transform: translate(-50%, -40%);
+  }
+  .vz-giro {
+    left: 0.4rem;
+    bottom: 0.4rem;
+  }
+  .vz-giro__boton {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 0.45rem;
+  }
 }
 
 .vz-escena__cargando[hidden] {
@@ -713,7 +726,7 @@
   }
   .vz-escena__aviso {
     font-size: 0.56rem;
-    max-width: 62%;
+    max-width: 52%;
   }
 }
 @media (max-width: 1059px) and (min-height: 640px) {

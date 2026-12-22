@@ -1,26 +1,9 @@
 /**
- * Dibujo del piso en un <canvas>: pieza por pieza, a escala real, con las fotos de las
- * caras de cada modelo. El canvas se coloca después en perspectiva con CSS 3D.
+ * Textura del piso: pieza por pieza, a escala real, con las fotos de las caras de cada
+ * modelo. Se dibuja en dos <canvas>: el color y una máscara de juntas (blanco = pieza,
+ * negro = junta), que la escena 3D usa para el relieve, el brillo y el reflejo.
  */
 import type { ModeloVisualizador } from './tipos';
-
-/** Geometría de la escena para el tamaño actual (ver `medir` en index.ts). */
-export interface Geometria {
-  /** Ancho y alto de la escena en px. */
-  W: number;
-  H: number;
-  /** px por cm sobre la pared. */
-  esc: number;
-  /** Altura en px donde termina la pared. */
-  yb: number;
-  /** Altura en px del punto de fuga (ojos). */
-  y0: number;
-  /** Perspectiva CSS en px. */
-  P: number;
-  /** Profundidad y ancho del piso que hay que dibujar, en cm. */
-  fondo: number;
-  ancho: number;
-}
 
 export type Colocacion = 'recta' | '1/2' | '1/3';
 export type Direccion = 'ancho' | 'largo';
@@ -32,6 +15,18 @@ export interface OpcionesPiso {
   colocacion: Colocacion;
   direccion: Direccion;
   junta: Junta;
+}
+
+/** Superficie del piso del espacio, en cm, y cuántos px de textura van por cm. */
+export interface MedidasPiso {
+  ancho: number;
+  fondo: number;
+  resolucion: number;
+}
+
+export interface TexturaPiso {
+  color: HTMLCanvasElement;
+  mascara: HTMLCanvasElement;
 }
 
 const COLOR_JUNTA: Record<Junta, string> = { gris: '#8f8981', clara: '#e9e4dc', oscura: '#34312d' };
@@ -74,55 +69,57 @@ const hash = (texto: string) =>
   [...texto].reduce((a, c) => Math.imul(a ^ c.charCodeAt(0), 16777619), 2166136261);
 
 /**
- * Dibuja el piso en `destino` y le da tamaño y posición dentro de la escena.
- * Dibuja por tramos cortos para no congelar la página; si `vigente()` deja de ser
- * verdadero (llegó otro cambio), se detiene y devuelve `false`.
+ * Dibuja el piso completo del espacio. La primera fila arranca en la pared del fondo y
+ * las piezas se centran a lo ancho, como se traza en obra. Dibuja por tramos cortos para
+ * no congelar la página; si `vigente()` deja de ser verdadero (llegó otro cambio), se
+ * detiene y devuelve `null`.
  */
 export async function pintarPiso(
-  destino: HTMLCanvasElement,
-  geo: Geometria,
+  medidas: MedidasPiso,
   o: OpcionesPiso,
   vigente: () => boolean = () => true,
-): Promise<boolean> {
+): Promise<TexturaPiso | null> {
   const m = o.modelo;
   const caras = await Promise.all(m.variantes[o.variante]!.caras.map(cargarImagen));
+  if (!vigente()) return null;
   const [corto, largo] = m.medida;
   const rectangular = esRectangular(m);
   const aLoAncho = !rectangular || o.direccion === 'ancho';
-  const pw = aLoAncho ? largo : corto; // a lo ancho de la escena (eje x)
-  const pd = aLoAncho ? corto : largo; // hacia la cámara (eje z)
+  const pw = aLoAncho ? largo : corto; // a lo ancho del espacio (eje x)
+  const pd = aLoAncho ? corto : largo; // hacia el frente (eje z)
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const cssW = geo.ancho * geo.esc;
-  const cssH = geo.fondo * geo.esc;
-  const R = Math.min(2.6 * dpr * geo.esc, 3600 / geo.ancho); // px de canvas por cm
-  destino.width = Math.round(geo.ancho * R);
-  destino.height = Math.round(geo.fondo * R);
-  Object.assign(destino.style, {
-    width: `${cssW}px`,
-    height: `${cssH}px`,
-    left: `${geo.W / 2 - cssW / 2}px`,
-    top: `${geo.yb}px`,
-  });
+  const R = medidas.resolucion;
+  const color = document.createElement('canvas');
+  const mascara = document.createElement('canvas');
+  color.width = mascara.width = Math.round(medidas.ancho * R);
+  color.height = mascara.height = Math.round(medidas.fondo * R);
 
-  const ctx = destino.getContext('2d')!;
+  const ctx = color.getContext('2d')!;
+  const cm = mascara.getContext('2d')!;
   ctx.fillStyle = COLOR_JUNTA[o.junta];
-  ctx.fillRect(0, 0, destino.width, destino.height);
+  ctx.fillRect(0, 0, color.width, color.height);
+  cm.fillStyle = '#000';
+  cm.fillRect(0, 0, mascara.width, mascara.height);
+  cm.fillStyle = '#fff';
+
   const junta = Math.max(1, JUNTA_CM * R);
   const azar = aleatorio(hash(m.slug + o.variante));
   const desfase = DESFASE[o.colocacion];
-  const centro = geo.ancho / 2;
+  const centro = medidas.ancho / 2;
   let inicioTramo = performance.now();
 
-  for (let fila = 0, z = 0; z < geo.fondo; fila += 1, z += pd) {
+  for (let fila = 0, z = 0; z < medidas.fondo; fila += 1, z += pd) {
     if (performance.now() - inicioTramo > TRAMO_MS) {
       await new Promise((r) => setTimeout(r));
-      if (!vigente()) return false;
+      if (!vigente()) return null;
       inicioTramo = performance.now();
     }
     const corrimiento = ((fila * desfase) % 1) * pw;
-    // La primera pieza de cada fila arranca centrada en la pared (como se traza en obra).
-    for (let x = centro - pw / 2 + corrimiento - Math.ceil(centro / pw + 1) * pw; x < geo.ancho; x += pw) {
+    for (
+      let x = centro - pw / 2 + corrimiento - Math.ceil(centro / pw + 1) * pw;
+      x < medidas.ancho;
+      x += pw
+    ) {
       const cara = caras[Math.floor(azar() * caras.length)]!;
       const giro = azar() < 0.5 ? 0 : Math.PI;
       const px = x * R + junta / 2;
@@ -140,7 +137,8 @@ export async function pintarPiso(
       const tono = (azar() - 0.5) * VARIACION_TONO;
       ctx.fillStyle = tono > 0 ? `rgba(255,255,255,${tono})` : `rgba(0,0,0,${-tono})`;
       ctx.fillRect(px, pz, w, d);
+      cm.fillRect(px, pz, w, d);
     }
   }
-  return true;
+  return { color, mascara };
 }

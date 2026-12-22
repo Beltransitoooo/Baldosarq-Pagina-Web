@@ -17,5 +17,9 @@ export default defineConfig({
   // Precarga las páginas enlazadas al pasar el cursor, para que la navegación se sienta inmediata.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 
+  // El visualizador 3D incluye three.js (unos 260 KB comprimidos) y solo se carga en su página;
+  // se sube el límite del aviso de tamaño para que el build no lo marque.
+  vite: { build: { chunkSizeWarningLimit: 900 } },
+
   // `site` se define cuando exista el dominio final (lo usan el sitemap y las URL canónicas).
 });
