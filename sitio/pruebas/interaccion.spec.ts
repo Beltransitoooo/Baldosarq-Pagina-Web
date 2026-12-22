@@ -29,7 +29,10 @@ test.describe('menú y acceso fijo', () => {
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => window.scrollY)).toBe(inicio);
     // Tocar el fondo oscuro cierra el menú y la página vuelve a desplazarse.
-    await page.locator('[data-menu-fondo]').click({ position: { x: 20, y: 20 } });
+    // Se toca abajo: la parte de arriba del fondo la cubre el propio menú.
+    const fondo = page.locator('[data-menu-fondo]');
+    const caja = (await fondo.boundingBox())!;
+    await fondo.click({ position: { x: 20, y: caja.height - 20 } });
     await expect(page.locator('html')).not.toHaveClass(/menu-abierto/);
     await expect(page.locator('.menu-boton')).toHaveAttribute('aria-expanded', 'false');
   });
@@ -177,21 +180,26 @@ test('cotizar: calcula m², valida el espacio y arma el mensaje de WhatsApp', as
 });
 
 test.describe('visualizador', () => {
+  // El navegador de pruebas dibuja el 3D por software (sin tarjeta gráfica): es más lento que un equipo real.
+  test.slow();
   const listo = (page: Page) =>
     page.waitForFunction(
       () =>
         (document.querySelector('[data-vz-cargando]') as HTMLElement).hidden &&
-        !document.querySelector('[data-lienzo="actual"]')!.classList.contains('cambiando'),
+        !document.querySelector('[data-vz-escena]')!.classList.contains('vz-cambiando'),
     );
 
-  test('dibuja el piso y responde a cada control', async ({ page }) => {
+  test('arma el espacio 3D, gira 360° y responde a cada control', async ({ page }) => {
     const errores = vigilarErrores(page);
     await page.goto('/visualizador/?modelo=amani');
     await listo(page);
     await expect(page.locator('[data-vz-nombre]')).toHaveText('Castel Amani Grey');
-    expect(
-      await page.locator('[data-lienzo="actual"]').evaluate((c: HTMLCanvasElement) => c.width),
-    ).toBeGreaterThan(0);
+    expect(await page.locator('.vz-lienzo').evaluate((c: HTMLCanvasElement) => c.width)).toBeGreaterThan(0);
+    // Girar la vista: con los botones y con el teclado (no debe haber errores).
+    await page.locator('[data-vz-girar="1"]').click();
+    await page.locator('.vz-lienzo').focus();
+    await page.keyboard.press('ArrowRight');
+    await page.locator('[data-vz-reiniciar]').click();
 
     await page.locator('[data-vz-variantes] label').nth(1).click();
     await expect(page.locator('[data-vz-nombre]')).toHaveText('Castel Amani White');
