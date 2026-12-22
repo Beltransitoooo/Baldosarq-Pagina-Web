@@ -47,6 +47,18 @@ La prueba de que la foto del piso viaja a la ficha corre solo así: `astro previ
   se agrega en `TONOS_POR_PALABRA`.
 - Los favoritos viven en el navegador de cada persona (`localStorage`); no se envían a
   ningún lado.
+- El visualizador es 3D con [three.js](https://threejs.org) (única dependencia fuera de
+  Astro; solo se carga en `/visualizador/`). Archivos en `src/scripts/visualizador/`:
+  - `piso.ts` arma la textura del piso pieza por pieza, a escala real, y una máscara de
+    juntas (relieve, brillo y reflejo).
+  - `espacios.ts` modela la sala, la cocina y el baño completos (cuatro muros), en metros.
+  - `texturas.ts` dibuja en `<canvas>` la madera, la tela, la piedra, el cielo y los cuadros.
+  - `visor.ts` dibuja la escena: sol por la ventana con sombras, luces de noche, reflejo
+    real del cuarto en el piso (cámara espejo), vista 360° y comparación lado a lado. Solo
+    dibuja cuando algo cambia.
+  - `index.ts` conecta los controles de la página.
+- Las pruebas del visualizador están marcadas como lentas: el navegador de pruebas dibuja
+  el 3D por software, sin tarjeta gráfica.
 
 ## Contenido
 
