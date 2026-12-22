@@ -1,7 +1,8 @@
 ---
 /**
- * Visualizador de pisos: el piso se arma pieza por pieza a escala real con las caras de
- * cada modelo. Aquí va la estructura y los datos; la lógica está en src/scripts/visualizador/.
+ * Visualizador de pisos: un espacio 3D que se recorre en 360°, con el piso armado pieza por
+ * pieza a escala real con las caras de cada modelo. Aquí va la estructura y los datos; la
+ * lógica está en src/scripts/visualizador/.
  */
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -109,8 +110,9 @@ const ajustes = [
         <p class="antetitulo">Pruébalo</p>
         <h1 class="titulo-pagina">Visualiza tu piso</h1>
         <p>
-          Elige el espacio, el modelo y cómo se coloca. El piso se arma pieza por pieza, a escala real, con
-          las fotos de cada modelo. En tienda te hacemos el render 3D con tus medidas.
+          Entra a una sala, una cocina o un baño en 3D y gira la vista 360°. El piso se arma pieza por pieza,
+          a escala real, con las fotos de cada modelo; la luz del día, las sombras y los reflejos cambian
+          según el acabado. En tienda te hacemos el render con las medidas de tu espacio.
         </p>
       </header>
 
@@ -154,7 +156,7 @@ const ajustes = [
 
           <div class="vz-escena" data-vz-escena>
             <p class="vz-escena__cargando" data-vz-cargando>
-              Cargando piezas…
+              Preparando el espacio 3D…
             </p>
             <noscript>
               <p class="vz-escena__cargando">El visualizador necesita JavaScript.</p>

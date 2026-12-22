@@ -2,6 +2,7 @@
 
 ## [Sin publicar]
 ### Añadido
+- Visualizador 3D: sala, cocina y baño completos que se recorren en 360° (arrastre con inercia, botones, teclado y zoom), con sol por la ventana y sus sombras, luces de noche, rincones sombreados y el reflejo real del cuarto en los pisos brillantes. El piso sigue armándose pieza por pieza a escala real.
 - Cuestionario "¿Qué piso va contigo?": 4 preguntas y 3 modelos recomendados con sus motivos, con acceso desde la portada, el listado de pisos y el pie.
 - Favoritos: corazón en cada tarjeta y en la ficha, contador en el encabezado y página "Mis favoritos" para cotizarlos juntos o mandarlos por WhatsApp.
 - Transición entre páginas: la foto del piso viaja de su tarjeta a la ficha (y de regreso), con un fundido corto en el resto de la página.
@@ -12,6 +13,7 @@
 - Sucursales: "Cómo llegar" y los mapas abren la ficha real de cada sucursal en Google Maps.
 - Sucursales en una fila de tres en tableta y computadora.
 ### Corregido
+- Prueba del menú de celular: toca el fondo oscuro en su parte de abajo (la de arriba la cubre el propio menú).
 - Con el menú de celular abierto, la página de atrás ya no se desplaza; un fondo oscuro la cubre y tocarlo cierra el menú.
 - Visualizador: los nombres largos ya no se salen de su tarjeta y el botón de WhatsApp ya no tapa el último modelo.
 - Visualizador en celular: el resumen ya no se encima con la escena fija; el modelo se ve en una etiqueta sobre la escena.
