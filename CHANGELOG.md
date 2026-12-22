@@ -12,6 +12,7 @@
 - Sucursales: "Cómo llegar" y los mapas abren la ficha real de cada sucursal en Google Maps.
 - Sucursales en una fila de tres en tableta y computadora.
 ### Corregido
+- Con el menú de celular abierto, la página de atrás ya no se desplaza; un fondo oscuro la cubre y tocarlo cierra el menú.
 - Visualizador: los nombres largos ya no se salen de su tarjeta y el botón de WhatsApp ya no tapa el último modelo.
 - Visualizador en celular: el resumen ya no se encima con la escena fija; el modelo se ve en una etiqueta sobre la escena.
 ### Retirado
