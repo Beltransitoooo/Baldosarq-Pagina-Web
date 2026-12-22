@@ -16,6 +16,24 @@ test.describe('menú y acceso fijo', () => {
     await expect(boton).toBeFocused();
   });
 
+  test('con el menú abierto la página de atrás no se desplaza', async ({ page }, info) => {
+    test.skip(info.project.name !== 'celular', 'el botón de menú solo existe en celular');
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, 600));
+    const inicio = await page.evaluate(() => window.scrollY);
+    // Clic por script: el clic de Playwright desplaza la página para «mostrar» el botón.
+    await page.evaluate(() => document.querySelector<HTMLButtonElement>('.menu-boton')?.click());
+    await expect(page.locator('html')).toHaveClass(/menu-abierto/);
+    await page.mouse.move(200, 700);
+    await page.mouse.wheel(0, 800);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.scrollY)).toBe(inicio);
+    // Tocar el fondo oscuro cierra el menú y la página vuelve a desplazarse.
+    await page.locator('[data-menu-fondo]').click({ position: { x: 20, y: 20 } });
+    await expect(page.locator('html')).not.toHaveClass(/menu-abierto/);
+    await expect(page.locator('.menu-boton')).toHaveAttribute('aria-expanded', 'false');
+  });
+
   test('el acceso fijo a WhatsApp aparece al bajar', async ({ page }) => {
     await page.goto('/');
     const cta = page.locator('[data-cta-fijo]');
