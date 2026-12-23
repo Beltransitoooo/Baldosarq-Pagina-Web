@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Sin publicar]
+### Cambiado
+- En computadora el sitio aprovecha más el ancho de la pantalla: el contenido llega hasta 1,480 px y los márgenes laterales se adaptan al tamaño de la pantalla.
 ### Añadido
 - Portada: 4 fotos de ambientes que rotan con un fundido lento y un acercamiento sutil, con puntos para elegir y botón de pausa.
 - Portada: cifras del catálogo (modelos, marcas y sucursales) que cuentan al aparecer.

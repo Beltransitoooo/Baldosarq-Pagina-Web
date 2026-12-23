@@ -33,7 +33,10 @@
   --sombra: 0 1px 2px rgba(28, 27, 25, 0.06), 0 8px 24px rgba(28, 27, 25, 0.08);
 
   /* Medidas */
-  --ancho: 1200px;
+  /* Ancho máximo del contenido y margen lateral: el margen crece con la pantalla, así en
+     computadora el sitio aprovecha casi todo el ancho y en celular conserva su respiro. */
+  --ancho: 1480px;
+  --margen: clamp(1.25rem, 4vw, 4.5rem);
   --alto-encabezado: 68px;
   --alto-cta-fijo: 64px;
 
