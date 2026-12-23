@@ -3,6 +3,8 @@
  * Migas de pan. "Inicio" se agrega solo; el último paso es la página actual.
  *   <Migas pasos={[{ texto: 'Productos', href: '/productos/' }, { texto: 'Pisos y azulejos' }]} />
  */
+import { jsonLd, migas } from '../lib/datosEstructurados';
+
 interface Paso {
   texto: string;
   href?: string;
@@ -13,6 +15,8 @@ interface Props {
 }
 
 const pasos: Paso[] = [{ texto: 'Inicio', href: '/' }, ...Astro.props.pasos];
+// Las mismas migas para Google (BreadcrumbList).
+const datos = jsonLd([migas(pasos, Astro.url, Astro.site!)]);
 ---
 
 <nav class="migas" aria-label="Ruta">
@@ -28,7 +32,7 @@ const pasos: Paso[] = [{ texto: 'Inicio', href: '/' }, ...Astro.props.pasos];
     )}
   </ol>
 </nav>
-
+<script type="application/ld+json" set:html={datos} />
 <style>
   .migas {
     background: var(--crema);

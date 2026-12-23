@@ -97,6 +97,11 @@ button {
   margin-inline: auto;
 }
 
+/* `hidden` siempre oculta, aunque la clase del elemento le dé otro display (botones, chips). */
+[hidden] {
+  display: none !important;
+}
+
 .visualmente-oculto {
   position: absolute;
   width: 1px;
@@ -182,6 +187,12 @@ button {
 
 .boton:hover {
   transform: translateY(-1px);
+}
+
+/* Al presionar, el botón se hunde un poco: respuesta inmediata al toque o clic. */
+.boton:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.08s;
 }
 
 .boton--grande {

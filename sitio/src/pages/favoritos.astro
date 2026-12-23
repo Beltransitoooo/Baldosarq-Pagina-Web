@@ -37,6 +37,9 @@ const productos = await obtenerProductos();
           >
             <Icono nombre="whatsapp" /> Enviar por WhatsApp
           </a>
+          <a class="boton boton--claro boton--grande" href="/comparar/" data-fav-comparar hidden>
+            Comparar
+          </a>
           <button type="button" class="favoritos__borrar" data-fav-borrar>
             Borrar la lista
           </button>
@@ -88,6 +91,7 @@ const productos = await obtenerProductos();
   const vacio = document.querySelector<HTMLElement>('[data-fav-vacio]')!;
   const cotizar = document.querySelector<HTMLAnchorElement>('[data-fav-cotizar]')!;
   const whatsapp = document.querySelector<HTMLAnchorElement>('[data-fav-whatsapp]')!;
+  const comparar = document.querySelector<HTMLAnchorElement>('[data-fav-comparar]')!;
 
   document.querySelector('[data-fav-borrar]')!.addEventListener('click', () => {
     if (confirm('¿Borrar todos tus favoritos?')) borrarFavoritos();
@@ -113,6 +117,10 @@ const productos = await obtenerProductos();
     const nota = `Me interesan estos pisos que guardé: ${textos.join('; ')}.`;
     const params = new URLSearchParams({ modelo: guardados[0] ?? '', nota });
     cotizar.href = `/cotizar/?${params}`;
+    // El comparador recibe hasta 3; con uno solo no hay nada que comparar.
+    comparar.hidden = guardados.length < 2;
+    comparar.href = `/comparar/?modelos=${guardados.slice(0, 3).join(',')}`;
+    comparar.textContent = guardados.length > 3 ? 'Comparar los primeros 3' : 'Comparar';
     whatsapp.href = enlaceWhatsApp(
       ['Hola, me interesan estos pisos:', ...textos.map((t) => `• ${t}`), '¿Me pueden cotizar?'].join('\n'),
     );

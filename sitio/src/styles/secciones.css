@@ -118,6 +118,14 @@
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.08s ease;
+}
+.chip:active {
+  transform: scale(0.96);
 }
 .chip:hover,
 .chip.activo {
@@ -180,6 +188,7 @@
   margin-bottom: 1rem;
 }
 .filtros select,
+.filtros input[type='search'],
 .campo select,
 .campo input,
 .campo textarea {
@@ -193,7 +202,7 @@
   padding: 0.5rem 0.7rem;
   width: 100%;
 }
-.filtros select:focus,
+.filtros :is(select, input):focus,
 .campo :is(select, input, textarea):focus {
   outline: 3px solid var(--amarillo);
   outline-offset: 0;

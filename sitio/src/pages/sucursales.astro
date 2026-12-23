@@ -8,6 +8,7 @@ import TarjetaSucursal from '../components/TarjetaSucursal.astro';
 import Icono from '../components/iconos/Icono.astro';
 import { REDES } from '../config/sitio';
 import { obtenerSucursales, textoCiudades } from '../lib/datos';
+import { organizacion, sucursales as datosSucursales } from '../lib/datosEstructurados';
 
 const [sucursales, ciudades] = await Promise.all([obtenerSucursales(), textoCiudades()]);
 const porCiudad = (ciudad: string) =>
@@ -22,6 +23,7 @@ const descripcion = [...new Set(sucursales.map((s) => s.data.ciudad))]
 
 <Base
   titulo="Sucursales"
+  datosEstructurados={[...organizacion(Astro.site!), ...datosSucursales(sucursales, Astro.site!)]}
   descripcion={`Sucursales Baldosarq en ${descripcion}: direcciones, teléfonos y mapas.`}
 >
   <Migas pasos={[{ texto: 'Sucursales' }]} />
