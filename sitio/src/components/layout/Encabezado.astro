@@ -85,7 +85,13 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
   const escritorio = window.matchMedia('(min-width: 1060px)');
 
   if (boton && menu) {
+    const encabezado = boton.closest('header');
     const fijar = (abierto: boolean) => {
+      // El fondo oscuro y el alto del menú arrancan justo debajo del encabezado.
+      if (abierto && encabezado) {
+        const abajo = Math.max(0, Math.round(encabezado.getBoundingClientRect().bottom));
+        raiz.style.setProperty('--menu-arriba', `${abajo}px`);
+      }
       menu.classList.toggle('abierto', abierto);
       raiz.classList.toggle('menu-abierto', abierto);
       boton.setAttribute('aria-expanded', String(abierto));
@@ -219,8 +225,14 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
   .menu {
     position: absolute;
     inset: 100% 0 auto 0;
-    display: none;
-    max-height: calc(100dvh - var(--alto-encabezado));
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s linear 0.25s;
+    max-height: calc(100dvh - var(--menu-arriba, var(--alto-encabezado)));
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0.5rem 1.25rem 1.5rem;
@@ -230,7 +242,13 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
   }
 
   .menu.abierto {
-    display: block;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s;
   }
 
   /* Bloquea el desplazamiento de la página mientras el menú está abierto */
@@ -243,16 +261,35 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
   }
 
   /* Fondo oscuro bajo el menú: tocarlo lo cierra */
+  /* Empieza donde termina el encabezado (--menu-arriba), así no oscurece el aviso de arriba. */
   .menu-fondo {
-    display: none;
     position: fixed;
-    inset: var(--alto-encabezado) 0 0 0;
+    inset: var(--menu-arriba, var(--alto-encabezado)) 0 0 0;
     z-index: 29;
     background: rgb(26 26 26 / 0.45);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.25s ease,
+      visibility 0s linear 0.25s;
   }
 
   :global(html.menu-abierto) .menu-fondo {
-    display: block;
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity 0.25s ease,
+      visibility 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu.abierto,
+    .menu-fondo,
+    :global(html.menu-abierto) .menu-fondo {
+      transform: none;
+      transition: none;
+    }
   }
 
   .menu__lista > li > a {
@@ -353,6 +390,10 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
     .menu {
       position: static;
       display: flex;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: none;
       align-items: center;
       gap: 1.5rem;
       max-height: none;
