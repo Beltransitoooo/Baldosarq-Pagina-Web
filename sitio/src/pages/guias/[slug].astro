@@ -1,0 +1,241 @@
+---
+/**
+ * Una guía de compra. El texto está en src/data/guias/<slug>.md; la guía «cuánto piso
+ * necesito» lleva además una calculadora de m² y cajas.
+ */
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BloqueAsesoria from '../../components/BloqueAsesoria.astro';
+import CalculadoraPiso from '../../components/CalculadoraPiso.astro';
+import Icono from '../../components/iconos/Icono.astro';
+import Migas from '../../components/Migas.astro';
+import { obtenerGuias, type Guia } from '../../lib/datos';
+import { articulo, organizacion } from '../../lib/datosEstructurados';
+import { fechaLarga } from '../../lib/formato';
+
+export async function getStaticPaths() {
+  const guias = await obtenerGuias();
+  return guias.map((guia, i) => ({
+    params: { slug: guia.id },
+    props: { guia, siguiente: guias[(i + 1) % guias.length]! },
+  }));
+}
+
+interface Props {
+  guia: Guia;
+  siguiente: Guia;
+}
+
+const { guia, siguiente } = Astro.props;
+const { Content, headings } = await render(guia);
+const secciones = headings.filter((h) => h.depth === 2);
+const conCalculadora = guia.id === 'cuanto-piso-necesito';
+---
+
+<Base
+  titulo={guia.data.titulo}
+  descripcion={guia.data.descripcion}
+  datosEstructurados={[...organizacion(Astro.site!), articulo(guia.data, Astro.url, Astro.site!)]}
+>
+  <Migas pasos={[{ texto: 'Guías y consejos', href: '/guias/' }, { texto: guia.data.titulo }]} />
+
+  <article class="seccion guia">
+    <div class="contenedor guia__rejilla">
+      <header class="guia__encabezado" data-cta-referencia>
+        <p class="antetitulo">Guía de compra</p>
+        <h1>{guia.data.titulo}</h1>
+        <p class="guia__resumen">{guia.data.resumen}</p>
+        <p class="guia__fecha">Actualizada el {fechaLarga(guia.data.actualizado)}</p>
+      </header>
+
+      {secciones.length > 2 && (
+        <nav class="guia__indice" aria-label="En esta guía">
+          <p class="guia__indice-titulo">En esta guía</p>
+          <ol>
+            {secciones.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
+      <div class="guia__cuerpo">
+        {conCalculadora && <CalculadoraPiso />}
+        <div class="prosa guia__texto">
+          <Content />
+        </div>
+
+        <a class="guia__siguiente" href={`/guias/${siguiente.id}/`}>
+          <span class="guia__siguiente-etiqueta">Siguiente guía</span>
+          <span class="guia__siguiente-titulo">{siguiente.data.titulo}</span>
+          <Icono nombre="flecha" />
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <BloqueAsesoria />
+</Base>
+
+<style>
+  .guia__rejilla {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1060px) {
+    .guia__rejilla {
+      grid-template-columns: 240px minmax(0, 46rem);
+      column-gap: 4rem;
+    }
+
+    .guia__encabezado {
+      grid-column: 1 / -1;
+    }
+
+    .guia__indice {
+      position: sticky;
+      top: calc(var(--alto-encabezado) + 1.5rem);
+      align-self: start;
+    }
+  }
+
+  .guia__encabezado {
+    max-width: 46rem;
+  }
+
+  .guia__resumen {
+    font-size: 1.15rem;
+    color: var(--gris);
+  }
+
+  .guia__fecha {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--gris-claro);
+  }
+
+  .guia__indice {
+    padding: 1rem 1.15rem;
+    border-left: 3px solid var(--amarillo);
+    background: var(--crema);
+    border-radius: 0 var(--radio-chico) var(--radio-chico) 0;
+  }
+
+  .guia__indice-titulo {
+    margin-bottom: 0.4rem;
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+  }
+
+  .guia__indice ol {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .guia__indice a {
+    display: inline-block;
+    padding: 0.2rem 0;
+    color: var(--tinta);
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  .guia__indice a:hover {
+    color: var(--rojo);
+  }
+
+  .guia__cuerpo {
+    display: grid;
+    gap: 2rem;
+    min-width: 0;
+  }
+
+  /* Texto de la guía (viene de Markdown). */
+  .guia__texto :global(h2) {
+    scroll-margin-top: calc(var(--alto-encabezado) + 1rem);
+  }
+
+  .guia__texto :global(h3) {
+    font-size: 1.08rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .guia__texto :global(ul),
+  .guia__texto :global(ol) {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    color: #3b3935;
+  }
+
+  .guia__texto :global(li) {
+    margin-bottom: 0.35rem;
+  }
+
+  .guia__texto :global(a) {
+    color: var(--rojo);
+    font-weight: 600;
+  }
+
+  .guia__texto :global(table) {
+    width: 100%;
+    margin: 0.5rem 0 1.5rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .guia__texto :global(th),
+  .guia__texto :global(td) {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--linea);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .guia__texto :global(th) {
+    background: var(--crema);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+  }
+
+  .guia__siguiente {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.15rem 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  .guia__siguiente:hover {
+    border-color: var(--tinta);
+  }
+
+  .guia__siguiente-etiqueta {
+    grid-column: 1;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .guia__siguiente-titulo {
+    grid-column: 1;
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  .guia__siguiente :global(.icono) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--rojo);
+  }
+</style>

@@ -10,6 +10,8 @@ export type Marca = CollectionEntry<'marcas'>;
 export type Catalogo = CollectionEntry<'catalogos'>;
 export type Sucursal = CollectionEntry<'sucursales'>;
 export type Formato = CollectionEntry<'formatos'>;
+export type Guia = CollectionEntry<'guias'>;
+export type Espacio = CollectionEntry<'espacios'>;
 
 const porOrden = <T extends { data: { orden: number } }>(a: T, b: T) => a.data.orden - b.data.orden;
 
@@ -54,4 +56,14 @@ export async function obtenerFormatos(): Promise<Formato[]> {
 export async function textoCiudades(): Promise<string> {
   const ciudades = [...new Set((await obtenerSucursales()).map((s) => s.data.ciudad))];
   return new Intl.ListFormat('es', { type: 'conjunction' }).format(ciudades);
+}
+
+/** Guías de compra, en su orden. */
+export async function obtenerGuias(): Promise<Guia[]> {
+  return (await getCollection('guias')).sort(porOrden);
+}
+
+/** Espacios de «Pisos para…», en el orden del archivo. */
+export async function obtenerEspacios(): Promise<Espacio[]> {
+  return getCollection('espacios');
 }

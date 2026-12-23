@@ -1,0 +1,162 @@
+---
+/**
+ * Guías y consejos: las guías de compra (src/data/guias/) y las páginas «Pisos para…»
+ * de cada espacio (src/data/espacios.json).
+ */
+import Base from '../../layouts/Base.astro';
+import BloqueAsesoria from '../../components/BloqueAsesoria.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Migas from '../../components/Migas.astro';
+import Icono from '../../components/iconos/Icono.astro';
+import { obtenerEspacios, obtenerGuias } from '../../lib/datos';
+
+const guias = await obtenerGuias();
+const espacios = await obtenerEspacios();
+---
+
+<Base
+  titulo="Guías y consejos para elegir piso"
+  descripcion="Guías claras para elegir piso: porcelanato o cerámico, cómo leer una ficha técnica, cuánto material comprar y qué conviene en cada espacio."
+>
+  <Migas pasos={[{ texto: 'Inspiración', href: '/inspiracion/' }, { texto: 'Guías y consejos' }]} />
+  <Cabecera
+    antetitulo="Guías y consejos"
+    titulo="Elige tu piso con información clara"
+    texto="Lo que conviene saber antes de comprar: materiales, fichas técnicas, cuánto material pedir y qué piso va en cada espacio."
+  />
+
+  <section class="seccion" aria-labelledby="t-guias">
+    <div class="contenedor">
+      <h2 id="t-guias">Guías de compra</h2>
+      <ol class="guias">
+        {guias.map((g, i) => (
+          <li>
+            <a class="guia" href={`/guias/${g.id}/`}>
+              <span class="guia__numero" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="guia__titulo">{g.data.titulo}</span>
+              <span class="guia__resumen">{g.data.resumen}</span>
+              <span class="guia__leer">
+                Leer guía <Icono nombre="flecha" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema" aria-labelledby="t-espacios">
+    <div class="contenedor">
+      <h2 id="t-espacios">Pisos para cada espacio</h2>
+      <p class="espacios__intro">Qué buscar en cada cuarto y los modelos que mejor le quedan.</p>
+      <ul class="espacios">
+        {espacios.map((e) => (
+          <li>
+            <a class="espacio" href={`/pisos-para/${e.id}/`}>
+              <span class="espacio__nombre">{e.data.nombre}</span>
+              <span class="espacio__texto">{e.data.intro}</span>
+              <span class="guia__leer">
+                Ver pisos para {e.data.nombre.toLowerCase()} <Icono nombre="flecha" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BloqueAsesoria />
+</Base>
+
+<style>
+  .guias,
+  .espacios {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 700px) {
+    .guias,
+    .espacios {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .guias,
+    .espacios {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .guia,
+  .espacio {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.4rem 1.25rem;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    background: var(--blanco);
+    color: var(--tinta);
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s var(--curva-salida),
+      box-shadow 0.2s ease;
+  }
+
+  .guia:hover,
+  .espacio:hover {
+    border-color: var(--tinta);
+    box-shadow: var(--sombra);
+    transform: translateY(-2px);
+  }
+
+  .guia__numero {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--naranja);
+  }
+
+  .guia__titulo,
+  .espacio__nombre {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  .guia__resumen,
+  .espacio__texto {
+    color: var(--gris);
+    font-size: 0.95rem;
+  }
+
+  .guia__leer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    color: var(--rojo);
+  }
+
+  .guia__leer :global(.icono) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .espacios__intro {
+    color: var(--gris);
+  }
+</style>

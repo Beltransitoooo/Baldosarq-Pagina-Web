@@ -93,6 +93,8 @@ Si algo está mal, el build se detiene y dice en qué archivo.
 | Catálogo PDF                       | `src/data/catalogos.json`                                                                                |
 | Marca                              | `src/data/marcas.json`                                                                                   |
 | Aviso de privacidad                | `src/data/aviso-de-privacidad.md`                                                                        |
+| Guía de compra                     | `src/data/guias/<slug>.md` (el nombre es su URL; `orden` decide el lugar)                                |
+| Espacio de «Pisos para…»           | `src/data/espacios.json` (sala, recámara, cocina, baño; 4 consejos cada uno)                             |
 
 Una apariencia o un tipo de acabado nuevo se agrega primero en las listas de
 `src/content.config.ts`.

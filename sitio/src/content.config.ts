@@ -184,4 +184,37 @@ const formatos = defineCollection({
   }),
 });
 
-export const collections = { productos, marcas, catalogos, sucursales, formatos };
+/** Guías de compra: un archivo Markdown por guía; el nombre del archivo es su URL (/guias/<archivo>/). */
+const guias = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/data/guias' }),
+  schema: z.strictObject({
+    titulo: z.string().min(1).max(70),
+    /** Meta descripción para buscadores. */
+    descripcion: z.string().min(50).max(160),
+    /** Frase de la tarjeta en el índice de guías. */
+    resumen: z.string().min(1).max(160),
+    orden,
+    /** Fecha de la última revisión del texto (AAAA-MM-DD). */
+    actualizado: z.coerce.date(),
+  }),
+});
+
+/**
+ * Páginas «Pisos para…» (/pisos-para/<id>/). El id debe ser un espacio del cuestionario
+ * (sala, recamara, cocina, bano): los modelos recomendados salen de sus mismas reglas.
+ */
+const espacios = defineCollection({
+  loader: file('src/data/espacios.json'),
+  schema: z.strictObject({
+    id: z.enum(['sala', 'recamara', 'cocina', 'bano']),
+    nombre: z.string().min(1),
+    titulo: z.string().min(1),
+    descripcion: z.string().min(50).max(160),
+    intro: z.string().min(1).max(340),
+    consejos: z
+      .array(z.strictObject({ titulo: z.string().min(1), texto: z.string().min(1).max(240) }))
+      .length(4),
+  }),
+});
+
+export const collections = { productos, marcas, catalogos, sucursales, formatos, guias, espacios };

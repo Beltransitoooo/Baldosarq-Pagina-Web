@@ -22,3 +22,9 @@ export function enlaceTelefono(telefono: string): string {
 export function enlaceMapa(lugarGoogle: string): string {
   return `https://maps.google.com/?cid=${lugarGoogle}`;
 }
+
+/** Fecha como DD/MM/AAAA (las fechas de los datos son de día completo, en UTC). */
+export function fechaLarga(fecha: Date): string {
+  const dos = (n: number) => String(n).padStart(2, '0');
+  return `${dos(fecha.getUTCDate())}/${dos(fecha.getUTCMonth() + 1)}/${fecha.getUTCFullYear()}`;
+}

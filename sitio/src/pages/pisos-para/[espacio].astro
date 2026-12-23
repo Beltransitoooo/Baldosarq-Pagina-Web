@@ -1,0 +1,190 @@
+---
+/**
+ * «Pisos para…» cada espacio: qué buscar (src/data/espacios.json) y los modelos que mejor
+ * le quedan, ordenados con las mismas reglas del cuestionario «¿Qué piso va contigo?».
+ */
+import Base from '../../layouts/Base.astro';
+import BloqueAsesoria from '../../components/BloqueAsesoria.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Icono from '../../components/iconos/Icono.astro';
+import Migas from '../../components/Migas.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import { obtenerEspacios, obtenerProductos, type Espacio } from '../../lib/datos';
+import { recomendar } from '../../lib/cuestionario';
+import { perfilModelo } from '../../lib/productos';
+
+export async function getStaticPaths() {
+  const espacios = await obtenerEspacios();
+  return espacios.map((espacio) => ({ params: { espacio: espacio.id }, props: { espacio, espacios } }));
+}
+
+interface Props {
+  espacio: Espacio;
+  espacios: Espacio[];
+}
+
+/** Modelos que se muestran por espacio. */
+const CUANTOS = 8;
+
+const { espacio, espacios } = Astro.props;
+const productos = await obtenerProductos();
+const recomendaciones = recomendar(
+  productos.map(perfilModelo),
+  { espacio: espacio.id, estilo: 'cualquiera', tono: 'cualquiera', acabado: 'cualquiera' },
+  CUANTOS,
+);
+const modelos = recomendaciones.map((r) => ({
+  producto: productos.find((p) => p.id === r.id)!,
+  motivo: r.puntos > 0 ? r.motivos[0] : undefined,
+}));
+const otros = espacios.filter((e) => e.id !== espacio.id);
+const parametrosCuestionario = new URLSearchParams({ espacio: espacio.id });
+---
+
+<Base titulo={espacio.data.titulo} descripcion={espacio.data.descripcion}>
+  <Migas pasos={[{ texto: 'Guías y consejos', href: '/guias/' }, { texto: espacio.data.titulo }]} />
+  <Cabecera antetitulo="Pisos por espacio" titulo={espacio.data.titulo} texto={espacio.data.intro} />
+
+  <section class="seccion" aria-labelledby="t-consejos">
+    <div class="contenedor">
+      <h2 id="t-consejos">
+        Qué buscar en {espacio.data.nombre === 'Baño' ? 'el' : 'la'} {espacio.data.nombre.toLowerCase()}
+      </h2>
+      <ol class="consejos">
+        {espacio.data.consejos.map((c, i) => (
+          <li class="consejo">
+            <span class="consejo__numero" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3>{c.titulo}</h3>
+            <p>{c.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema" aria-labelledby="t-modelos">
+    <div class="contenedor">
+      <div class="modelos__encabezado">
+        <div>
+          <h2 id="t-modelos">Modelos que recomendamos</h2>
+          <p>Ordenados según lo que conviene en este espacio. Cada uno se puede probar en el visualizador.</p>
+        </div>
+        <a class="enlace-flecha" href={`/que-piso-va-contigo/?${parametrosCuestionario}`}>
+          Afinar con el cuestionario <Icono nombre="flecha" />
+        </a>
+      </div>
+      <ul class="rejilla-prod">
+        {modelos.map(({ producto, motivo }) => (
+          <TarjetaProducto producto={producto} nota={motivo} />
+        ))}
+      </ul>
+      <p class="modelos__todos">
+        <a class="boton boton--contorno-oscuro" href="/pisos-y-azulejos/">
+          Ver los {productos.length} modelos
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-otros">
+    <div class="contenedor">
+      <h2 id="t-otros">Otros espacios</h2>
+      <ul class="otros">
+        {otros.map((e) => (
+          <li>
+            <a class="chip" href={`/pisos-para/${e.id}/`}>
+              {e.data.titulo}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="chip" href="/guias/">
+            Todas las guías
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <BloqueAsesoria />
+</Base>
+
+<style>
+  .consejos {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 700px) {
+    .consejos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .consejos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .consejo {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    padding: 1.25rem;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+  }
+
+  .consejo__numero {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--amarillo);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+  }
+
+  .consejo h3 {
+    font-size: 1.08rem;
+  }
+
+  .consejo p {
+    color: var(--gris);
+    font-size: 0.95rem;
+  }
+
+  .modelos__encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .modelos__encabezado p {
+    color: var(--gris);
+  }
+
+  .modelos__todos {
+    margin-top: 1.75rem;
+    text-align: center;
+  }
+
+  .otros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+</style>

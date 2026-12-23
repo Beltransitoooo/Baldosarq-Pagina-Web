@@ -1,5 +1,6 @@
 /** Reglas de presentación de un modelo de piso, compartidas por tarjetas, fichas y galerías. */
 import type { Producto } from './datos';
+import { tonosDeColor, type PerfilModelo } from './cuestionario';
 import { textoMedida } from './formato';
 
 /** URL de la ficha: /pisos-y-azulejos/tivoli/ */
@@ -60,4 +61,18 @@ export function especificaciones(p: Producto, marca: string): [string, string][]
     ['Textura', p.data.superficie],
     ['Uso', p.data.uso],
   ];
+}
+
+/** Perfil de un modelo para las reglas del cuestionario (también lo usan las páginas «Pisos para…»). */
+export function perfilModelo(p: Producto): PerfilModelo {
+  return {
+    id: p.id,
+    apariencia: p.data.apariencia,
+    tonos: tonosDeColor(p.data.color),
+    acabados: p.data.tiposAcabado,
+    superficie: p.data.superficie,
+    largo: p.data.medida.largo,
+    formato: formatoProducto(p),
+    destacado: p.data.destacado,
+  };
 }

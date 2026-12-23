@@ -1,0 +1,872 @@
+---
+/**
+ * «Pruébalo en tu cuarto»: la persona sube una foto de su piso, marca sus 4 esquinas y ve
+ * encima cualquiera de los modelos, pieza por pieza y a escala real (el mismo generador de
+ * piso del visualizador 3D). La foto se procesa en el navegador y nunca se sube.
+ * La lógica está en src/scripts/tu-cuarto/.
+ */
+import Base from '../layouts/Base.astro';
+import BloqueAsesoria from '../components/BloqueAsesoria.astro';
+import Icono from '../components/iconos/Icono.astro';
+import Migas from '../components/Migas.astro';
+import { obtenerProductos } from '../lib/datos';
+import { urlGrande } from '../lib/imagenes';
+import { modelosVisualizador, tarjetasModelos } from '../lib/visualizador';
+
+const productos = await obtenerProductos();
+const modelos = await modelosVisualizador();
+const tarjetas = await tarjetasModelos();
+const inicial = productos.find((p) => p.data.destacado === 1)?.id ?? productos[0]!.id;
+
+/**
+ * Foto de ejemplo: un ambiente del catálogo (imagen de prueba). Trae las esquinas del piso
+ * y las zonas que no son piso (muebles y la leyenda de imagen de prueba, que debe seguir
+ * a la vista) ya marcadas, en coordenadas 0–1 de la foto.
+ */
+const ejemplo = {
+  url: await urlGrande('ambiente-toronto-grey-60x120-1.jpg'),
+  esquinas: [
+    [0.0, 0.505],
+    [1.0, 0.505],
+    [1.05, 0.76],
+    [-0.05, 0.76],
+  ],
+  medidas: { ancho: 5.5, fondo: 2.5 },
+  recuperar: [
+    // Cama
+    [
+      [0, 0.36],
+      [0.33, 0.43],
+      [0.58, 0.47],
+      [0.585, 0.52],
+      [0.613, 0.588],
+      [0.603, 0.603],
+      [0.572, 0.6],
+      [0.571, 0.66],
+      [0.559, 0.66],
+      [0.556, 0.646],
+      [0, 0.646],
+    ],
+    // Maleta
+    [
+      [0.43, 0.53],
+      [0.533, 0.53],
+      [0.535, 0.695],
+      [0.528, 0.706],
+      [0.442, 0.708],
+      [0.43, 0.703],
+    ],
+    // Sillón rojo: asiento y patas
+    [
+      [0.8, 0.36],
+      [1, 0.36],
+      [1, 0.478],
+      [0.805, 0.478],
+    ],
+    [
+      [0.814, 0.476],
+      [0.822, 0.476],
+      [0.797, 0.531],
+      [0.789, 0.531],
+    ],
+    [
+      [0.884, 0.476],
+      [0.892, 0.476],
+      [0.888, 0.565],
+      [0.879, 0.565],
+    ],
+    [
+      [0.953, 0.476],
+      [0.961, 0.476],
+      [0.982, 0.548],
+      [0.974, 0.548],
+    ],
+    // Mesa lateral: cubierta, patas y base
+    [
+      [0.724, 0.445],
+      [0.816, 0.445],
+      [0.816, 0.466],
+      [0.724, 0.466],
+    ],
+    [
+      [0.73, 0.466],
+      [0.736, 0.466],
+      [0.736, 0.528],
+      [0.73, 0.528],
+    ],
+    [
+      [0.761, 0.466],
+      [0.767, 0.466],
+      [0.767, 0.522],
+      [0.761, 0.522],
+    ],
+    [
+      [0.799, 0.466],
+      [0.806, 0.466],
+      [0.804, 0.528],
+      [0.798, 0.528],
+    ],
+    [
+      [0.727, 0.526],
+      [0.8, 0.526],
+      [0.799, 0.535],
+      [0.728, 0.535],
+    ],
+    // Leyenda de imagen de prueba (debe seguir a la vista)
+    [
+      [0.214, 0.903],
+      [0.786, 0.903],
+      [0.786, 0.968],
+      [0.214, 0.968],
+    ],
+  ],
+};
+
+const ajustes = [
+  {
+    nombre: 'colocacion',
+    titulo: 'Colocación',
+    opciones: [
+      ['recta', 'Recta'],
+      ['1/2', 'Trabada ½'],
+      ['1/3', 'Trabada ⅓'],
+    ],
+  },
+  {
+    nombre: 'direccion',
+    titulo: 'Dirección de las piezas',
+    opciones: [
+      ['ancho', 'A lo ancho'],
+      ['largo', 'Hacia el fondo'],
+    ],
+  },
+  {
+    nombre: 'junta',
+    titulo: 'Color de junta',
+    opciones: [
+      ['gris', 'Gris'],
+      ['clara', 'Clara'],
+      ['oscura', 'Oscura'],
+    ],
+  },
+] as const;
+---
+
+<Base
+  titulo="Pruébalo en tu cuarto"
+  descripcion={`Sube una foto de tu piso, marca sus esquinas y mira cómo se vería con cualquiera de los ${productos.length} modelos de Baldosarq, a escala real. Tu foto no sale de tu teléfono.`}
+>
+  <Migas pasos={[{ texto: 'Visualizador', href: '/visualizador/' }, { texto: 'Pruébalo en tu cuarto' }]} />
+
+  <section class="seccion tc" aria-labelledby="t-tu-cuarto">
+    <div class="contenedor">
+      <header class="tc__encabezado" data-cta-referencia>
+        <p class="antetitulo">Nuevo</p>
+        <h1 id="t-tu-cuarto">Pruébalo en tu cuarto</h1>
+        <p>
+          Sube una foto de tu piso, marca sus cuatro esquinas y mira cómo se vería con cualquiera de nuestros{' '}
+          {productos.length} modelos, pieza por pieza y a escala real.
+        </p>
+        <p class="tc__privacidad">
+          <Icono nombre="candado" /> Tu foto no sale de tu teléfono: todo se procesa en tu navegador.
+        </p>
+      </header>
+
+      <div class="tc__app" data-tu-cuarto data-inicial={inicial} data-ejemplo={JSON.stringify(ejemplo)}>
+        <div class="tc__lado-foto">
+          <!-- Antes de elegir foto -->
+          <div class="tc__inicio" data-tc-inicio>
+            <Icono nombre="camara" />
+            <h2>Empieza con una foto de tu piso</h2>
+            <p>
+              Tómala de pie, desde una esquina del cuarto y con buena luz. Entre más piso despejado se vea,
+              mejor.
+            </p>
+            <label class="boton boton--rojo boton--grande">
+              <input class="visualmente-oculto" type="file" accept="image/*" data-tc-archivo />
+              Subir o tomar foto
+            </label>
+            <button type="button" class="boton boton--claro" data-tc-ejemplo>
+              Usar una foto de ejemplo
+            </button>
+            <p class="tc__error" data-tc-error role="alert" hidden></p>
+          </div>
+
+          <!-- Con foto -->
+          <div class="tc__trabajo" data-tc-trabajo hidden>
+            <div class="tc__herramientas" role="toolbar" aria-label="Herramientas de la foto">
+              <div class="tc__segmento" role="group" aria-label="Modo">
+                <button type="button" data-tc-modo="esquinas" aria-pressed="true">
+                  Esquinas
+                </button>
+                <button type="button" data-tc-modo="pincel" aria-pressed="false">
+                  Pincel
+                </button>
+              </div>
+              <button type="button" class="tc__antes" data-tc-antes aria-pressed="false">
+                Ver foto original
+              </button>
+            </div>
+
+            <div class="tc__pincel" data-tc-pincel-opciones hidden>
+              <div class="tc__segmento" role="group" aria-label="Qué hace el pincel">
+                <button type="button" data-tc-pincel="recuperar" aria-pressed="true">
+                  Recuperar original
+                </button>
+                <button type="button" data-tc-pincel="borrar" aria-pressed="false">
+                  Volver a poner piso
+                </button>
+              </div>
+              <label class="tc__tamano">
+                Tamaño
+                <input type="range" min="10" max="120" value="40" data-tc-tamano />
+              </label>
+            </div>
+
+            <div class="tc__marco" data-tc-marco>
+              <div class="tc__escena" data-tc-escena>
+                <canvas data-tc-lienzo aria-label="Tu foto con el piso elegido"></canvas>
+                <svg
+                  class="tc__guia"
+                  data-tc-guia
+                  viewBox="0 0 1 1"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <polygon data-tc-poligono></polygon>
+                </svg>
+                {[
+                  'Esquina del fondo, izquierda',
+                  'Esquina del fondo, derecha',
+                  'Esquina del frente, derecha',
+                  'Esquina del frente, izquierda',
+                ].map((nombre, i) => (
+                  <button
+                    type="button"
+                    class="tc__esquina"
+                    data-tc-esquina={i}
+                    aria-label={`${nombre}. Muévela con las flechas.`}
+                  >
+                    <span aria-hidden="true">{i + 1}</span>
+                  </button>
+                ))}
+                <div class="tc__cursor" data-tc-cursor hidden></div>
+              </div>
+            </div>
+            <p class="tc__ayuda" data-tc-ayuda>
+              Arrastra los 4 puntos a las esquinas del piso: <b>1 y 2</b> al fondo, <b>3 y 4</b> al frente. El
+              piso sigue hasta la orilla de abajo de la foto.
+            </p>
+            <div class="tc__acciones-foto">
+              <label class="boton boton--claro">
+                <input class="visualmente-oculto" type="file" accept="image/*" data-tc-archivo />
+                Cambiar foto
+              </label>
+              <button type="button" class="boton boton--claro" data-tc-guardar>
+                <Icono nombre="descarga" /> Guardar imagen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tc__panel">
+          <fieldset class="tc__grupo">
+            <legend>Elige tu piso</legend>
+            <div class="tc__modelos" role="radiogroup" aria-label="Modelos" data-tc-modelos>
+              {tarjetas.map((t) => (
+                <button
+                  type="button"
+                  class="tc__modelo"
+                  role="radio"
+                  aria-checked="false"
+                  data-tc-modelo={t.slug}
+                >
+                  <img
+                    srcset={t.muestra}
+                    sizes="56px"
+                    alt=""
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="tc__modelo-nombre">{t.nombre}</span>
+                  <span class="tc__modelo-formato">{t.formato}</span>
+                </button>
+              ))}
+            </div>
+            <div class="tc__variantes" data-tc-variantes hidden></div>
+          </fieldset>
+
+          {ajustes.map((a) => (
+            <fieldset class="tc__grupo" data-tc-ajuste={a.nombre}>
+              <legend>{a.titulo}</legend>
+              <div class="tc__chips">
+                {a.opciones.map(([valor, texto], i) => (
+                  <label class="chip">
+                    <input type="radio" name={`tc-${a.nombre}`} value={valor} checked={i === 0} />
+                    <span>{texto}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+
+          <fieldset class="tc__grupo">
+            <legend>Medidas de la zona marcada</legend>
+            <p class="tc__nota">Así las piezas salen de su tamaño real.</p>
+            <div class="tc__medidas">
+              <label>
+                Ancho (m)
+                <input
+                  type="number"
+                  inputmode="decimal"
+                  min="0.5"
+                  max="30"
+                  step="0.1"
+                  value="4"
+                  data-tc-ancho
+                />
+              </label>
+              <label>
+                Fondo (m)
+                <input
+                  type="number"
+                  inputmode="decimal"
+                  min="0.5"
+                  max="30"
+                  step="0.1"
+                  value="4"
+                  data-tc-fondo
+                />
+              </label>
+              <output class="tc__m2" data-tc-m2>
+                16 m²
+              </output>
+            </div>
+          </fieldset>
+
+          <fieldset class="tc__grupo">
+            <legend>Luz y sombras de tu foto</legend>
+            <input
+              class="tc__luz"
+              type="range"
+              min="0"
+              max="100"
+              value="65"
+              aria-label="Cuánto respeta el piso nuevo la luz y las sombras de tu foto"
+              data-tc-luz
+            />
+          </fieldset>
+
+          <div class="tc__resumen">
+            <p class="tc__elegido" data-tc-elegido aria-live="polite"></p>
+            <a class="boton boton--rojo boton--grande boton--ancho" href="/cotizar/" data-tc-cotizar>
+              Cotizar este piso
+            </a>
+            <a class="enlace-flecha" href="/pisos-y-azulejos/" data-tc-ficha>
+              Ver ficha del modelo <Icono nombre="flecha" />
+            </a>
+            <p class="tc__nota">
+              Es una simulación: el tono puede variar según la pantalla. Confírmalo con la pieza en sucursal.
+            </p>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="tc__error">
+            Esta herramienta necesita JavaScript. Mientras tanto, prueba el visualizador 3D.
+          </p>
+        </noscript>
+        <p class="tc__error" data-tc-sin-webgl hidden>
+          Tu navegador no puede dibujar el piso en la foto. Prueba el{' '}
+          <a href="/visualizador/">visualizador 3D</a> o actualiza tu navegador.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema" aria-labelledby="t-tc-consejos">
+    <div class="contenedor">
+      <h2 id="t-tc-consejos">Para que se vea lo más real posible</h2>
+      <ol class="tc__consejos">
+        <li>
+          <b>Toma la foto de pie y desde una esquina.</b> Así se ve más piso y la perspectiva queda natural.
+        </li>
+        <li>
+          <b>Marca bien la orilla del fondo.</b> Pon los puntos 1 y 2 donde el piso toca la pared; el resto se
+          acomoda solo.
+        </li>
+        <li>
+          <b>Usa el pincel para recuperar muebles.</b> Pinta encima de camas, sillones o tapetes para que
+          vuelvan a quedar sobre el piso.
+        </li>
+        <li>
+          <b>Escribe las medidas del área.</b> Con el ancho y el fondo reales, las piezas salen de su tamaño.
+        </li>
+      </ol>
+      <p>
+        ¿Prefieres ver un espacio completo? Recorre una sala, cocina o baño en el{' '}
+        <a href="/visualizador/">visualizador 3D</a>.
+      </p>
+    </div>
+  </section>
+
+  <BloqueAsesoria />
+
+  <script id="tc-datos" type="application/json" set:html={JSON.stringify(modelos)} />
+</Base>
+
+<style>
+  .tc__encabezado {
+    max-width: 46rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tc__privacidad {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--amarillo-suave);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .tc__privacidad :global(.icono) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tc__app {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1060px) {
+    .tc__app {
+      grid-template-columns: minmax(0, 1fr) 360px;
+      align-items: start;
+    }
+
+    .tc__panel {
+      position: sticky;
+      top: calc(var(--alto-encabezado) + 1rem);
+      max-height: calc(100dvh - var(--alto-encabezado) - 2rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+  }
+
+  /* ---------- Inicio (sin foto) ---------- */
+  .tc__inicio {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 2.5rem 1.25rem;
+    border: 2px dashed var(--linea);
+    border-radius: var(--radio);
+    background: var(--crema);
+    text-align: center;
+  }
+
+  .tc__inicio > :global(.icono) {
+    width: 44px;
+    height: 44px;
+    color: var(--naranja);
+  }
+
+  .tc__inicio h2 {
+    font-size: 1.3rem;
+  }
+
+  .tc__inicio p {
+    max-width: 30rem;
+    color: var(--gris);
+  }
+
+  .tc__error {
+    color: var(--rojo-oscuro);
+    font-weight: 600;
+  }
+
+  /* ---------- Con foto ---------- */
+  .tc__trabajo {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .tc__herramientas,
+  .tc__pincel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .tc__segmento {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--crema);
+    border: 1px solid var(--linea);
+  }
+
+  .tc__segmento button,
+  .tc__antes {
+    min-height: 40px;
+    padding: 0 0.95rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--gris);
+    cursor: pointer;
+  }
+
+  .tc__segmento button[aria-pressed='true'] {
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
+  .tc__antes {
+    border: 2px solid var(--linea);
+    color: var(--tinta);
+  }
+
+  .tc__antes[aria-pressed='true'] {
+    border-color: var(--tinta);
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
+  .tc__tamano {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  /* El marco deja espacio alrededor de la foto para llevar las esquinas un poco afuera. */
+  .tc__marco {
+    padding: 22px;
+    border-radius: var(--radio);
+    background: repeating-conic-gradient(#efebe4 0% 25%, #f7f4ef 0% 50%) 0 0 / 18px 18px;
+  }
+
+  .tc__escena {
+    position: relative;
+    margin: 0 auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .tc__escena canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    box-shadow: 0 6px 24px rgba(28, 27, 25, 0.18);
+  }
+
+  .tc__guia {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .tc__guia polygon {
+    fill: none;
+    stroke: var(--amarillo);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 6 5;
+  }
+
+  .tc__esquina {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .tc__esquina span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 3px solid var(--blanco);
+    background: var(--naranja);
+    color: var(--blanco);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s var(--curva-salida);
+  }
+
+  .tc__esquina:active span,
+  .tc__esquina.arrastrando span {
+    transform: scale(1.25);
+  }
+
+  .tc__esquina:focus-visible {
+    outline: none;
+  }
+
+  .tc__esquina:focus-visible span {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+  }
+
+  [data-modo='pincel'] .tc__esquina,
+  [data-modo='pincel'] .tc__guia {
+    display: none;
+  }
+
+  [data-modo='pincel'] .tc__escena {
+    cursor: none;
+  }
+
+  .tc__cursor {
+    position: absolute;
+    border: 2px solid var(--blanco);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .tc__ayuda {
+    font-size: 0.92rem;
+    color: var(--gris);
+  }
+
+  .tc__acciones-foto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tc__acciones-foto :global(.icono) {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ---------- Panel ---------- */
+  .tc__panel {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    background: var(--blanco);
+  }
+
+  .tc__grupo {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .tc__grupo legend {
+    margin-bottom: 0.55rem;
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .tc__modelos {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 92px;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scroll-snap-type: x proximity;
+  }
+
+  @media (min-width: 1060px) {
+    .tc__modelos {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      overflow: visible;
+    }
+  }
+
+  .tc__modelo {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    padding: 0.45rem 0.3rem;
+    border: 2px solid var(--linea);
+    border-radius: var(--radio-chico);
+    background: var(--blanco);
+    text-align: center;
+    cursor: pointer;
+    scroll-snap-align: start;
+  }
+
+  .tc__modelo img {
+    width: 56px;
+    height: 56px;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  .tc__modelo[aria-checked='true'] {
+    border-color: var(--tinta);
+    box-shadow: inset 0 0 0 1px var(--tinta);
+  }
+
+  .tc__modelo-nombre {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 0.8rem;
+    line-height: 1.15;
+  }
+
+  .tc__modelo-formato {
+    font-size: 0.7rem;
+    color: var(--gris);
+  }
+
+  .tc__variantes,
+  .tc__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tc__variantes {
+    margin-top: 0.6rem;
+  }
+
+  /* Opciones de cada ajuste: radios con aspecto de chip. Las de color se crean con
+     JavaScript, por eso van con :global. */
+  .tc__chips :global(.chip),
+  .tc__variantes :global(.chip) {
+    position: relative;
+  }
+
+  .tc__chips :global(.chip input),
+  .tc__variantes :global(.chip input) {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .tc__chips :global(.chip:has(input:checked)),
+  .tc__variantes :global(.chip:has(input:checked)) {
+    border-color: var(--tinta);
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
+  .tc__chips :global(.chip:has(input:focus-visible)),
+  .tc__variantes :global(.chip:has(input:focus-visible)) {
+    outline: 3px solid var(--naranja);
+    outline-offset: 2px;
+  }
+
+  [data-tc-ajuste][hidden] {
+    display: none;
+  }
+
+  .tc__variantes[hidden] {
+    display: none;
+  }
+
+  .tc__nota {
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
+
+  .tc__medidas {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .tc__medidas label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .tc__medidas input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 0.6rem;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-chico);
+    font: inherit;
+  }
+
+  .tc__m2 {
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0 0.6rem;
+    border-radius: var(--radio-chico);
+    background: var(--crema);
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .tc__luz {
+    width: 100%;
+    accent-color: var(--naranja);
+  }
+
+  .tc__resumen {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  .tc__elegido {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  .tc__consejos {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 52rem;
+    margin: 1rem 0 1.25rem;
+    padding-left: 1.25rem;
+  }
+</style>
+
+<script>
+  import '../scripts/tu-cuarto';
+</script>
