@@ -8,6 +8,7 @@ import TarjetaProducto from '../components/TarjetaProducto.astro';
 import TarjetaSucursal from '../components/TarjetaSucursal.astro';
 import Icono from '../components/iconos/Icono.astro';
 import { enlaceMapa } from '../lib/formato';
+import { organizacion, sucursales as datosSucursales } from '../lib/datosEstructurados';
 import {
   obtenerCatalogos,
   obtenerDestacados,
@@ -83,22 +84,81 @@ const pasos = [
   },
 ];
 
+// Fotos del hero: rotan con un fundido lento (solo modelos del catálogo y con buena resolución).
+const fotosHero = [
+  {
+    foto: 'porcelanato-60x120-marmolizado-carrara-polaris-ambiente.jpg',
+    alt: 'Sala y cocina con piso Carrara Polaris de Castel',
+    pie: 'Carrara Polaris · 60 × 120 cm',
+  },
+  {
+    foto: 'ambiente-amani-white-60x120.jpg',
+    alt: 'Sala amplia con piso Amani White',
+    pie: 'Amani White · 60 × 120 cm',
+  },
+  {
+    foto: 'ambiente-dolomitti-grey-60x60-min.jpg',
+    alt: 'Espacio con piso Dolomiti Grey',
+    pie: 'Dolomiti Grey · 60 × 60 cm',
+  },
+  {
+    foto: 'ambiente-tanger-roble-22.5x60.jpg',
+    alt: 'Espacio con piso tipo madera Tanger Roble',
+    pie: 'Tanger Roble · 22.5 × 60 cm',
+  },
+];
+
+// Cifras del hero: salen de los datos, así no se quedan viejas.
+const cifras = [
+  { valor: productos.length, texto: 'modelos de piso' },
+  { valor: marcas.length, texto: 'marcas' },
+  { valor: sucursales.length, texto: `sucursales en ${ciudades}` },
+];
+
 // Calle y número de cada sucursal (lo que va antes de la colonia) para la tira bajo el hero.
 const calle = (direccion: string) => direccion.split(',')[0];
 ---
 
 <Base
+  datosEstructurados={[...organizacion(Astro.site!), ...datosSucursales(sucursales, Astro.site!)]}
   descripcion={`Pisos de porcelanato, muebles de baño y grifería a precio de fábrica en ${ciudades}. Asesoría, diseño 3D e instalación.`}
 >
   <section class="hero">
-    <div class="hero__foto">
-      <Foto
-        nombre="porcelanato-60x120-marmolizado-carrara-polaris-ambiente.jpg"
-        alt="Sala y cocina con piso Carrara Polaris de Castel"
-        sizes="(min-width: 1060px) 50vw, 100vw"
-        prioridad
-      />
-      <span class="hero__pie">Carrara Polaris · 60 × 120 cm</span>
+    <div class="hero__foto" data-hero>
+      {fotosHero.map((f, i) => (
+        <figure
+          class:list={['hero__diapo', { activa: i === 0 }]}
+          data-hero-diapo
+          aria-hidden={i > 0 ? 'true' : undefined}
+        >
+          <Foto nombre={f.foto} alt={f.alt} sizes="(min-width: 1060px) 50vw, 100vw" prioridad={i === 0} />
+          <figcaption class="hero__pie">{f.pie}</figcaption>
+        </figure>
+      ))}
+      <div class="hero__controles">
+        <div class="hero__puntos">
+          {fotosHero.map((f, i) => (
+            <button
+              type="button"
+              class:list={['hero__punto', { activo: i === 0 }]}
+              data-hero-punto={i}
+              aria-label={`Ver foto ${i + 1} de ${fotosHero.length}: ${f.pie}`}
+              aria-current={i === 0 ? 'true' : undefined}
+            >
+              <span></span>
+            </button>
+          ))}
+        </div>
+        <button type="button" class="hero__pausa" data-hero-pausa aria-label="Pausar las fotos" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="icono-pausa">
+            <rect x="3.5" y="3" width="3" height="10" rx="1"></rect>
+            <rect x="9.5" y="3" width="3" height="10" rx="1"></rect>
+          </svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="icono-seguir">
+            <path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
     <div class="contenedor hero__contenido">
       <p class="antetitulo">De la fábrica a tu obra</p>
@@ -115,6 +175,14 @@ const calle = (direccion: string) => direccion.split(',')[0];
           Ver pisos
         </a>
       </div>
+      <ul class="hero__cifras">
+        {cifras.map((c) => (
+          <li>
+            <strong data-contar={c.valor}>{c.valor}</strong>
+            <span>{c.texto}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -303,6 +371,10 @@ const calle = (direccion: string) => direccion.split(',')[0];
   <BloqueAsesoria titulo="¿Tienes un proyecto en mente?" />
 </Base>
 
+<script>
+  import '../scripts/portada';
+</script>
+
 <style>
   /* ---------- Hero ---------- */
   .hero {
@@ -314,12 +386,150 @@ const calle = (direccion: string) => direccion.split(',')[0];
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
+    background: var(--crema);
   }
 
-  .hero__foto :global(img) {
+  /* Cada foto ocupa todo el marco; la activa se ve y las demás esperan transparentes. */
+  .hero__diapo {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+
+  .hero__diapo.activa {
+    opacity: 1;
+  }
+
+  .hero__diapo :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Acercamiento muy lento mientras la foto está a la vista (sigue mientras se desvanece). */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__diapo.activa :global(img),
+    .hero__diapo.saliendo :global(img) {
+      animation: hero-acercar 9s ease-out both;
+    }
+  }
+
+  @keyframes hero-acercar {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.07);
+    }
+  }
+
+  /* Arriba a la izquierda: abajo está la leyenda de imagen de prueba estampada en la foto. */
+  .hero__controles {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.3rem;
+    border-radius: 999px;
+    background: rgb(28 27 25 / 0.55);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero__puntos {
+    display: flex;
+  }
+
+  /* Área de toque de 32 px; la barrita visible es más chica. */
+  .hero__punto {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .hero__punto span {
+    position: relative;
+    width: 20px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.45);
+    overflow: hidden;
+  }
+
+  /* La barrita activa se llena con el tiempo que falta para la siguiente foto. */
+  .hero__punto.activo span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--blanco);
+    transform-origin: left;
+  }
+
+  .hero__foto.corriendo .hero__punto.activo span::after {
+    animation: hero-progreso 7s linear both;
+  }
+
+  @keyframes hero-progreso {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .hero__punto:focus-visible {
+    outline: 2px solid var(--amarillo);
+    outline-offset: -2px;
+    border-radius: 999px;
+  }
+
+  .hero__pausa {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--blanco);
+    cursor: pointer;
+  }
+
+  .hero__pausa[hidden] {
+    display: none;
+  }
+
+  .hero__pausa svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+
+  .hero__pausa .icono-seguir,
+  .hero__pausa.pausado .icono-pausa {
+    display: none;
+  }
+
+  .hero__pausa.pausado .icono-seguir {
+    display: block;
+  }
+
+  .hero__pausa:hover {
+    background: rgb(255 255 255 / 0.15);
+  }
+
+  .hero__pausa:focus-visible {
+    outline: 2px solid var(--amarillo);
   }
 
   .hero__pie {
@@ -359,6 +569,51 @@ const calle = (direccion: string) => direccion.split(',')[0];
 
   .hero__botones .boton {
     flex: 1 1 auto;
+  }
+
+  /* Celular: tres columnas con el número arriba; computadora: en línea (ver media query). */
+  .hero__cifras {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0.5rem 1.75rem;
+    margin: 1.75rem 0 0;
+    padding: 1.25rem 0 0;
+    list-style: none;
+    border-top: 1px solid var(--linea);
+  }
+
+  .hero__cifras li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    color: var(--gris);
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+
+  .hero__cifras strong {
+    display: inline-block;
+    font-family: var(--fuente-titulos);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--tinta);
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+  }
+
+  /* Con JavaScript, la cifra espera a que el contador arranque (así no parpadea de 19 a 0).
+     Si el script no llegara, se muestra sola a los 2 s. */
+  :global(.con-js) .hero__cifras strong:not(.cifra-lista) {
+    opacity: 0;
+    animation: cifra-respaldo 0s 2s forwards;
+  }
+
+  @keyframes cifra-respaldo {
+    to {
+      opacity: 1;
+    }
   }
 
   /* ---------- Visítanos (tira de sucursales bajo el hero) ---------- */
@@ -692,6 +947,17 @@ const calle = (direccion: string) => direccion.split(',')[0];
 
     .hero__botones .boton {
       flex: 0 0 auto;
+    }
+
+    .hero__cifras li {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+    }
+
+    .hero__cifras strong {
+      text-align: right;
     }
 
     .categorias {
