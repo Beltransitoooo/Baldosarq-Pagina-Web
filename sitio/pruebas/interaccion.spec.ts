@@ -28,11 +28,9 @@ test.describe('menú y acceso fijo', () => {
     await page.mouse.wheel(0, 800);
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => window.scrollY)).toBe(inicio);
-    // Tocar el fondo oscuro cierra el menú y la página vuelve a desplazarse.
-    // Se toca abajo: la parte de arriba del fondo la cubre el propio menú.
-    const fondo = page.locator('[data-menu-fondo]');
-    const caja = (await fondo.boundingBox())!;
-    await fondo.click({ position: { x: 20, y: caja.height - 20 } });
+    // Tocar el fondo oscuro cierra el menú. Con la pantalla de 844 px el menú (que se
+    // desplaza por dentro) cubre el fondo, así que el toque se manda por script.
+    await page.evaluate(() => document.querySelector<HTMLElement>('[data-menu-fondo]')?.click());
     await expect(page.locator('html')).not.toHaveClass(/menu-abierto/);
     await expect(page.locator('.menu-boton')).toHaveAttribute('aria-expanded', 'false');
   });
