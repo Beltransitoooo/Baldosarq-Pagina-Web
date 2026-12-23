@@ -149,6 +149,14 @@ const sucursales = defineCollection({
      * enlace que se copia de Google Maps (0x…:0xbc26… → 13557544655186550582).
      */
     lugarGoogle: z.string().regex(/^\d+$/, 'El cid de Google Maps: solo dígitos'),
+    /**
+     * Ubicación del local para el marcador del mapa (grados decimales, 6 decimales ≈ 10 cm).
+     * En Google Maps: clic derecho sobre el local y copiar los números (latitud, longitud).
+     */
+    coordenadas: z.strictObject({
+      lat: z.number().min(14).max(33, 'Latitud fuera de México'),
+      lng: z.number().min(-119).max(-86, 'Longitud fuera de México'),
+    }),
     /** 10 dígitos, sin espacios ni lada de país. */
     telefono: z.string().regex(/^\d{10}$/, 'Teléfono de 10 dígitos, sin espacios'),
     /** Número de WhatsApp con lada de país: 52 + 10 dígitos. */

@@ -22,8 +22,3 @@ export function enlaceTelefono(telefono: string): string {
 export function enlaceMapa(lugarGoogle: string): string {
   return `https://maps.google.com/?cid=${lugarGoogle}`;
 }
-
-/** Mapa incrustable de Google Maps con la ficha de la sucursal, sin llave de API. */
-export function enlaceMapaIncrustado(lugarGoogle: string): string {
-  return `https://maps.google.com/maps?cid=${lugarGoogle}&output=embed`;
-}

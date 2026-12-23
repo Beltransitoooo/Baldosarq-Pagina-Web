@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 ### Añadido
+- Mapa de sucursales con MapLibre y OpenFreeMap (sin clave de API): a todo lo ancho, con los colores y la tipografía de la marca, marcadores propios que caen con un rebote y una tarjeta por sucursal con dirección, horario, "Cómo llegar" y llamar. Cada sucursal tiene "Ver en el mapa".
+- Prueba automática del mapa de sucursales.
 - Visualizador 3D: sala, cocina y baño completos que se recorren en 360° (arrastre con inercia, botones, teclado y zoom), con sol por la ventana y sus sombras, luces de noche, rincones sombreados y el reflejo real del cuarto en los pisos brillantes. El piso sigue armándose pieza por pieza a escala real.
 - Cuestionario "¿Qué piso va contigo?": 4 preguntas y 3 modelos recomendados con sus motivos, con acceso desde la portada, el listado de pisos y el pie.
 - Favoritos: corazón en cada tarjeta y en la ficha, contador en el encabezado y página "Mis favoritos" para cotizarlos juntos o mandarlos por WhatsApp.
@@ -19,6 +21,7 @@
 - Visualizador en celular: el resumen ya no se encima con la escena fija; el modelo se ve en una etiqueta sobre la escena.
 ### Retirado
 - Sucursal Mazatlán (ya no existe).
+- Los mapas de Google incrustados en cada tarjeta de sucursal (los reemplaza el mapa nuevo; "Cómo llegar" sigue abriendo Google Maps).
 
 ## [v0.6-astro] — 19/12/2026
 ### Añadido

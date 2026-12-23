@@ -17,9 +17,10 @@ export default defineConfig({
   // Precarga las páginas enlazadas al pasar el cursor, para que la navegación se sienta inmediata.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 
-  // El visualizador 3D incluye three.js (unos 260 KB comprimidos) y solo se carga en su página;
-  // se sube el límite del aviso de tamaño para que el build no lo marque.
-  vite: { build: { chunkSizeWarningLimit: 900 } },
+  // El visualizador 3D (three.js, unos 260 KB comprimidos) y el mapa de sucursales (MapLibre,
+  // unos 270 KB comprimidos) solo se cargan en su página, y el mapa hasta que está por verse;
+  // se sube el límite del aviso de tamaño para que el build no los marque.
+  vite: { build: { chunkSizeWarningLimit: 1100 } },
 
   // `site` se define cuando exista el dominio final (lo usan el sitemap y las URL canónicas).
 });
