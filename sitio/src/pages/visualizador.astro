@@ -4,65 +4,17 @@
  * pieza a escala real con las caras de cada modelo. Aquí va la estructura y los datos; la
  * lógica está en src/scripts/visualizador/.
  */
-import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import BloqueAsesoria from '../components/BloqueAsesoria.astro';
+import Icono from '../components/iconos/Icono.astro';
 import Migas from '../components/Migas.astro';
 import { obtenerProductos } from '../lib/datos';
-import { urlMuestra, urlPieza } from '../lib/imagenes';
-import { formatoProducto } from '../lib/productos';
+import { modelosVisualizador, tarjetasModelos } from '../lib/visualizador';
 import '../styles/visualizador.css';
-import type { ModeloVisualizador } from '../scripts/visualizador/tipos';
 
 const productos = await obtenerProductos();
-
-/** Datos que lee el script: medida real, acabados y variantes con sus caras de pieza. */
-const modelos: ModeloVisualizador[] = await Promise.all(
-  productos.map(async (p) => ({
-    slug: p.id,
-    marca: (await getEntry(p.data.marca)).data.nombre,
-    nombre: p.data.nombre,
-    base: p.data.nombreCorto,
-    formato: formatoProducto(p),
-    medida: [p.data.medida.ancho, p.data.medida.largo] as [number, number],
-    acabados: p.data.tiposAcabado,
-    apariencia: p.data.apariencia,
-    variantes: await Promise.all(
-      p.data.variantes.map(async (v) => ({
-        nombre: v.nombre,
-        caras: await Promise.all(v.piezas.map(urlPieza)),
-      })),
-    ),
-  })),
-);
-
-/**
- * Tarjetas del menú de modelos: la muestra es la primera cara de cada variante, recortada
- * en cuadro. Se generan en dos tamaños (lista en computadora, carrusel en celular).
- */
-const LADO_MUESTRA = [112, 224];
-const tarjetas = await Promise.all(
-  productos.map(async (p) => {
-    const caras = p.data.variantes.map((v) => v.piezas[0]!);
-    const [chica, grande] = await Promise.all(LADO_MUESTRA.map((lado) => urlMuestra(caras[0]!, lado)));
-    return {
-      slug: p.id,
-      nombre: p.data.nombreCorto,
-      formato: formatoProducto(p),
-      apariencia: p.data.apariencia,
-      muestra: `${chica} ${LADO_MUESTRA[0]}w, ${grande} ${LADO_MUESTRA[1]}w`,
-      colores:
-        caras.length > 1
-          ? await Promise.all(
-              p.data.variantes.map(async (v) => ({
-                nombre: v.nombre,
-                url: await urlMuestra(v.piezas[0]!, 40),
-              })),
-            )
-          : [],
-    };
-  }),
-);
+const modelos = await modelosVisualizador();
+const tarjetas = await tarjetasModelos();
 const apariencias = [...new Set(productos.map((p) => p.data.apariencia))].sort((a, b) =>
   a.localeCompare(b, 'es'),
 );
@@ -114,6 +66,9 @@ const ajustes = [
           a escala real, con las fotos de cada modelo; la luz del día, las sombras y los reflejos cambian
           según el acabado. En tienda te hacemos el render con las medidas de tu espacio.
         </p>
+        <a class="enlace-flecha" href="/pruebalo-en-tu-cuarto/">
+          ¿Prefieres verlo en tu propio cuarto? Pruébalo con una foto <Icono nombre="flecha" />
+        </a>
       </header>
 
       <div class="vz">
