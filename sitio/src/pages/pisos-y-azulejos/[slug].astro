@@ -12,7 +12,9 @@ import TarjetaProducto from '../../components/TarjetaProducto.astro';
 import Icono from '../../components/iconos/Icono.astro';
 import { obtenerProductos, type Producto } from '../../lib/datos';
 import { urlGrande } from '../../lib/imagenes';
+import { producto as datosProducto } from '../../lib/datosEstructurados';
 import {
+  especificaciones,
   fotosFicha,
   formatoProducto,
   nombreTransicion,
@@ -41,20 +43,19 @@ const fotos = await Promise.all(
 );
 const principal = fotos[0]!;
 
-const especificaciones: [string, string][] = [
-  ['Marca', marca.data.nombre],
-  ['Formato', formato],
-  ['Rectificado', p.data.rectificado ? 'Sí' : 'No'],
-  ['Acabado', p.data.acabado],
-  ['Color', p.data.color],
-  ['Apariencia', p.data.apariencia],
-  ['Textura', p.data.superficie],
-  ['Uso', p.data.uso],
-];
+const datosTecnicos = especificaciones(p, marca.data.nombre);
 const { catalogo, textura3d } = p.data.descargas ?? {};
 ---
 
 <Base
+  datosEstructurados={[
+    datosProducto(
+      p,
+      marca.data.nombre,
+      fotos.slice(0, 3).map((f) => f.grande),
+      Astro.site!,
+    ),
+  ]}
   titulo={`${p.data.nombre} · ${marca.data.nombre} ${formato}`}
   descripcion={`Piso ${marca.data.nombre} ${p.data.nombre}, ${formato}, acabado ${p.data.acabado.toLowerCase()}, apariencia ${p.data.apariencia.toLowerCase()}. Cotiza en Baldosarq.`}
 >
@@ -135,13 +136,16 @@ const { catalogo, textura3d } = p.data.descargas ?? {};
           <a class="enlace-flecha" href={`/visualizador/?modelo=${p.id}`}>
             Verlo en el visualizador <Icono nombre="flecha" />
           </a>
+          <a class="enlace-flecha" href={`/comparar/?modelos=${p.id}`}>
+            Comparar con otro <Icono nombre="flecha" />
+          </a>
           <BotonFavorito id={p.id} nombre={p.data.nombre} variante="texto" />
         </div>
 
         <h2 class="ficha__subtitulo">Especificaciones</h2>
         <table class="ficha__tabla">
           <tbody>
-            {especificaciones.map(([nombre, valor]) => (
+            {datosTecnicos.map(([nombre, valor]) => (
               <tr>
                 <th scope="row">{nombre}</th>
                 <td>{valor}</td>

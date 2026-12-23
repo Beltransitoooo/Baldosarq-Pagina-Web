@@ -22,5 +22,7 @@ export default defineConfig({
   // se sube el límite del aviso de tamaño para que el build no los marque.
   vite: { build: { chunkSizeWarningLimit: 1100 } },
 
-  // `site` se define cuando exista el dominio final (lo usan el sitemap y las URL canónicas).
+  // Dirección pública del sitio: la usan los datos estructurados (necesitan URL completas).
+  // Al lanzar en el dominio final, se cambia aquí y todo lo demás se ajusta solo.
+  site: 'https://baldosarq-pagina-web.vercel.app',
 });
