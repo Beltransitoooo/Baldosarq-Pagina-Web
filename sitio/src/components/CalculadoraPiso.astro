@@ -1,0 +1,171 @@
+---
+/**
+ * Calculadora de material: m² de la zona, desperdicio por cortes y, si se conoce, cuántas
+ * cajas comprar. Funciona en el navegador; sin JavaScript se lee la guía que la acompaña.
+ */
+---
+
+<section class="calc" aria-labelledby="t-calc" data-calculadora>
+  <h2 id="t-calc" class="calc__titulo">
+    Calculadora de material
+  </h2>
+  <div class="calc__campos">
+    <label>
+      Largo (m)
+      <input type="number" inputmode="decimal" min="0" step="0.01" value="5" data-calc-largo />
+    </label>
+    <label>
+      Ancho (m)
+      <input type="number" inputmode="decimal" min="0" step="0.01" value="4" data-calc-ancho />
+    </label>
+    <label>
+      Colocación
+      <select data-calc-desperdicio>
+        <option value="0.05">Recta, pocos cortes (5 %)</option>
+        <option value="0.1" selected>
+          Recta, varios cortes (10 %)
+        </option>
+        <option value="0.15">Diagonal o trabada (15 %)</option>
+      </select>
+    </label>
+    <label>
+      m² por caja <span class="calc__opcional">(viene en la caja)</span>
+      <input type="number" inputmode="decimal" min="0" step="0.01" placeholder="Ej. 1.44" data-calc-caja />
+    </label>
+  </div>
+  <div class="calc__resultado" aria-live="polite">
+    <p>
+      <span>Superficie</span> <b data-calc-m2>20 m²</b>
+    </p>
+    <p>
+      <span>Con desperdicio</span> <b data-calc-total>22 m²</b>
+    </p>
+    <p data-calc-fila-cajas hidden>
+      <span>Cajas</span> <b data-calc-cajas>—</b>
+    </p>
+  </div>
+  <p class="calc__nota">
+    Es un cálculo de referencia. Confirma los m² por caja del modelo y la cantidad final en sucursal.
+  </p>
+  <a class="boton boton--rojo" href="/cotizar/" data-calc-cotizar>
+    Cotizar con estos m²
+  </a>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-calculadora]').forEach((raiz) => {
+    const $ = <T extends HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
+    const numero = (s: string) => Number.parseFloat($<HTMLInputElement>(s).value.replace(',', '.'));
+    const m2 = (n: number) => `${n.toLocaleString('es-MX', { maximumFractionDigits: 2 })} m²`;
+
+    function calcular() {
+      const largo = numero('[data-calc-largo]');
+      const ancho = numero('[data-calc-ancho]');
+      const desperdicio = Number($<HTMLSelectElement>('[data-calc-desperdicio]').value);
+      const caja = numero('[data-calc-caja]');
+      const valido = largo > 0 && ancho > 0;
+      const superficie = valido ? largo * ancho : 0;
+      const total = Math.ceil(superficie * (1 + desperdicio) * 100) / 100;
+      $('[data-calc-m2]').textContent = valido ? m2(superficie) : '—';
+      $('[data-calc-total]').textContent = valido ? m2(total) : '—';
+      const hayCaja = valido && caja > 0;
+      $('[data-calc-fila-cajas]').hidden = !hayCaja;
+      if (hayCaja) {
+        const cajas = Math.ceil(total / caja - 1e-9);
+        $('[data-calc-cajas]').textContent = `${cajas} ${cajas === 1 ? 'caja' : 'cajas'}`;
+      }
+      $<HTMLAnchorElement>('[data-calc-cotizar]').href = valido
+        ? `/cotizar/?${new URLSearchParams({ m2: String(total) })}`
+        : '/cotizar/';
+    }
+
+    raiz.addEventListener('input', calcular);
+    calcular();
+  });
+</script>
+
+<style>
+  .calc {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: var(--radio);
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
+  .calc__titulo {
+    font-size: 1.2rem;
+    color: var(--blanco);
+  }
+
+  .calc__campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 700px) {
+    .calc__campos {
+      grid-template-columns: 1fr 1fr 1.6fr 1.2fr;
+    }
+  }
+
+  .calc label {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .calc__opcional {
+    font-weight: 400;
+    color: #c9c4bb;
+  }
+
+  .calc input,
+  .calc select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 0.6rem;
+    border: 0;
+    border-radius: var(--radio-chico);
+    font: inherit;
+    font-size: 1rem;
+    color: var(--tinta);
+    background: var(--blanco);
+  }
+
+  .calc__resultado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+  }
+
+  .calc__resultado p {
+    display: grid;
+  }
+
+  .calc__resultado span {
+    font-size: 0.8rem;
+    color: #c9c4bb;
+  }
+
+  .calc__resultado b {
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    color: var(--amarillo);
+  }
+
+  .calc__nota {
+    font-size: 0.85rem;
+    color: #c9c4bb;
+  }
+
+  .calc .boton {
+    justify-self: start;
+  }
+</style>

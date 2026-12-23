@@ -9,20 +9,11 @@ import Base from '../layouts/Base.astro';
 import Migas from '../components/Migas.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
 import { obtenerProductos } from '../lib/datos';
-import { PREGUNTAS, tonosDeColor, type PerfilModelo } from '../lib/cuestionario';
-import { formatoProducto } from '../lib/productos';
+import { PREGUNTAS } from '../lib/cuestionario';
+import { perfilModelo } from '../lib/productos';
 
 const productos = await obtenerProductos();
-const perfiles: PerfilModelo[] = productos.map((p) => ({
-  id: p.id,
-  apariencia: p.data.apariencia,
-  tonos: tonosDeColor(p.data.color),
-  acabados: p.data.tiposAcabado,
-  superficie: p.data.superficie,
-  largo: p.data.medida.largo,
-  formato: formatoProducto(p),
-  destacado: p.data.destacado,
-}));
+const perfiles = productos.map(perfilModelo);
 ---
 
 <Base

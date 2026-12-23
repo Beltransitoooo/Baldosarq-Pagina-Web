@@ -100,6 +100,26 @@ export function producto(p: Producto, marca: string, imagenes: string[], base: U
   };
 }
 
+/** Una guía de compra como artículo, publicado por la empresa. */
+export function articulo(
+  g: { titulo: string; descripcion: string; actualizado: Date },
+  actual: URL,
+  base: URL,
+): Nodo {
+  const fecha = g.actualizado.toISOString().slice(0, 10);
+  return {
+    '@type': 'Article',
+    headline: g.titulo,
+    description: g.descripcion,
+    inLanguage: 'es-MX',
+    datePublished: fecha,
+    dateModified: fecha,
+    url: actual.href,
+    author: { '@id': idOrganizacion(base) },
+    publisher: { '@id': idOrganizacion(base) },
+  };
+}
+
 /** Migas de pan; el último paso es la página actual. */
 export function migas(pasos: { texto: string; href?: string }[], actual: URL, base: URL): Nodo {
   return {

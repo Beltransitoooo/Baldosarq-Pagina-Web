@@ -18,9 +18,11 @@ interface Props {
   nivel?: 'h2' | 'h3';
   /** Nace oculta; la muestra un script (favoritos, cuestionario). */
   oculta?: boolean;
+  /** Frase corta bajo los datos: por qué se recomienda (páginas «Pisos para…»). */
+  nota?: string;
 }
 
-const { producto: p, nivel: Titulo = 'h3', oculta = false } = Astro.props;
+const { producto: p, nivel: Titulo = 'h3', oculta = false, nota } = Astro.props;
 const marca = await getEntry(p.data.marca);
 const formato = formatoProducto(p);
 const acabados = textoAcabados(p);
@@ -62,11 +64,26 @@ const textoBusqueda = normalizar(
     <span class="datos">
       {formato} · {acabados}
     </span>
+    {nota && <span class="nota">{nota}</span>}
   </a>
   <BotonFavorito id={p.id} nombre={p.data.nombre} />
 </li>
 
 <style>
+  .nota {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gris);
+  }
+
+  .nota::before {
+    content: '✓ ';
+    color: var(--naranja);
+    font-weight: 800;
+  }
+
   .tarjeta-prod {
     position: relative;
   }

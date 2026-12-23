@@ -1,0 +1,102 @@
+[
+  {
+    "id": "sala",
+    "nombre": "Sala y comedor",
+    "titulo": "Pisos para sala y comedor",
+    "descripcion": "Cómo elegir piso para sala y comedor: tamaño de pieza, acabado y color de junta. Modelos del catálogo de Baldosarq en Culiacán.",
+    "intro": "La sala y el comedor son de las zonas con más paso de la casa. Necesitas un piso resistente, fácil de limpiar y que se vea continuo de una zona a otra.",
+    "consejos": [
+      {
+        "titulo": "Piezas grandes, menos juntas",
+        "texto": "Un formato de 60 × 120 cm lleva menos juntas y hace ver el espacio más amplio. Revisa que la base esté pareja antes de colocar."
+      },
+      {
+        "titulo": "Tráfico alto",
+        "texto": "Aquí se camina todo el día. Revisa en la ficha técnica o en la caja que el modelo resista el uso diario; en sucursal te lo confirman."
+      },
+      {
+        "titulo": "Continuidad entre áreas",
+        "texto": "Usar el mismo piso en sala, comedor y pasillo hace que la casa se vea más grande y ordenada. Mantén el mismo tono y la misma junta."
+      },
+      {
+        "titulo": "Brillo o mate",
+        "texto": "El pulido refleja la luz y amplía, pero marca más huellas. El mate no refleja y disimula polvo y marcas. Si entra mucho sol, considera el reflejo."
+      }
+    ]
+  },
+  {
+    "id": "recamara",
+    "nombre": "Recámara",
+    "titulo": "Pisos para recámara",
+    "descripcion": "Pisos para recámara: apariencia madera tipo duela, acabado mate y colores cálidos. Opciones del catálogo de Baldosarq en Culiacán.",
+    "intro": "En la recámara buscas calidez y descanso visual. Un piso de tono suave y acabado mate ayuda a que el cuarto se sienta tranquilo.",
+    "consejos": [
+      {
+        "titulo": "Apariencia madera",
+        "texto": "El formato tipo duela de 22.5 × 60 cm imita la madera y da calidez al cuarto. Las piezas alargadas también marcan una dirección."
+      },
+      {
+        "titulo": "Acabado mate",
+        "texto": "El mate no refleja la luz y disimula polvo y marcas. Es más cómodo a la vista en un cuarto donde pasas muchas horas."
+      },
+      {
+        "titulo": "Dirección de las piezas",
+        "texto": "Si colocas las piezas a lo largo del cuarto, lo alargan visualmente. A lo ancho, lo ensanchan. Elige según la forma de tu recámara."
+      },
+      {
+        "titulo": "Junta del mismo tono",
+        "texto": "Una junta del mismo tono que la pieza da un piso continuo y tranquilo. Con piezas rectificadas la junta puede ser delgada, según el fabricante."
+      }
+    ]
+  },
+  {
+    "id": "cocina",
+    "nombre": "Cocina",
+    "titulo": "Pisos para cocina",
+    "descripcion": "Cómo elegir piso para cocina: acabado mate o semimate, junta y limpieza fácil. Opciones del catálogo de Baldosarq en Culiacán.",
+    "intro": "En la cocina se cae grasa, agua y comida. El piso tiene que limpiarse rápido y aguantar el uso diario sin mancharse.",
+    "consejos": [
+      {
+        "titulo": "Fácil de limpiar",
+        "texto": "Barre y trapea con agua y jabón neutro. Evita ácidos y abrasivos fuertes, sobre todo en acabados pulidos."
+      },
+      {
+        "titulo": "Mate o semimate",
+        "texto": "Disimulan mejor las manchas y las marcas que un brillante. Si hay derrames de agua o grasa, una textura ligera da más agarre."
+      },
+      {
+        "titulo": "Cuida las juntas",
+        "texto": "Las juntas son por donde se acumula la suciedad. Con piezas rectificadas puedes usar juntas delgadas, de alrededor de 2 mm, según el fabricante."
+      },
+      {
+        "titulo": "Resistencia al uso diario",
+        "texto": "Revisa el PEI en la caja o en la ficha técnica si la pieza es esmaltada. En sucursal te confirman el dato de cada modelo."
+      }
+    ]
+  },
+  {
+    "id": "bano",
+    "nombre": "Baño",
+    "titulo": "Pisos para baño",
+    "descripcion": "Cómo elegir piso y muro para baño: acabado mate o con textura, juntas y ventilación. Opciones del catálogo de Baldosarq en Culiacán.",
+    "intro": "El baño es la zona con más agua. En el piso importa el agarre; en el muro, la limpieza y la humedad.",
+    "consejos": [
+      {
+        "titulo": "Piso mate o con textura",
+        "texto": "Mojado, el brillo resbala. Elige acabado mate, estructurado o antiderrapante, sobre todo en la regadera y cerca de la entrada."
+      },
+      {
+        "titulo": "Brillo en el muro",
+        "texto": "En el muro nadie pisa, así que el brillo puede ir ahí. Refleja la luz y hace que el baño se vea más amplio."
+      },
+      {
+        "titulo": "Juntas y limpieza",
+        "texto": "Las juntas están en contacto con agua y jabón. Límpialas con agua y jabón neutro, y evita ácidos y abrasivos fuertes."
+      },
+      {
+        "titulo": "Ventila el baño",
+        "texto": "Una ventana o un extractor ayuda a que el baño se seque y no se acumule la humedad. Eso también cuida el piso y las juntas."
+      }
+    ]
+  }
+]
