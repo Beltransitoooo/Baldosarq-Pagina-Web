@@ -247,3 +247,42 @@ test.describe('visualizador', () => {
     );
   });
 });
+
+test.describe('mapa de sucursales', () => {
+  test('carga con los 3 marcadores, abre su tarjeta y "Ver en el mapa" lleva a la sucursal', async ({
+    page,
+  }) => {
+    test.slow(); // MapLibre dibuja con WebGL por software en las pruebas
+    const errores = vigilarErrores(page);
+    await page.goto('/sucursales/');
+    const mapa = page.locator('[data-mapa]');
+    await mapa.scrollIntoViewIfNeeded();
+    await expect(mapa).toHaveClass(/mapa-listo/, { timeout: 30_000 });
+
+    // A todo lo ancho, con los créditos de OpenStreetMap a la vista.
+    const caja = await page.locator('.mapa-sucursales').boundingBox();
+    expect(caja?.width).toBe(page.viewportSize()?.width);
+    await expect(page.locator('.maplibregl-ctrl-attrib')).toContainText('OpenStreetMap');
+
+    const pines = page.locator('.mapa-pin');
+    await expect(pines).toHaveCount(3);
+
+    await page.getByRole('button', { name: /Sucursal Sanalona/ }).click();
+    const tarjeta = page.locator('.mapa-tarjeta');
+    await expect(tarjeta).toContainText('Sucursal Sanalona');
+    await expect(tarjeta).toContainText('Horario');
+    await expect(tarjeta.getByRole('link', { name: 'Cómo llegar' })).toHaveAttribute(
+      'href',
+      /maps\.google\.com/,
+    );
+    await expect(tarjeta.getByRole('link', { name: 'Preguntar horario' })).toHaveAttribute(
+      'href',
+      /whatsapp/,
+    );
+
+    await page.locator('[data-ver-en-mapa="zapata"]').click();
+    await expect(page.locator('.mapa-tarjeta__nombre')).toHaveText('Sucursal Zapata', { timeout: 15_000 });
+
+    expect(errores).toEqual([]);
+  });
+});
