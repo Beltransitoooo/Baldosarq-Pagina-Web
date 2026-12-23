@@ -57,6 +57,15 @@ La prueba de que la foto del piso viaja a la ficha corre solo así: `astro previ
     real del cuarto en el piso (cámara espejo), vista 360° y comparación lado a lado. Solo
     dibuja cuando algo cambia.
   - `index.ts` conecta los controles de la página.
+- Buscador del listado de pisos: `src/lib/buscar.ts` normaliza el texto (sin acentos ni
+  mayúsculas) y tiene la lista de sinónimos en español ("gris" → Grey). Para que una palabra
+  nueva encuentre modelos, se agrega ahí.
+- Comparador (`/comparar/`): `src/scripts/comparar.ts`. Usa las mismas especificaciones
+  que la ficha (`especificaciones()` en `src/lib/productos.ts`).
+- Fotos del hero de la portada: la lista está al inicio de `src/pages/index.astro`
+  (`fotosHero`); el movimiento, en `src/scripts/portada.ts`.
+- Datos estructurados para Google: `src/lib/datosEstructurados.ts`. Usan `site` de
+  `astro.config.mjs`; al lanzar en el dominio final, se cambia ahí.
 - El mapa de sucursales usa [MapLibre GL JS](https://maplibre.org) con el estilo gratuito
   Positron de [OpenFreeMap](https://openfreemap.org) (sin clave de API). Solo se descarga en
   `/sucursales/` cuando el mapa está por verse.

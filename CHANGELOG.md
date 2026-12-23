@@ -2,6 +2,13 @@
 
 ## [Sin publicar]
 ### Añadido
+- Portada: 4 fotos de ambientes que rotan con un fundido lento y un acercamiento sutil, con puntos para elegir y botón de pausa.
+- Portada: cifras del catálogo (modelos, marcas y sucursales) que cuentan al aparecer.
+- Buscador en el listado de pisos: por nombre, color, apariencia, acabado o medida, sin importar acentos y con palabras en español ("gris", "madera").
+- Página "Comparar modelos": hasta 3 pisos lado a lado, con lo que cambia marcado; acceso desde favoritos, fichas, listado y pie.
+- Datos estructurados para Google: empresa, sucursales como negocio local, pisos como producto y migas de pan.
+- Botones y chips que se hunden un poco al presionarlos.
+- Pruebas automáticas de las fotos del hero, las cifras, el buscador, el comparador y los datos estructurados.
 - Mapa de sucursales con MapLibre y OpenFreeMap (sin clave de API): a todo lo ancho, con los colores y la tipografía de la marca, marcadores propios que caen con un rebote y una tarjeta por sucursal con dirección, horario, "Cómo llegar" y llamar. Cada sucursal tiene "Ver en el mapa".
 - Prueba automática del mapa de sucursales.
 - Visualizador 3D: sala, cocina y baño completos que se recorren en 360° (arrastre con inercia, botones, teclado y zoom), con sol por la ventana y sus sombras, luces de noche, rincones sombreados y el reflejo real del cuarto en los pisos brillantes. El piso sigue armándose pieza por pieza a escala real.

@@ -19,7 +19,9 @@
 - [ ] ¿Las ~80 páginas de aterrizaje por formato se usan en campañas de Google Ads? (definen si se conservan o se integran al catálogo).
 - [ ] ¿Se puede retirar la página /disenos/ (contenido de plantilla)?
 - [ ] Autorización para usar en el sitio nuevo las fotos de ambiente y de piezas del sitio actual.
-- [ ] Horarios de atención de cada sucursal (el mapa dice por ahora "pregúntalo por WhatsApp").
+- [ ] Horarios de atención de cada sucursal (el mapa dice por ahora "pregúntalo por WhatsApp"; con ellos también se agregan a los datos para Google).
+- [ ] Logotipo oficial en buena resolución (los datos para Google usan por ahora el ícono del sitio).
+- [ ] ¿Se pueden publicar precios o "precio desde" por modelo? Sin precio, Google no muestra los pisos con ficha enriquecida en sus resultados.
 - [ ] Una foto de la fachada de cada sucursal para su marcador en el mapa (por ahora lleva el logotipo).
 - [ ] Piezas por caja de cada modelo (para que la calculadora del visualizador dé cajas y no solo piezas).
 - [ ] Foto de pieza de Thassos (el visualizador usa por ahora la textura publicada en su ficha).
