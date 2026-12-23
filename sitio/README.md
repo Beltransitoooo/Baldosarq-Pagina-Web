@@ -57,6 +57,16 @@ La prueba de que la foto del piso viaja a la ficha corre solo así: `astro previ
     real del cuarto en el piso (cámara espejo), vista 360° y comparación lado a lado. Solo
     dibuja cuando algo cambia.
   - `index.ts` conecta los controles de la página.
+- El mapa de sucursales usa [MapLibre GL JS](https://maplibre.org) con el estilo gratuito
+  Positron de [OpenFreeMap](https://openfreemap.org) (sin clave de API). Solo se descarga en
+  `/sucursales/` cuando el mapa está por verse.
+  - `src/lib/estiloMapa.ts` recolorea el estilo con la paleta de la marca y le pone las
+    tipografías del sitio con la propiedad `font-faces` de MapLibre.
+  - `src/scripts/mapa-sucursales.ts` crea el mapa, los marcadores y sus tarjetas.
+  - `src/components/MapaSucursales.astro` tiene la estructura y los estilos.
+  - Las coordenadas de cada sucursal están en `src/data/sucursales.json` (`coordenadas`).
+  - El worker de MapLibre se importa con `?worker&url` y se registra con `setWorkerUrl`,
+    porque Vite no resuelve solo su ruta.
 - Las pruebas del visualizador están marcadas como lentas: el navegador de pruebas dibuja
   el 3D por software, sin tarjeta gráfica.
 
