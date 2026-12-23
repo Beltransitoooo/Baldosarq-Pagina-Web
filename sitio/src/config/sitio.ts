@@ -10,7 +10,7 @@ export const SITIO = {
   descripcionPie:
     'Pisos, azulejos, muebles de baño y grifería. Asesoría, diseño en 3D e instalación en Culiacán.',
   sitioOficial: 'https://baldosarq.com/',
-  colorTema: '#f5cf3a',
+  colorTema: '#1c1b19',
 } as const;
 
 export const CONTACTO = {

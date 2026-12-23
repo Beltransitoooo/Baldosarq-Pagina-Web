@@ -47,7 +47,7 @@ import { enlaceWhatsApp } from '../../lib/whatsapp';
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 0.5rem;
-    height: var(--alto-cta-fijo);
+    height: calc(var(--alto-cta-fijo) + env(safe-area-inset-bottom));
     padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
     background: var(--blanco);
     border-top: 1px solid var(--linea);

@@ -2,6 +2,9 @@
 
 ## [Sin publicar]
 ### Cambiado
+- En iPhone, la barra de «Cotizar por WhatsApp» ya no queda cortada abajo y la orilla superior ya no se ve con un difuminado blanco.
+- El menú de celular abre y cierra con un fundido corto, y su fondo oscuro ya no tapa el aviso de arriba.
+- En cada sucursal, el teléfono y «Cómo llegar» siempre van lado a lado.
 - En computadora el sitio aprovecha más el ancho de la pantalla: el contenido llega hasta 1,480 px y los márgenes laterales se adaptan al tamaño de la pantalla.
 ### Añadido
 - Portada: 4 fotos de ambientes que rotan con un fundido lento y un acercamiento sutil, con puntos para elegir y botón de pausa.
