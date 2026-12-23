@@ -93,7 +93,7 @@ button {
 
 /* ---------- Utilidades ---------- */
 .contenedor {
-  width: min(100% - 2.5rem, var(--ancho));
+  width: min(100% - 2 * var(--margen), var(--ancho));
   margin-inline: auto;
 }
 

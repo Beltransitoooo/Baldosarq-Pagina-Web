@@ -23,9 +23,9 @@ import { SITIO } from '../../config/sitio';
   }
 
   p {
-    max-width: var(--ancho);
+    max-width: calc(var(--ancho) + 2 * var(--margen));
     margin: 0 auto;
-    padding: 0.45rem 1.25rem;
+    padding: 0.45rem var(--margen);
   }
 
   a {

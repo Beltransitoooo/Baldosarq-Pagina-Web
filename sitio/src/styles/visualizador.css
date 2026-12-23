@@ -709,9 +709,9 @@
   /* Filtros y carrusel llegan al borde de la pantalla, con el inicio alineado al contenido. */
   .vz-filtros,
   .vz-modelos {
-    margin-inline: -1.25rem;
-    padding-inline: 1.25rem;
-    scroll-padding-inline: 1.25rem;
+    margin-inline: calc(-1 * var(--margen));
+    padding-inline: var(--margen);
+    scroll-padding-inline: var(--margen);
   }
   .vz__ajustes {
     order: 6;

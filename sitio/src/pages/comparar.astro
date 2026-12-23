@@ -216,8 +216,8 @@ const grupos = marcas
   /* En celular, la tabla se desliza de lado y la columna de etiquetas queda fija. */
   .cmp__marco {
     overflow-x: auto;
-    margin-inline: -1.25rem;
-    padding-inline: 1.25rem;
+    margin-inline: calc(-1 * var(--margen));
+    padding-inline: var(--margen);
     overscroll-behavior-x: contain;
   }
 
