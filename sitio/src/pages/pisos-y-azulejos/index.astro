@@ -7,6 +7,7 @@ import FotoGaleria from '../../components/FotoGaleria.astro';
 import InvitacionCuestionario from '../../components/InvitacionCuestionario.astro';
 import Migas from '../../components/Migas.astro';
 import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import Icono from '../../components/iconos/Icono.astro';
 import { TIPOS_ACABADO } from '../../content.config';
 import { obtenerFormatos, obtenerMarcas, obtenerProductos } from '../../lib/datos';
 import { textoMedida } from '../../lib/formato';
@@ -63,14 +64,36 @@ const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
           <p class="antetitulo">Catálogo</p>
           <h2 id="t-catalogo">Modelos en exhibición</h2>
         </div>
-        <p class="contador" aria-live="polite">
-          <strong data-contador>{productos.length}</strong> modelos
-        </p>
+        <div class="catalogo__lado">
+          <p class="contador" aria-live="polite">
+            <strong data-contador>{productos.length}</strong> modelos
+          </p>
+          <a class="enlace-flecha" href="/comparar/">
+            Comparar modelos <Icono nombre="flecha" />
+          </a>
+        </div>
       </header>
 
       <InvitacionCuestionario compacta />
 
-      <form class="filtros" aria-label="Filtrar modelos" data-filtros>
+      <form class="filtros" aria-label="Buscar y filtrar modelos" data-filtros role="search">
+        <label class="filtros__buscar">
+          Buscar
+          <span class="filtros__campo">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5"></circle>
+              <path d="m13 13 4 4"></path>
+            </svg>
+            <input
+              type="search"
+              name="q"
+              placeholder="Nombre, color o medida: gris, madera, 60x120…"
+              autocomplete="off"
+              enterkeyhint="search"
+              data-buscador
+            />
+          </span>
+        </label>
         <label>
           Formato
           <select name="formato">
@@ -109,7 +132,7 @@ const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
         ))}
       </ul>
       <p class="sin-resultados" data-sin-resultados hidden>
-        No hay modelos con esa combinación.{' '}
+        <span data-sin-resultados-texto>No hay modelos con esa combinación.</span>{' '}
         <button type="button" class="enlace-boton" data-limpiar>
           Ver todos
         </button>
@@ -167,7 +190,10 @@ const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
 </Base>
 
 <script>
-  // Filtros del listado: formato, apariencia y acabado (un modelo puede tener varios acabados).
+  import { coincide } from '../../lib/buscar';
+
+  // Buscador y filtros del listado: texto libre, formato, apariencia y acabado
+  // (un modelo puede tener varios acabados).
   const filtros = document.querySelector<HTMLFormElement>('[data-filtros]');
 
   if (filtros) {
@@ -176,23 +202,47 @@ const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
     const sinResultados = document.querySelector<HTMLElement>('[data-sin-resultados]')!;
 
     const aplicar = () => {
-      const { formato, apariencia, acabado } = Object.fromEntries(new FormData(filtros)) as Record<
+      const { q, formato, apariencia, acabado } = Object.fromEntries(new FormData(filtros)) as Record<
         string,
         string
       >;
       let visibles = 0;
       for (const t of tarjetas) {
-        const coincide =
+        const pasa =
+          (!q?.trim() || coincide(t.dataset.buscar ?? '', q)) &&
           (!formato || t.dataset.formato === formato) &&
           (!apariencia || t.dataset.apariencia === apariencia) &&
           (!acabado || (t.dataset.acabado ?? '').split('|').includes(acabado));
-        t.hidden = !coincide;
-        if (coincide) visibles++;
+        t.hidden = !pasa;
+        if (pasa) visibles++;
       }
       contador.textContent = String(visibles);
       sinResultados.hidden = visibles > 0;
+      textoSinResultados.textContent = q?.trim()
+        ? `No encontramos modelos con «${q.trim()}».`
+        : 'No hay modelos con esa combinación.';
+
+      // La búsqueda queda en la dirección (?q=…) para poder compartirla o regresar a ella.
+      const url = new URL(location.href);
+      if (q?.trim()) url.searchParams.set('q', q.trim());
+      else url.searchParams.delete('q');
+      history.replaceState(history.state, '', url);
     };
 
+    const textoSinResultados = document.querySelector<HTMLElement>('[data-sin-resultados-texto]')!;
+    const buscar = filtros.querySelector<HTMLInputElement>('[data-buscador]')!;
+    // Al llegar con ?q=… (desde un enlace compartido o al regresar a la página).
+    const inicial = new URLSearchParams(location.search).get('q');
+    if (inicial) {
+      buscar.value = inicial;
+      aplicar();
+    }
+    buscar.addEventListener('input', aplicar);
+    // Enter no envía el formulario (todo se filtra al escribir).
+    filtros.addEventListener('submit', (e) => {
+      e.preventDefault();
+      buscar.blur();
+    });
     filtros.addEventListener('change', aplicar);
     // El evento reset llega antes de que el formulario se limpie.
     filtros.addEventListener('reset', () => setTimeout(aplicar));
@@ -215,6 +265,13 @@ const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
 </script>
 
 <style>
+  .catalogo__lado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+  }
+
   .contador {
     color: var(--gris);
   }
@@ -245,6 +302,33 @@ const nombresMarcas = new Intl.ListFormat('es', { type: 'conjunction' }).format(
 
   .filtros button {
     align-self: end;
+  }
+
+  .filtros__buscar {
+    grid-column: 1 / -1;
+  }
+
+  .filtros__campo {
+    position: relative;
+    display: block;
+  }
+
+  .filtros__campo svg {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: var(--gris);
+    stroke-width: 2;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  .filtros__campo input {
+    padding-left: 2.4rem;
   }
 
   .sin-resultados {

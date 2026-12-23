@@ -44,3 +44,20 @@ export function relacionados(p: Producto, todos: Producto[], cuantos = 4): Produ
   const mismoFormato = otros.filter((x) => !misma.includes(x) && formatoProducto(x) === formato);
   return [...misma, ...mismoFormato].slice(0, cuantos);
 }
+
+/**
+ * Especificaciones de un modelo, en el orden en que se muestran (ficha y comparador).
+ * La marca se pasa ya resuelta porque es una referencia a otra colección.
+ */
+export function especificaciones(p: Producto, marca: string): [string, string][] {
+  return [
+    ['Marca', marca],
+    ['Formato', formatoProducto(p)],
+    ['Rectificado', p.data.rectificado ? 'Sí' : 'No'],
+    ['Acabado', p.data.acabado],
+    ['Color', p.data.color],
+    ['Apariencia', p.data.apariencia],
+    ['Textura', p.data.superficie],
+    ['Uso', p.data.uso],
+  ];
+}

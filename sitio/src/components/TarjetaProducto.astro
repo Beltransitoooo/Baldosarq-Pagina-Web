@@ -9,6 +9,7 @@ import BotonFavorito from './BotonFavorito.astro';
 import Foto from './Foto.astro';
 import { getEntry } from 'astro:content';
 import type { Producto } from '../lib/datos';
+import { normalizar } from '../lib/buscar';
 import { fotoTarjeta, formatoProducto, textoAcabados, urlProducto } from '../lib/productos';
 
 interface Props {
@@ -24,6 +25,21 @@ const marca = await getEntry(p.data.marca);
 const formato = formatoProducto(p);
 const acabados = textoAcabados(p);
 const tamano = '(min-width: 1060px) 25vw, (min-width: 700px) 33vw, 50vw';
+// Texto donde busca el buscador del listado (ya normalizado: sin acentos ni mayúsculas).
+const textoBusqueda = normalizar(
+  [
+    marca.data.nombre,
+    p.data.nombre,
+    p.data.color,
+    p.data.apariencia,
+    p.data.acabado,
+    ...p.data.tiposAcabado,
+    p.data.superficie,
+    p.data.uso,
+    formato,
+    ...p.data.variantes.map((v) => v.nombre),
+  ].join(' '),
+);
 ---
 
 <li
@@ -34,6 +50,7 @@ const tamano = '(min-width: 1060px) 25vw, (min-width: 700px) 33vw, 50vw';
   data-formato={formato}
   data-apariencia={p.data.apariencia}
   data-acabado={p.data.tiposAcabado.join('|')}
+  data-buscar={textoBusqueda}
 >
   <a href={urlProducto(p.id)}>
     <span class="fotos">

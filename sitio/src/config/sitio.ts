@@ -68,6 +68,7 @@ export const PIE_COLUMNAS = [
       { texto: 'Visualizador', ruta: '/visualizador/' },
       { texto: '¿Qué piso va contigo?', ruta: '/que-piso-va-contigo/' },
       { texto: 'Mis favoritos', ruta: '/favoritos/' },
+      { texto: 'Comparar modelos', ruta: '/comparar/' },
       { texto: 'Sucursales', ruta: '/sucursales/' },
     ],
   },

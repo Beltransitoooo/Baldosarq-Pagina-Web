@@ -1,0 +1,379 @@
+---
+/**
+ * Comparar hasta 3 modelos de piso lado a lado: foto, especificaciones, colores y acciones.
+ * Los datos de los modelos van en un JSON y el script arma una tabla real (accesible con
+ * teclado y lector de pantalla). Las fotos se generan aquí en <template> y solo se descargan
+ * las de los modelos elegidos. La elección queda en la URL: /comparar/?modelos=tivoli,amani
+ */
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Migas from '../components/Migas.astro';
+import { obtenerMarcas, obtenerProductos } from '../lib/datos';
+import { especificaciones, fotoTarjeta, urlProducto } from '../lib/productos';
+import type { ModeloComparable } from '../scripts/comparar';
+
+const MAXIMO = 3;
+
+const [productos, marcas] = await Promise.all([obtenerProductos(), obtenerMarcas()]);
+const modelos: ModeloComparable[] = await Promise.all(
+  productos.map(async (p) => {
+    const marca = (await getEntry(p.data.marca)).data.nombre;
+    return {
+      id: p.id,
+      nombre: p.data.nombre,
+      marca,
+      url: urlProducto(p.id),
+      filas: [
+        ...especificaciones(p, marca).filter(([etiqueta]) => etiqueta !== 'Marca'),
+        [
+          'Colores',
+          p.data.variantes.length > 1 ? p.data.variantes.map((v) => v.nombre).join(', ') : 'Un solo color',
+        ],
+      ],
+    };
+  }),
+);
+
+// Opciones del selector agrupadas por marca (solo las marcas que tienen modelos).
+const grupos = marcas
+  .map((m) => ({ marca: m.data.nombre, modelos: productos.filter((p) => p.data.marca.id === m.id) }))
+  .filter((g) => g.modelos.length > 0);
+---
+
+<Base
+  titulo="Comparar modelos"
+  descripcion={`Compara lado a lado hasta ${MAXIMO} de los ${productos.length} modelos de piso de Baldosarq: formato, acabado, apariencia, color y uso.`}
+>
+  <Migas pasos={[{ texto: 'Pisos y azulejos', href: '/pisos-y-azulejos/' }, { texto: 'Comparar modelos' }]} />
+
+  <section class="seccion cmp" aria-labelledby="t-comparar">
+    <div class="contenedor">
+      <header class="cmp__encabezado" data-cta-referencia>
+        <p class="antetitulo">Comparar</p>
+        <h1 id="t-comparar">Compara modelos lado a lado</h1>
+        <p>
+          Elige hasta {MAXIMO} pisos y revisa sus diferencias antes de decidir. Si ya tienes favoritos,
+          empezamos con ellos.
+        </p>
+      </header>
+
+      <div class="cmp__selectores" data-cmp-selectores>
+        {Array.from({ length: MAXIMO }, (_, i) => (
+          <label class="cmp__elegir">
+            <span>Modelo {i + 1}</span>
+            <select data-cmp-select={i}>
+              <option value="">Elige un modelo</option>
+              {grupos.map((g) => (
+                <optgroup label={g.marca}>
+                  {g.modelos.map((p) => (
+                    <option value={p.id}>{p.data.nombre}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+
+      <label class="cmp__diferencias">
+        <input type="checkbox" data-cmp-solo-diferencias />
+        <span>Mostrar solo lo que cambia</span>
+      </label>
+
+      <p class="cmp__pista" data-cmp-pista hidden>
+        Desliza la tabla de lado para ver todos los modelos →
+      </p>
+      <div class="cmp__marco" data-cmp-marco tabindex="0" aria-label="Tabla de comparación">
+        <table class="cmp__tabla" data-cmp-tabla aria-describedby="t-comparar"></table>
+      </div>
+
+      <div class="cmp__vacio" data-cmp-vacio>
+        <p>
+          <strong>Elige al menos dos modelos</strong> para ver sus diferencias.
+        </p>
+        <p>
+          ¿No sabes por dónde empezar? <a href="/que-piso-va-contigo/">Responde cuatro preguntas</a> o
+          <a href="/pisos-y-azulejos/">mira el catálogo</a>.
+        </p>
+      </div>
+
+      <noscript>
+        <p class="cmp__vacio">El comparador necesita JavaScript. Puedes ver cada modelo en su ficha.</p>
+      </noscript>
+    </div>
+  </section>
+
+  {productos.map((p) => (
+    <template data-cmp-foto={p.id}>
+      <Foto
+        nombre={fotoTarjeta(p)}
+        alt={`Ambiente con piso ${p.data.nombre}`}
+        sizes="(min-width: 1060px) 300px, 45vw"
+      />
+    </template>
+  ))}
+  <script type="application/json" id="cmp-datos" set:html={JSON.stringify(modelos)} />
+</Base>
+
+<script>
+  import '../scripts/comparar';
+</script>
+
+<style>
+  .cmp__encabezado {
+    max-width: 60ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .cmp__encabezado h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .cmp__encabezado p:last-child {
+    color: var(--gris);
+  }
+
+  .cmp__selectores {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--crema);
+    border-radius: var(--radio);
+  }
+
+  .cmp__elegir {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gris);
+  }
+
+  .cmp__elegir select {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--tinta);
+    background: var(--blanco);
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radio-chico);
+    min-height: 44px;
+    padding: 0.5rem 0.7rem;
+    width: 100%;
+  }
+
+  .cmp__elegir select:focus {
+    outline: 3px solid var(--amarillo);
+    border-color: var(--tinta);
+  }
+
+  .cmp__diferencias {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin: 1rem 0 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cmp__diferencias input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--tinta);
+  }
+
+  .cmp__diferencias[hidden],
+  .cmp__marco[hidden],
+  .cmp__vacio[hidden] {
+    display: none;
+  }
+
+  .cmp__vacio {
+    margin-top: 1rem;
+    padding: 2rem 1.25rem;
+    text-align: center;
+    background: var(--crema);
+    border-radius: var(--radio);
+  }
+
+  .cmp__vacio p + p {
+    margin-top: 0.5rem;
+    color: var(--gris);
+  }
+
+  .cmp__vacio a {
+    color: var(--rojo);
+    font-weight: 700;
+  }
+
+  .cmp__pista {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--gris);
+  }
+
+  /* En celular, la tabla se desliza de lado y la columna de etiquetas queda fija. */
+  .cmp__marco {
+    overflow-x: auto;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    overscroll-behavior-x: contain;
+  }
+
+  .cmp__marco:focus-visible {
+    outline: 3px solid var(--amarillo);
+  }
+
+  .cmp__tabla {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+  }
+
+  .cmp__tabla :global(col.cmp-etiquetas) {
+    width: 108px;
+  }
+
+  .cmp__tabla :global(col.cmp-modelo) {
+    width: 172px;
+  }
+
+  .cmp__tabla :global(th),
+  .cmp__tabla :global(td) {
+    padding: 0.8rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--linea);
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cmp__tabla :global(tbody th) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--blanco);
+    color: var(--gris);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    overflow-wrap: normal;
+  }
+
+  .cmp__tabla :global(thead th) {
+    border-bottom: 2px solid var(--tinta);
+  }
+
+  .cmp__tabla :global(thead th:first-child) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--blanco);
+  }
+
+  /* Filas donde los modelos no coinciden: se marcan para que salten a la vista. */
+  .cmp__tabla :global(tr.cmp-distinto td) {
+    background: var(--amarillo-suave);
+    font-weight: 600;
+  }
+
+  .cmp__tabla.solo-diferencias :global(tr.cmp-igual) {
+    display: none;
+  }
+
+  .cmp__tabla :global(.cmp-foto) {
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radio-chico);
+    overflow: hidden;
+    background: var(--crema);
+    margin-bottom: 0.6rem;
+  }
+
+  .cmp__tabla :global(.cmp-foto img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cmp__tabla :global(.cmp-marca) {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .cmp__tabla :global(.cmp-nombre) {
+    display: block;
+    font-family: var(--fuente-titulos);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  .cmp__tabla :global(.cmp-nombre:hover) {
+    text-decoration: underline;
+  }
+
+  .cmp__tabla :global(.cmp-quitar) {
+    margin-top: 0.4rem;
+    padding: 0.2rem 0;
+    min-height: 32px;
+    border: 0;
+    background: none;
+    color: var(--rojo);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .cmp__tabla :global(.cmp-acciones) {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .cmp__tabla :global(.cmp-acciones .boton) {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+
+  @media (min-width: 700px) {
+    .cmp__selectores {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cmp__marco {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    .cmp__tabla :global(col.cmp-etiquetas) {
+      width: 150px;
+    }
+
+    .cmp__tabla :global(col.cmp-modelo) {
+      width: auto;
+    }
+
+    .cmp__tabla :global(th),
+    .cmp__tabla :global(td) {
+      padding: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .cmp__tabla :global(.cmp-acciones) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
