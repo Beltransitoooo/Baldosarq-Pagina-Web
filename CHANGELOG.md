@@ -1,6 +1,12 @@
 # Changelog
 
 ## [Sin publicar]
+### Añadido
+- «Pruébalo en tu cuarto»: la persona sube una foto de su piso, marca las 4 esquinas y ve cualquier modelo encima, a escala real, con la luz y las sombras de su foto. Pincel para recuperar muebles, ajustes de colocación, dirección y junta, foto de ejemplo, guardar la imagen y cotizar con los m². La foto no sale del teléfono.
+- Guías de compra: «Porcelanato o cerámico», «Cómo leer una ficha técnica», «Cuánto piso necesito» (con calculadora de m², desperdicio y cajas) y «Colocación y junta».
+- Páginas «Pisos para…» sala, recámara, cocina y baño, con consejos y los 8 modelos que más convienen para cada espacio.
+- Submenús en «Inspiración» (ideas, guías y cuestionario) y «Visualizador» (3D y Pruébalo en tu cuarto); enlaces desde la ficha y el visualizador.
+- Pruebas automáticas de «Pruébalo en tu cuarto», la calculadora y las páginas por espacio.
 ### Cambiado
 - En iPhone, la barra de «Cotizar por WhatsApp» ya no queda cortada abajo y la orilla superior ya no se ve con un difuminado blanco.
 - El menú de celular abre y cierra con un fundido corto, y su fondo oscuro ya no tapa el aviso de arriba.
