@@ -5,6 +5,10 @@
     "ciudad": "Culiacán",
     "direccion": "Calle Zinc (Costerita) S/N, Col. Real de Minas, C.P. 80199, Culiacán, Sin. Entre Urales Norte y Uranio.",
     "lugarGoogle": "4766943683659828578",
+    "coordenadas": {
+      "lat": 24.745242,
+      "lng": -107.389373
+    },
     "telefono": "6674019987",
     "whatsapp": "526674019987",
     "orden": 1
@@ -15,6 +19,10 @@
     "ciudad": "Culiacán",
     "direccion": "Blvd. Francisco I. Madero 3950, San Juan, El Barrio, C.P. 80247, Culiacán, Sin.",
     "lugarGoogle": "13557544655186550582",
+    "coordenadas": {
+      "lat": 24.803382,
+      "lng": -107.356846
+    },
     "telefono": "6673892763",
     "whatsapp": "526674019987",
     "orden": 2
@@ -25,6 +33,10 @@
     "ciudad": "Culiacán",
     "direccion": "Blvd. Emiliano Zapata 4738, int. 6, Parque Canacintra, Fracc. Palma Dorada, C.P. 80150, Culiacán, Sin.",
     "lugarGoogle": "3596630107029787854",
+    "coordenadas": {
+      "lat": 24.781029,
+      "lng": -107.435732
+    },
     "telefono": "6691543866",
     "whatsapp": "526674019987",
     "orden": 3

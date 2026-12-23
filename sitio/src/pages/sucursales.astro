@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import BloqueAsesoria from '../components/BloqueAsesoria.astro';
 import Cabecera from '../components/Cabecera.astro';
+import MapaSucursales from '../components/MapaSucursales.astro';
 import Migas from '../components/Migas.astro';
 import TarjetaSucursal from '../components/TarjetaSucursal.astro';
 import Icono from '../components/iconos/Icono.astro';
@@ -29,12 +30,13 @@ const descripcion = [...new Set(sucursales.map((s) => s.data.ciudad))]
     titulo={`Sucursales en ${ciudades}`}
     texto="Ven a ver los pisos en exhibición y recibe asesoría personalizada."
   />
+  <MapaSucursales sucursales={sucursales} />
 
   <section class="seccion">
     <div class="contenedor">
-      <ul class="sucursales sucursales--mapas" data-aparecer-grupo>
+      <ul class="sucursales" data-aparecer-grupo>
         {sucursales.map((s) => (
-          <TarjetaSucursal sucursal={s} mapa nivel="h2" />
+          <TarjetaSucursal sucursal={s} enMapa nivel="h2" />
         ))}
       </ul>
       <div class="redes-bloque" data-aparecer>
@@ -66,15 +68,5 @@ const descripcion = [...new Set(sucursales.map((s) => s.data.ciudad))]
   .redes-bloque p {
     font-weight: 600;
     flex: 1 1 100%;
-  }
-
-  /* Con mapa, las tarjetas van una bajo otra en tableta y en fila de tres en computadora. */
-  .sucursales--mapas {
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 1060px) {
-    .sucursales--mapas {
-      grid-template-columns: repeat(3, 1fr);
-    }
   }
 </style>

@@ -1,0 +1,278 @@
+---
+/**
+ * Mapa de sucursales a todo lo ancho (MapLibre + OpenFreeMap, sin clave de API).
+ * Aquí van la estructura, los datos y los estilos; la lógica está en
+ * src/scripts/mapa-sucursales.ts.
+ */
+import type { Sucursal } from '../lib/datos';
+import { enlaceMapa, enlaceTelefono, textoTelefono } from '../lib/formato';
+import { enlaceWhatsApp } from '../lib/whatsapp';
+import type { SucursalMapa } from '../scripts/mapa-sucursales';
+
+interface Props {
+  sucursales: Sucursal[];
+}
+
+const { sucursales } = Astro.props;
+const datos: SucursalMapa[] = sucursales.map((s) => ({
+  id: s.id,
+  nombre: s.data.nombre,
+  ciudad: s.data.ciudad,
+  direccion: s.data.direccion,
+  lat: s.data.coordenadas.lat,
+  lng: s.data.coordenadas.lng,
+  telefono: textoTelefono(s.data.telefono),
+  enlaceTelefono: enlaceTelefono(s.data.telefono),
+  enlaceComoLlegar: enlaceMapa(s.data.lugarGoogle),
+  enlaceHorario: enlaceWhatsApp(
+    `Hola, ¿cuál es el horario de la sucursal ${s.data.nombre}?`,
+    s.data.whatsapp,
+  ),
+}));
+---
+
+<section class="mapa-sucursales" data-mapa-seccion aria-label="Mapa de sucursales">
+  <div class="mapa-sucursales__lienzo" data-mapa></div>
+  <p class="mapa-sucursales__cargando" data-mapa-cargando>
+    Cargando mapa…
+  </p>
+  <noscript>
+    <p class="mapa-sucursales__cargando">El mapa necesita JavaScript; abajo tienes cada dirección.</p>
+  </noscript>
+</section>
+<script type="application/json" id="mapa-datos" set:html={JSON.stringify(datos)} />
+<script>
+  import '../scripts/mapa-sucursales';
+</script>
+
+<style is:global>
+  /* Todo lo ancho de la sección, sin márgenes ni esquinas redondeadas. */
+  .mapa-sucursales {
+    position: relative;
+    width: 100%;
+    height: clamp(380px, 62vh, 600px);
+    background: #f4efe6;
+    border-block: 1px solid var(--linea);
+  }
+  /* MapLibre le pone `position: relative` al contenedor; por eso la altura va explícita. */
+  .mapa-sucursales__lienzo {
+    width: 100%;
+    height: 100%;
+    font-family: var(--fuente-texto);
+  }
+  .mapa-sucursales__cargando {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font-weight: 600;
+    color: var(--gris);
+    pointer-events: none;
+  }
+
+  /* ---------- Marcador ---------- */
+  .mapa-pin {
+    display: block;
+    width: 56px;
+    height: 70px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .mapa-pin__cuerpo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--blanco);
+    border: 3px solid var(--naranja);
+    box-shadow: 0 6px 14px rgb(28 27 25 / 0.3);
+    transition: transform 0.2s ease;
+  }
+  /* La punta que señala el local. */
+  .mapa-pin__cuerpo::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -13px;
+    width: 0;
+    height: 0;
+    margin-left: -8px;
+    border: 8px solid transparent;
+    border-top: 9px solid var(--naranja);
+    border-bottom: 0;
+  }
+  /* "Foto" del local: por ahora el logotipo de la marca (cuadro con su bloque naranja). */
+  .mapa-pin__foto {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background:
+      url('/favicon.svg') center / 58% no-repeat,
+      var(--crema);
+  }
+  .mapa-pin__sombra {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 22px;
+    height: 7px;
+    margin-left: -11px;
+    border-radius: 50%;
+    background: rgb(28 27 25 / 0.28);
+    filter: blur(1px);
+  }
+  /* En celular, marcadores un poco más chicos para que no tapen las calles. */
+  @media (max-width: 640px) {
+    .mapa-pin {
+      width: 46px;
+      height: 58px;
+    }
+    .mapa-pin__cuerpo {
+      width: 46px;
+      height: 46px;
+    }
+  }
+  .mapa-pin:hover .mapa-pin__cuerpo,
+  .mapa-pin:focus-visible .mapa-pin__cuerpo {
+    transform: translateY(-3px) scale(1.06);
+  }
+  .mapa-pin:focus-visible {
+    outline: none;
+  }
+  .mapa-pin:focus-visible .mapa-pin__cuerpo {
+    box-shadow:
+      0 0 0 3px var(--blanco),
+      0 0 0 6px var(--naranja);
+  }
+
+  /* Cae desde arriba con un rebote; la sombra crece al acercarse al piso. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mapa-listo .mapa-pin__cuerpo {
+      animation: mapa-caer 0.9s var(--retraso, 0ms) both;
+    }
+    .mapa-listo .mapa-pin__sombra {
+      animation: mapa-sombra 0.9s var(--retraso, 0ms) both;
+    }
+  }
+  @keyframes mapa-caer {
+    0% {
+      transform: translateY(-120px);
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    45% {
+      transform: translateY(0);
+      opacity: 1;
+      animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+    }
+    65% {
+      transform: translateY(-18px);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    82% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+    }
+    91% {
+      transform: translateY(-5px);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  @keyframes mapa-sombra {
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+    45%,
+    82%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    65% {
+      transform: scale(0.7);
+    }
+  }
+
+  /* ---------- Tarjeta del marcador ---------- */
+  .mapa-sucursales .maplibregl-popup-content {
+    padding: 1rem 1.1rem 1.1rem;
+    border-radius: var(--radio);
+    border-top: 4px solid var(--naranja);
+    box-shadow: 0 10px 30px rgb(28 27 25 / 0.22);
+    font-family: var(--fuente-texto);
+    color: var(--tinta);
+  }
+  .mapa-sucursales .maplibregl-popup-close-button {
+    width: 32px;
+    height: 32px;
+    font-size: 1.3rem;
+    color: var(--gris);
+    border-radius: 0 var(--radio) 0 var(--radio-chico);
+  }
+  .mapa-sucursales .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+    border-top-color: var(--blanco);
+  }
+  .mapa-tarjeta__ciudad {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rojo);
+  }
+  .mapa-tarjeta__nombre {
+    margin: 0.15rem 2rem 0.4rem 0;
+    font: 800 1.2rem/1.15 var(--fuente-titulos);
+  }
+  .mapa-tarjeta__direccion,
+  .mapa-tarjeta__horario {
+    margin: 0 0 0.5rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--gris);
+  }
+  .mapa-tarjeta__horario strong {
+    color: var(--tinta);
+  }
+  .mapa-tarjeta__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+  .mapa-tarjeta__boton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .mapa-tarjeta__boton:hover {
+    border-color: var(--tinta);
+  }
+  .mapa-tarjeta__boton--wa {
+    background: var(--verde-wa);
+    border-color: var(--verde-wa);
+    color: var(--verde-wa-texto);
+  }
+
+  /* Créditos de OpenStreetMap siempre visibles y legibles. */
+  .mapa-sucursales .maplibregl-ctrl-attrib {
+    font-size: 0.7rem;
+    background: rgb(255 255 255 / 0.85);
+  }
+</style>

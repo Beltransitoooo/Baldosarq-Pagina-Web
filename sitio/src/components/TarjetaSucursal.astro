@@ -1,29 +1,21 @@
 ---
-/** Tarjeta de sucursal: dirección, llamar y "Cómo llegar"; con mapa opcional. */
+/** Tarjeta de sucursal: dirección, llamar y "Cómo llegar"; con "Ver en el mapa" opcional. */
 import Icono from './iconos/Icono.astro';
 import type { Sucursal } from '../lib/datos';
-import { enlaceMapa, enlaceMapaIncrustado, enlaceTelefono, textoTelefono } from '../lib/formato';
+import { enlaceMapa, enlaceTelefono, textoTelefono } from '../lib/formato';
 
 interface Props {
   sucursal: Sucursal;
-  mapa?: boolean;
+  /** Muestra "Ver en el mapa" (lleva al marcador del mapa de la página). */
+  enMapa?: boolean;
   /** Nivel del título: h2 si la tarjeta va directo bajo el h1 de la página. */
   nivel?: 'h2' | 'h3';
 }
 
-const { sucursal: s, mapa = false, nivel: Titulo = 'h3' } = Astro.props;
+const { sucursal: s, enMapa = false, nivel: Titulo = 'h3' } = Astro.props;
 ---
 
 <li class="sucursal" id={s.id}>
-  {mapa && (
-    <iframe
-      class="mapa"
-      title={`Mapa de la sucursal ${s.data.nombre}`}
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      src={enlaceMapaIncrustado(s.data.lugarGoogle)}
-    />
-  )}
   <div class="cuerpo">
     <p class="ciudad">{s.data.ciudad}</p>
     <Titulo class="nombre">{s.data.nombre}</Titulo>
@@ -41,6 +33,11 @@ const { sucursal: s, mapa = false, nivel: Titulo = 'h3' } = Astro.props;
       >
         <Icono nombre="mapa" /> Cómo llegar
       </a>
+      {enMapa && (
+        <button type="button" class="boton boton--claro" data-ver-en-mapa={s.id}>
+          Ver en el mapa
+        </button>
+      )}
     </div>
   </div>
 </li>
@@ -86,19 +83,5 @@ const { sucursal: s, mapa = false, nivel: Titulo = 'h3' } = Astro.props;
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: auto;
-  }
-
-  .mapa {
-    width: 100%;
-    height: 220px;
-    border: 0;
-    display: block;
-    background: var(--crema);
-  }
-
-  @media (min-width: 1060px) {
-    .mapa {
-      height: 280px;
-    }
   }
 </style>
