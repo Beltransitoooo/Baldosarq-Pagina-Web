@@ -190,8 +190,8 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
     border-radius: 2px;
     background: var(--tinta);
     transition:
-      transform 0.2s ease,
-      background-color 0.2s ease;
+      transform 0.2s var(--curva-salida),
+      background-color 0.2s var(--curva-salida);
   }
 
   .menu-boton__barras::before,
@@ -229,7 +229,7 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
     opacity: 0;
     transform: translateY(-8px);
     transition:
-      opacity 0.2s ease,
+      opacity 0.2s var(--curva-salida),
       transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
       visibility 0s linear 0.25s;
     max-height: calc(100dvh - var(--menu-arriba, var(--alto-encabezado)));
@@ -246,7 +246,7 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
     opacity: 1;
     transform: none;
     transition:
-      opacity 0.2s ease,
+      opacity 0.2s var(--curva-salida),
       transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
       visibility 0s;
   }
@@ -270,7 +270,7 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
     visibility: hidden;
     opacity: 0;
     transition:
-      opacity 0.25s ease,
+      opacity 0.25s var(--curva-salida),
       visibility 0s linear 0.25s;
   }
 
@@ -278,7 +278,7 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
     visibility: visible;
     opacity: 1;
     transition:
-      opacity 0.25s ease,
+      opacity 0.25s var(--curva-salida),
       visibility 0s;
   }
 
@@ -443,8 +443,8 @@ function estado(destino: string, hijos: readonly { ruta: string }[] = []): 'page
       visibility: hidden;
       transform: translateY(6px);
       transition:
-        opacity 0.15s ease,
-        transform 0.15s ease,
+        opacity 0.15s var(--curva-salida),
+        transform 0.15s var(--curva-salida),
         visibility 0.15s;
     }
 

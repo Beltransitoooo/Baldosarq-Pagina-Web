@@ -40,6 +40,8 @@
   --alto-encabezado: 68px;
   --alto-cta-fijo: 64px;
 
-  /* Movimiento */
-  --curva-salida: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Movimiento: casi todo usa una salida larga (arranca rápido y se posa despacio); los
+     fundidos largos usan una curva simétrica. */
+  --curva-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-suave: cubic-bezier(0.65, 0, 0.35, 1);
 }

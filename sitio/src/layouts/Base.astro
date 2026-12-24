@@ -78,8 +78,11 @@ const tituloCompleto = `${titulo ?? SITIO.tituloPorDefecto} · ${SITIO.nombre}`;
 </html>
 
 <script>
+  import 'lenis/dist/lenis.css';
+  import { iniciarDesplazamiento } from '../scripts/desplazamiento';
   import { iniciarFavoritos } from '../scripts/favoritos';
   import '../scripts/transiciones';
 
+  iniciarDesplazamiento();
   iniciarFavoritos();
 </script>

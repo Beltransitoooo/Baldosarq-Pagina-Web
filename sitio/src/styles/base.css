@@ -18,6 +18,17 @@ html {
   scroll-padding-top: calc(var(--alto-encabezado) + 16px);
 }
 
+/* Desplazamiento suave con rueda (ver scripts/desplazamiento.ts): Lenis lo guía cuadro a
+   cuadro, así que el navegador no debe suavizarlo por su cuenta. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* Con la galería de fotos abierta, la página de atrás no se desplaza. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   min-height: 100dvh;
@@ -183,10 +194,10 @@ button {
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+    background-color 0.2s var(--curva-salida),
+    color 0.2s var(--curva-salida),
+    border-color 0.2s var(--curva-salida),
+    transform 0.2s var(--curva-salida);
 }
 
 .boton:hover {
@@ -261,11 +272,12 @@ button {
 }
 
 ::view-transition-group(root) {
-  animation-duration: 0.25s;
+  animation-duration: 0.32s;
+  animation-timing-function: var(--curva-suave);
 }
 
 ::view-transition-group(.piso) {
-  animation-duration: 0.4s;
+  animation-duration: 0.5s;
   animation-timing-function: var(--curva-salida);
   border-radius: var(--radio);
   overflow: hidden;
