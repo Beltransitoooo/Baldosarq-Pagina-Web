@@ -199,6 +199,7 @@ test.describe('visualizador', () => {
     await page.keyboard.press('ArrowRight');
     await page.locator('[data-vz-reiniciar]').click();
 
+    await page.getByRole('tab', { name: 'Ajustes' }).click();
     await page.locator('[data-vz-variantes] label').nth(1).click();
     await expect(page.locator('[data-vz-nombre]')).toHaveText('Castel Amani White');
     await page.locator('label:has(input[name="vz-espacio"][value="cocina"])').click();
@@ -217,10 +218,12 @@ test.describe('visualizador', () => {
     await expect(page.locator('[data-vz-divisor]')).toBeVisible();
     await expect(page.locator('[data-etiqueta-a]')).toHaveText('A · Castel Amani White');
 
+    await page.getByRole('tab', { name: 'Medidas' }).click();
     await page.fill('[data-vz-calc] input[name="largo"]', '5');
     await page.fill('[data-vz-calc] input[name="ancho"]', '4');
     await expect(page.locator('[data-vz-resultado]')).toContainText('31 piezas');
 
+    await page.getByRole('tab', { name: /Piso/ }).click();
     await page.locator('[data-filtro-viz="Madera"]').click();
     await expect(page.locator('.vz-modelo:visible')).toHaveCount(2);
     await expect(page.locator('[data-vz-cuenta]')).toHaveText('2 modelos');
@@ -233,6 +236,7 @@ test.describe('visualizador', () => {
     await listo(page);
     await expect(page.locator('input[name="piso"]:checked')).toHaveValue('tanger-roble');
     await page.locator('label:has(input[name="vz-espacio"][value="bano"])').click();
+    await page.getByRole('tab', { name: 'Medidas' }).click();
     await page.fill('[data-vz-calc] input[name="largo"]', '2.5');
     await page.fill('[data-vz-calc] input[name="ancho"]', '2');
     await page.locator('[data-vz-cotizar]').click();
@@ -243,6 +247,84 @@ test.describe('visualizador', () => {
     await expect(page.locator('textarea[name="comentarios"]')).toHaveValue(
       /^Desde el visualizador: Castel Tanger Roble/,
     );
+  });
+});
+
+test.describe('visualizador: experiencia', () => {
+  // Cada prueba arma una escena 3D completa; con varios navegadores a la vez tarda más.
+  test.beforeEach(() => test.slow());
+
+  const listo = (page: Page) =>
+    page.waitForFunction(
+      () =>
+        document.querySelector('[data-vz-escena]')!.classList.contains('vz-listo') &&
+        !document.querySelector('[data-vz-escena]')!.classList.contains('vz-cambiando'),
+    );
+
+  test('en celular el dedo gira la vista en cualquier dirección sin mover la página', async ({
+    page,
+    context,
+  }, info) => {
+    test.skip(info.project.name !== 'celular', 'arrastre táctil');
+    await page.goto('/visualizador/?modelo=amani');
+    await listo(page);
+    await page.locator('.vz-lienzo').scrollIntoViewIfNeeded();
+    const caja = (await page.locator('.vz-lienzo').boundingBox())!;
+    const antes = await page.evaluate(() => window.scrollY);
+    const cdp = await context.newCDPSession(page);
+    const x = caja.x + caja.width / 2;
+    const y = caja.y + caja.height / 2;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 12; i++)
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x: x + i * 8, y: y + i * 6 }],
+      });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(page.locator('[data-vz-escena]')).toHaveClass(/vz-girado/);
+    expect(await page.evaluate(() => window.scrollY)).toBe(antes);
+  });
+
+  test('la dirección guarda la combinación y un enlace compartido la abre igual', async ({ page }) => {
+    const errores = vigilarErrores(page);
+    await page.goto(
+      '/visualizador/?modelo=fresno&color=gris&espacio=cocina&colocacion=1/2&junta=oscura&noche=1',
+    );
+    await listo(page);
+    await expect(page.locator('[data-vz-nombre]')).toHaveText('Castel Fresno Gris');
+    await expect(page.locator('input[name="vz-espacio"][value="cocina"]')).toBeChecked();
+    await expect(page.locator('[data-vz-luz]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-vz-datos]')).toContainText('trabada a 1/2');
+    await expect(page.locator('[data-vz-datos]')).toContainText('junta oscura');
+    // Al cambiar algo, la dirección se actualiza.
+    await page.locator('label:has(input[name="vz-espacio"][value="bano"])').click();
+    await expect(page).toHaveURL(/espacio=bano/);
+    expect(errores).toEqual([]);
+  });
+
+  test('recorrido, pantalla completa y foto', async ({ page }, info) => {
+    const errores = vigilarErrores(page);
+    await page.goto('/visualizador/?modelo=tivoli');
+    await listo(page);
+    const recorrido = page.locator('[data-vz-recorrido]');
+    await recorrido.click();
+    await expect(recorrido).toHaveAttribute('aria-pressed', 'true');
+    // Tomar el control de la vista detiene el recorrido.
+    await page.locator('.vz-lienzo').focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(recorrido).toHaveAttribute('aria-pressed', 'false');
+
+    await page.locator('[data-vz-pantalla]').click();
+    await expect(page.locator('[data-vz]')).toHaveClass(/vz-inmersivo/);
+    await page.locator('[data-vz-pantalla]').click();
+    await expect(page.locator('[data-vz]')).not.toHaveClass(/vz-inmersivo/);
+
+    if (info.project.name === 'computadora') {
+      const descarga = page.waitForEvent('download');
+      await page.locator('[data-vz-foto]').click();
+      expect((await descarga).suggestedFilename()).toBe('baldosarq-tivoli-sala.jpg');
+    }
+    expect(errores).toEqual([]);
   });
 });
 
