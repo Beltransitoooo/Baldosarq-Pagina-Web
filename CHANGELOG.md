@@ -2,6 +2,7 @@
 
 ## [Sin publicar]
 ### Corregido
+- La prueba de la transición de fotos ya no falla al azar: mide la transición en la página de salida.
 - Textos revisados contra el sitio oficial: se quitan las «tinas» (el sitio oficial no las ofrece) y «cotización con o sin instalación» pasa a «la cotización y, si quieres, la instalación».
 ### Quitado
 - «Pruébalo en tu cuarto» (el piso sobre una foto propia). El visualizador 3D queda como la única herramienta para ver el piso.
