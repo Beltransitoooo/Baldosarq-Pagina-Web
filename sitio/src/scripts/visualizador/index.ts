@@ -209,7 +209,9 @@ function iniciar(raiz: HTMLElement, modelos: ModeloVisualizador[], visor: Visor,
       );
       if (!textura || !vigente()) return;
       // Al cambiar de cuarto el piso aparece completo; al cambiar de piso, se extiende.
-      visor.ponerPiso(textura, acabado(), { revelar: revelar && !espacio });
+      await visor.ponerPiso(textura, acabado(), { revelar: revelar && !espacio });
+      await visor.listo();
+      if (!vigente()) return;
     } catch {
       if (!vigente()) return;
       textoCargando.textContent = 'No se pudieron cargar las piezas de este modelo.';

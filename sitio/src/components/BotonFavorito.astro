@@ -46,8 +46,8 @@ const { id, nombre, variante = 'flotante' } = Astro.props;
   .favorito :global(.icono) {
     fill: transparent;
     transition:
-      fill 0.2s ease,
-      color 0.2s ease;
+      fill 0.2s var(--curva-salida),
+      color 0.2s var(--curva-salida);
   }
 
   .favorito[aria-pressed='true'] {

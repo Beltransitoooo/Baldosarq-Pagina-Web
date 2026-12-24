@@ -73,6 +73,10 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
   renderer.setPixelRatio(proporcion);
   renderer.toneMapping = THREE.NeutralToneMapping; // respeta el color real de las piezas
   renderer.toneMappingExposure = 1;
+  // Revisar errores de shaders obliga a esperar a que la tarjeta gráfica termine de compilar
+  // (getProgramInfoLog) y anula la compilación en paralelo: congelaba la pantalla al cambiar de
+  // cuarto o al llegar la noche. Solo se revisan mientras se desarrolla.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -301,6 +305,74 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
   /** 0 = día, 1 = noche (con valores intermedios durante el cambio). */
   let noche = 0;
   let lucesDeNoche: boolean | null = null;
+  /**
+   * Programas (shaders) del cuarto. Encender o apagar luces cambia los programas de todos los
+   * materiales; compilarlos en el momento congela la pantalla (segundos en un celular).
+   * Al armar el cuarto se compilan los de día y los de noche en segundo plano, con la
+   * compilación en paralelo del navegador, y no se dibuja hasta tener los del estado actual.
+   */
+  let esperandoProgramas = false;
+  let programasListos: Promise<void> = Promise.resolve();
+  let turnoEspacio = 0;
+  /** Deja respirar al navegador entre un paso y otro (un cuadro, o un rato libre). */
+  const ceder = (libre = false) =>
+    new Promise<void>((ok) => {
+      if (libre && 'requestIdleCallback' in window) requestIdleCallback(() => ok(), { timeout: 600 });
+      else setTimeout(ok, 0);
+    });
+
+  /**
+   * Compila un pase: la vista en pantalla o el reflejo del piso. El reflejo se dibuja en una
+   * textura intermedia y three.js usa para eso programas distintos (sin mapeo de tonos).
+   */
+  function compilarPase(pase: 'vista' | 'reflejo') {
+    if (pase === 'vista') return renderer.compileAsync(escena, camara);
+    const destino = renderer.getRenderTarget();
+    renderer.setRenderTarget(reflejo);
+    const listo = renderer.compileAsync(escena, camaraReflejo);
+    renderer.setRenderTarget(destino);
+    return listo;
+  }
+
+  /**
+   * Prepara los programas del cuarto por pasos cortos para no congelar la pantalla: primero los
+   * del estado de luz actual (vista y reflejo) y, ya mostrado el cuarto, los del otro estado
+   * cuando el navegador está desocupado.
+   */
+  async function precompilar(e: Espacio) {
+    const mio = ++turnoEspacio;
+    const vigente = () => mio === turnoEspacio && espacio === e;
+    esperandoProgramas = true;
+    let avisar = () => {};
+    programasListos = new Promise<void>((ok) => (avisar = ok));
+    const soltar = () => {
+      if (mio === turnoEspacio) {
+        esperandoProgramas = false;
+        pedir();
+      }
+      avisar();
+    };
+    try {
+      const vista = compilarPase('vista');
+      await ceder();
+      if (!vigente()) return soltar();
+      await Promise.all([vista, compilarPase('reflejo')]);
+    } catch {
+      // Si algo falla aquí, se compila al dibujar, como antes.
+    }
+    soltar();
+    if (!vigente()) return;
+    // El otro estado de luz (noche si es de día, y al revés), para que el cambio no se trabe.
+    for (const pase of ['vista', 'reflejo'] as const) {
+      await ceder(true);
+      if (!vigente()) return;
+      const encendidas = lucesDeNoche ?? noche >= 0.5;
+      e.alternar(!encendidas);
+      const listo = compilarPase(pase);
+      e.alternar(encendidas);
+      void listo.catch(() => {});
+    }
+  }
   const transiciones = new Set<Transicion>();
 
   function liberar(o: THREE.Object3D) {
@@ -342,9 +414,8 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
   /** Mezcla la luz entre día (0) y noche (1). Las lámparas se encienden a la mitad del cambio. */
   function aplicarLuz(f: number) {
     const mezcla = THREE.MathUtils.lerp;
-    const solVisible = f < 0.98;
-    if (sol.visible !== solVisible) renderer.shadowMap.needsUpdate = true;
-    sol.visible = solVisible;
+    // El sol nunca se oculta, solo baja a cero: ocultarlo cambia el número de luces y obliga
+    // a recompilar todos los materiales (se congelaba la pantalla al llegar la noche).
     sol.intensity = 13 * (1 - f) ** 1.5;
     luzVentana.intensity = mezcla(9, 0.25, f);
     luzVentana.color.lerpColors(COLOR_VENTANA.dia, COLOR_VENTANA.noche, f);
@@ -423,13 +494,13 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
       activo = true;
     }
 
-    if (activo || sucio) {
+    if ((activo || sucio) && !esperandoProgramas) {
       const inicio = performance.now();
       dibujar();
       sucio = false;
       medirRendimiento(performance.now() - inicio, activo);
     }
-    if (activo) requestAnimationFrame(paso);
+    if (activo && !esperandoProgramas) requestAnimationFrame(paso);
     else corriendo = false;
   }
 
@@ -716,6 +787,32 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
   }
 
   let transicionPiso: Transicion | null = null;
+  let turnoPiso = 0;
+
+  /**
+   * Textura a partir del lienzo del piso. Se pasa antes a ImageBitmap (fuera del cuadro de
+   * dibujo) y se sube a la tarjeta gráfica en ese momento: subir el lienzo directo copiaba
+   * 4096 × 4096 px en pleno dibujo y trababa medio segundo.
+   */
+  async function aTextura(lienzo: HTMLCanvasElement, srgb: boolean) {
+    let fuente: HTMLCanvasElement | ImageBitmap = lienzo;
+    try {
+      fuente = await createImageBitmap(lienzo, { imageOrientation: 'flipY' });
+    } catch {
+      fuente = lienzo;
+    }
+    const textura = new THREE.Texture(fuente as unknown as HTMLImageElement);
+    // ImageBitmap ignora el volteo de WebGL: ya viene volteada.
+    textura.flipY = !(fuente instanceof ImageBitmap);
+    if (srgb) textura.colorSpace = THREE.SRGBColorSpace;
+    textura.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    textura.needsUpdate = true;
+    if (fuente instanceof ImageBitmap) {
+      const bitmap = fuente;
+      textura.addEventListener('dispose', () => bitmap.close());
+    }
+    return textura;
+  }
 
   /** Libera una textura si ya no la usa ningún material del piso. */
   function soltarTextura(t: THREE.Texture | null | undefined) {
@@ -775,11 +872,21 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
       lucesDeNoche = null;
       aplicarLuz(noche);
       renderer.shadowMap.needsUpdate = true;
+      void precompilar(espacio);
       pedir();
       return { ancho: espacio.ancho * 100, fondo: espacio.fondo * 100 };
     },
     /** Pone la textura del piso (lado actual) y su acabado. */
-    ponerPiso(t: TexturaPiso, acabado: Acabado, { revelar = true } = {}) {
+    async ponerPiso(t: TexturaPiso, acabado: Acabado, { revelar = true } = {}) {
+      const mio = ++turnoPiso;
+      const [color, mascara] = await Promise.all([aTextura(t.color, true), aTextura(t.mascara, false)]);
+      if (mio !== turnoPiso) {
+        color.dispose();
+        mascara.dispose();
+        return;
+      }
+      renderer.initTexture(color);
+      renderer.initTexture(mascara);
       // Si había otra transición a medias, se termina de golpe antes de empezar la nueva.
       if (transicionPiso) {
         transiciones.delete(transicionPiso);
@@ -787,12 +894,6 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
       }
       const anterior = pisoActual.material.map;
       const anteriorMascara = pisoActual.mascara.value;
-      const maxAniso = renderer.capabilities.getMaxAnisotropy();
-      const color = new THREE.CanvasTexture(t.color);
-      color.colorSpace = THREE.SRGBColorSpace;
-      color.anisotropy = maxAniso;
-      const mascara = new THREE.CanvasTexture(t.mascara);
-      mascara.anisotropy = maxAniso;
       const m = pisoActual.material;
       m.map = color;
       m.bumpMap = mascara;
@@ -946,6 +1047,10 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
       return copia;
     },
     /** Lado máximo de la textura del piso según el equipo. */
+    /** Se cumple cuando los programas del cuarto actual están listos y ya se puede dibujar. */
+    listo() {
+      return programasListos;
+    },
     ladoTextura() {
       const max = renderer.capabilities.maxTextureSize;
       return Math.min(max, tactil ? 2048 : 4096);

@@ -1,6 +1,13 @@
 # Changelog
 
 ## [Sin publicar]
+### Cambiado
+- El visualizador ya no se traba al cambiar de día a noche: prepara de antemano las luces de día y de noche de cada cuarto.
+- Cambiar de cuarto y de piso en el visualizador es más fluido (sin pausas largas en celular).
+- Desplazamiento suave con rueda o trackpad en computadora: la página se desliza y se posa despacio. En celular sigue el desplazamiento del sistema.
+- Movimiento unificado en todo el sitio: una misma curva suave en botones, tarjetas, menús y paneles; entradas al hacer scroll más largas y escalonadas; transición entre páginas más pausada.
+### Corregido
+- Con la galería de fotos abierta, la página de atrás ya no se desplaza.
 ### Corregido
 - La prueba de la transición de fotos ya no falla al azar: mide la transición en la página de salida.
 - Textos revisados contra el sitio oficial: se quitan las «tinas» (el sitio oficial no las ofrece) y «cotización con o sin instalación» pasa a «la cotización y, si quieres, la instalación».
