@@ -125,27 +125,35 @@ test.describe('transición entre páginas', () => {
     // `astro preview` envía "Cache-Control: no-cache" y con eso Chrome omite la transición
     // entre documentos; se prueba contra el sitio publicado (URL_SITIO).
     test.skip(!process.env.URL_SITIO, 'Solo contra el sitio publicado');
+    // Se mide en la página de salida (pageswap). En la de llegada, `pagereveal` puede
+    // dispararse antes de que la prueba alcance a escucharlo y la medición fallaba al azar.
+    // La escucha se registra en `load`, después del script del sitio, para leer la marca
+    // que el sitio pone en la tarjeta en ese mismo evento.
     await page.addInitScript(() => {
-      window.addEventListener('pagereveal', (e) => {
-        const vt = (e as Event & { viewTransition: ViewTransition | null }).viewTransition;
-        (window as unknown as { grupos: Promise<string[]> | null }).grupos = vt
-          ? vt.ready.then(() => [
-              ...new Set(
-                document
-                  .getAnimations()
-                  .map((a) => (a.effect as KeyframeEffect | null)?.pseudoElement ?? '')
-                  .filter((p) => p.startsWith('::view-transition-group')),
-              ),
-            ])
-          : null;
+      window.addEventListener('load', () => {
+        window.addEventListener('pageswap', (e) => {
+          const vt = (e as Event & { viewTransition: unknown }).viewTransition;
+          const nombres = [...document.querySelectorAll('*')]
+            .map((el) => getComputedStyle(el).getPropertyValue('view-transition-name'))
+            .filter((n) => n && n !== 'none');
+          sessionStorage.setItem('salida', JSON.stringify({ transicion: !!vt, nombres }));
+        });
       });
     });
     await page.goto('/pisos-y-azulejos/');
     await page.locator('.tarjeta-prod[data-id="tivoli"] a').click();
     await page.waitForURL('**/tivoli/');
-    const grupos = await page.evaluate(
-      () => (window as unknown as { grupos: Promise<string[]> | null }).grupos,
+    const salida = await page.evaluate(() => JSON.parse(sessionStorage.getItem('salida') ?? 'null'));
+    // Hubo transición y, en el listado, solo la tarjeta de Tivoli llevaba nombre
+    // (además de `root`, la página completa, que hace el fundido).
+    expect(salida.transicion).toBe(true);
+    expect(salida.nombres.sort()).toEqual(['piso-tivoli', 'root']);
+    // En la ficha, solo la foto principal lo lleva: es la que recibe a la tarjeta.
+    const llegada = await page.evaluate(() =>
+      [...document.querySelectorAll('*')]
+        .map((el) => getComputedStyle(el).getPropertyValue('view-transition-name'))
+        .filter((n) => n && n !== 'none'),
     );
-    expect(grupos?.sort()).toEqual(['::view-transition-group(piso-tivoli)', '::view-transition-group(root)']);
+    expect(llegada.sort()).toEqual(['piso-tivoli', 'root']);
   });
 });
