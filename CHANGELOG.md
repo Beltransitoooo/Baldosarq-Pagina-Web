@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Sin publicar]
+### Corregido
+- En el visualizador, si se toca «noche» antes de que sus luces estén preparadas, el cambio espera un momento y arranca la transición en lugar de congelar la imagen.
 ### Cambiado
 - El visualizador ya no se traba al cambiar de día a noche: prepara de antemano las luces de día y de noche de cada cuarto.
 - Cambiar de cuarto y de piso en el visualizador es más fluido (sin pausas largas en celular).

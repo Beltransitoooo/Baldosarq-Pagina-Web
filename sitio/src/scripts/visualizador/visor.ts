@@ -314,6 +314,9 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
   let esperandoProgramas = false;
   let programasListos: Promise<void> = Promise.resolve();
   let turnoEspacio = 0;
+  /** Programas listos por estado de luz: lámparas apagadas (día) o encendidas (noche). */
+  const estadosListos = new Map<boolean, Promise<void>>();
+  let turnoNoche = 0;
   /** Deja respirar al navegador entre un paso y otro (un cuadro, o un rato libre). */
   const ceder = (libre = false) =>
     new Promise<void>((ok) => {
@@ -345,6 +348,13 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
     esperandoProgramas = true;
     let avisar = () => {};
     programasListos = new Promise<void>((ok) => (avisar = ok));
+    // Estado de luz actual (lámparas encendidas o no) y el otro, que se prepara después.
+    const actual = lucesDeNoche ?? noche >= 0.5;
+    const otro = !actual;
+    let otroListo = () => {};
+    estadosListos.clear();
+    estadosListos.set(actual, programasListos);
+    estadosListos.set(otro, new Promise<void>((ok) => (otroListo = ok)));
     const soltar = () => {
       if (mio === turnoEspacio) {
         esperandoProgramas = false;
@@ -361,19 +371,44 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
       // Si algo falla aquí, se compila al dibujar, como antes.
     }
     soltar();
-    if (!vigente()) return;
+    if (!vigente()) return otroListo();
     // El otro estado de luz (noche si es de día, y al revés), para que el cambio no se trabe.
+    const pases: Promise<unknown>[] = [];
     for (const pase of ['vista', 'reflejo'] as const) {
       await ceder(true);
-      if (!vigente()) return;
-      const encendidas = lucesDeNoche ?? noche >= 0.5;
-      e.alternar(!encendidas);
-      const listo = compilarPase(pase);
-      e.alternar(encendidas);
-      void listo.catch(() => {});
+      if (!vigente()) return otroListo();
+      const ahora = lucesDeNoche ?? noche >= 0.5;
+      e.alternar(otro);
+      pases.push(compilarPase(pase));
+      e.alternar(ahora);
     }
+    await Promise.allSettled(pases);
+    otroListo();
   }
   const transiciones = new Set<Transicion>();
+
+  /** Cambia entre día y noche de forma gradual. */
+  function cambiarLuz(valor: boolean) {
+    const desde = noche;
+    const hasta = valor ? 1 : 0;
+    for (const tr of transiciones) if (tr.luz) transiciones.delete(tr);
+    if (reducir) {
+      noche = hasta;
+      aplicarLuz(noche);
+      pedir();
+      return;
+    }
+    transiciones.add({
+      luz: true,
+      t: 0,
+      duracion: DURACION_LUZ,
+      aplicar: (s) => {
+        noche = desde + (hasta - desde) * s;
+        aplicarLuz(noche);
+      },
+    });
+    pedir();
+  }
 
   function liberar(o: THREE.Object3D) {
     o.traverse((h) => {
@@ -975,25 +1010,14 @@ export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}
     },
     /** Cambia entre día y noche de forma gradual. */
     ponerNoche(valor: boolean) {
-      const desde = noche;
-      const hasta = valor ? 1 : 0;
-      for (const tr of transiciones) if (tr.luz) transiciones.delete(tr);
-      if (reducir) {
-        noche = hasta;
-        aplicarLuz(noche);
-        pedir();
-        return;
-      }
-      transiciones.add({
-        luz: true,
-        t: 0,
-        duracion: DURACION_LUZ,
-        aplicar: (s) => {
-          noche = desde + (hasta - desde) * s;
-          aplicarLuz(noche);
-        },
+      const pedido = ++turnoNoche;
+      // Si la noche (o el día) todavía se está preparando, el cambio espera a que esté lista
+      // en lugar de congelar la imagen; a lo más 3 s, por si algo falla.
+      const listo = estadosListos.get(valor) ?? Promise.resolve();
+      const limite = new Promise<void>((ok) => setTimeout(ok, 3000));
+      void Promise.race([listo, limite]).then(() => {
+        if (pedido === turnoNoche) cambiarLuz(valor);
       });
-      pedir();
     },
     /** Recorrido automático: la vista gira sola despacio. Devuelve si quedó activo. */
     ponerRecorrido(activo: boolean) {
