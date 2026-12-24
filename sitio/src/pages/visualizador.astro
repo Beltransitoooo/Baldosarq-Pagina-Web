@@ -3,10 +3,12 @@
  * Visualizador de pisos: un espacio 3D que se recorre en 360°, con el piso armado pieza por
  * pieza a escala real con las caras de cada modelo. Aquí va la estructura y los datos; la
  * lógica está en src/scripts/visualizador/.
+ *
+ * Diseño «estudio»: la escena es la protagonista, con sus controles encima, y a un lado (en
+ * celular, abajo) un panel con tres pestañas: Piso, Ajustes y Medidas.
  */
 import Base from '../layouts/Base.astro';
 import BloqueAsesoria from '../components/BloqueAsesoria.astro';
-import Icono from '../components/iconos/Icono.astro';
 import Migas from '../components/Migas.astro';
 import { obtenerProductos } from '../lib/datos';
 import { modelosVisualizador, tarjetasModelos } from '../lib/visualizador';
@@ -48,204 +50,372 @@ const ajustes = [
     ],
   },
 ];
+
+const espacios = [
+  ['sala', 'Sala'],
+  ['cocina', 'Cocina'],
+  ['bano', 'Baño'],
+];
+
+/** Íconos de línea (24 × 24) de los controles de la escena. */
+const ICONO = {
+  luna: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  comparar: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 3v18"/>',
+  recorrido: '<path d="M20.5 13A8.5 8.5 0 1 1 18 6.3"/><path d="M20.5 3.5v4.5H16"/>',
+  giroscopio:
+    '<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 17.5h2M4.5 9a6 6 0 0 0 0 6M19.5 9a6 6 0 0 1 0 6"/>',
+  foto: '<path d="M4 8h3.2L9 5.5h6L16.8 8H20v11H4Z"/><circle cx="12" cy="13.2" r="3.4"/>',
+  expandir: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  contraer: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+  compartir:
+    '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',
+  izquierda: '<path d="m14.5 6-6 6 6 6"/>',
+  derecha: '<path d="m9.5 6 6 6-6 6"/>',
+};
 ---
 
 <Base
   titulo="Visualizador de pisos"
-  descripcion={`Prueba los ${productos.length} modelos de piso de Baldosarq en una sala, cocina o baño, a escala real.`}
+  descripcion={`Prueba los ${productos.length} modelos de piso de Baldosarq en una sala, cocina o baño en 3D, a escala real y con vista 360°.`}
+  ctaFijo={false}
 >
   <Migas pasos={[{ texto: 'Visualizador' }]} />
 
-  <section class="seccion seccion--crema vz-pagina">
+  <section class="vz-pagina" aria-labelledby="vz-titulo">
     <div class="contenedor">
-      <header class="seccion__encabezado">
-        <p class="antetitulo">Pruébalo</p>
-        <h1 class="titulo-pagina">Visualiza tu piso</h1>
-        <p>
-          Entra a una sala, una cocina o un baño en 3D y gira la vista 360°. El piso se arma pieza por pieza,
-          a escala real, con las fotos de cada modelo; la luz del día, las sombras y los reflejos cambian
-          según el acabado. En tienda te hacemos el render con las medidas de tu espacio.
+      <header class="vz-intro">
+        <p class="vz-intro__ante">Visualizador 3D · 360°</p>
+        <h1 class="vz-intro__titulo" id="vz-titulo">
+          Pisa tu piso antes de comprarlo
+        </h1>
+        <p class="vz-intro__texto">
+          Entra a una sala, una cocina o un baño y mira alrededor. Cada piso se arma pieza por pieza, a escala
+          real, con la luz del día, las sombras y los reflejos de su acabado.
         </p>
-        <a class="enlace-flecha" href="/pruebalo-en-tu-cuarto/">
-          ¿Prefieres verlo en tu propio cuarto? Pruébalo con una foto <Icono nombre="flecha" />
-        </a>
       </header>
 
-      <div class="vz">
-        <div class="vz__principal">
-          <div class="vz__barra">
-            <fieldset class="vz-ajuste vz-ajuste--barra" data-vz-grupo="vz-espacio">
-              <legend class="visualmente-oculto">Espacio</legend>
-              <div class="segmento">
-                <label class="segmento__opcion">
-                  <input type="radio" name="vz-espacio" value="sala" checked />
-                  <span>Sala</span>
-                </label>
-                <label class="segmento__opcion">
-                  <input type="radio" name="vz-espacio" value="cocina" />
-                  <span>Cocina</span>
-                </label>
-                <label class="segmento__opcion">
-                  <input type="radio" name="vz-espacio" value="bano" />
-                  <span>Baño</span>
-                </label>
-              </div>
-            </fieldset>
-            <div class="vz__herramientas">
-              <button type="button" class="vz-boton" data-vz-luz aria-pressed="false">
-                Noche
-              </button>
-              <button type="button" class="vz-boton" data-vz-comparar aria-pressed="false">
-                Comparar
-              </button>
-              <button
-                type="button"
-                class="vz-boton vz-boton--icono"
-                data-vz-pantalla
-                aria-label="Pantalla completa"
-              >
-                ⤢
-              </button>
-            </div>
-          </div>
-
+      <div class="vz" data-vz>
+        <div class="vz-escenario">
           <div class="vz-escena" data-vz-escena>
-            <p class="vz-escena__cargando" data-vz-cargando>
-              Preparando el espacio 3D…
-            </p>
-            <noscript>
-              <p class="vz-escena__cargando">El visualizador necesita JavaScript.</p>
-            </noscript>
-          </div>
-          <p class="vz__ayuda" data-vz-ayuda hidden>
-            Comparando: el lado izquierdo es el piso que fijaste; elige otro modelo u opción para el lado
-            derecho y arrastra el divisor.
-          </p>
-
-          <div class="vz__resumen">
-            <div>
-              <p class="vz__modelo" data-vz-nombre aria-live="polite"></p>
-              <p class="vz__datos" data-vz-datos></p>
+            <div class="vz-escena__cargando" data-vz-cargando>
+              <span class="vz-cargador" aria-hidden="true"></span>
+              <span data-vz-cargando-texto>Preparando el espacio 3D…</span>
+              <noscript>El visualizador necesita JavaScript.</noscript>
             </div>
-            <div class="vz__acciones">
-              <a class="boton boton--rojo" data-vz-cotizar href="/cotizar/">
-                Cotizar con estas opciones
-              </a>
-              <a class="boton boton--claro" data-vz-ficha href="/pisos-y-azulejos/">
-                Ver ficha
-              </a>
-            </div>
-          </div>
 
-          <div class="vz__ajustes">
-            <fieldset class="vz-ajuste" data-vz-grupo="vz-variante" hidden>
-              <legend>Color</legend>
-              <div class="segmento" data-vz-variantes></div>
-            </fieldset>
-            <fieldset class="vz-ajuste" data-vz-grupo="vz-acabado" hidden>
-              <legend>Acabado</legend>
-              <div class="segmento" data-vz-acabados></div>
-            </fieldset>
-            {ajustes.map((grupo) => (
-              <fieldset
-                class="vz-ajuste"
-                data-vz-grupo={grupo.nombre}
-                data-solo-rectangular={grupo.soloRectangular}
-              >
-                <legend>{grupo.titulo}</legend>
-                <div class="segmento">
-                  {grupo.opciones.map(([valor, texto], i) => (
-                    <label class="segmento__opcion">
-                      <input type="radio" name={grupo.nombre} value={valor} checked={i === 0} />
-                      <span>{texto}</span>
-                    </label>
-                  ))}
-                </div>
+            <div class="vz-capa vz-capa--arriba">
+              <fieldset class="vz-espacios" data-vz-grupo="vz-espacio">
+                <legend class="visualmente-oculto">Espacio</legend>
+                {espacios.map(([valor, texto], i) => (
+                  <label class="vz-espacios__opcion">
+                    <input type="radio" name="vz-espacio" value={valor} checked={i === 0} />
+                    <span>{texto}</span>
+                  </label>
+                ))}
               </fieldset>
-            ))}
-          </div>
-
-          <form class="vz-calc" data-vz-calc>
-            <h2 class="vz-calc__titulo">¿Cuántas piezas necesitas?</h2>
-            <div class="vz-calc__campos">
-              <label class="campo">
-                <span>Largo (m)</span>
-                <input type="number" name="largo" min="0" step="0.01" inputmode="decimal" placeholder="5" />
-              </label>
-              <label class="campo">
-                <span>Ancho (m)</span>
-                <input type="number" name="ancho" min="0" step="0.01" inputmode="decimal" placeholder="4" />
-              </label>
+              <div class="vz-herramientas" role="toolbar" aria-label="Herramientas de la vista">
+                <button
+                  type="button"
+                  class="vz-icono"
+                  data-vz-luz
+                  aria-pressed="false"
+                  aria-label="Ver de noche"
+                  data-tip="Día / noche"
+                >
+                  <svg class="vz-icono__a" viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.luna} />
+                  <svg class="vz-icono__b" viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.sol} />
+                </button>
+                <button
+                  type="button"
+                  class="vz-icono"
+                  data-vz-comparar
+                  aria-pressed="false"
+                  aria-label="Comparar dos pisos"
+                  data-tip="Comparar"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.comparar} />
+                </button>
+                <button
+                  type="button"
+                  class="vz-icono"
+                  data-vz-recorrido
+                  aria-pressed="false"
+                  aria-label="Recorrido automático"
+                  data-tip="Recorrido"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.recorrido} />
+                </button>
+                <button
+                  type="button"
+                  class="vz-icono"
+                  data-vz-giroscopio
+                  aria-pressed="false"
+                  aria-label="Mirar moviendo el teléfono"
+                  data-tip="Mover el teléfono"
+                  hidden
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.giroscopio} />
+                </button>
+                <button
+                  type="button"
+                  class="vz-icono"
+                  data-vz-foto
+                  aria-label="Guardar una foto de la vista"
+                  data-tip="Guardar foto"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.foto} />
+                </button>
+                <button
+                  type="button"
+                  class="vz-icono"
+                  data-vz-pantalla
+                  aria-pressed="false"
+                  aria-label="Pantalla completa"
+                  data-tip="Pantalla completa"
+                >
+                  <svg class="vz-icono__a" viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.expandir} />
+                  <svg class="vz-icono__b" viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.contraer} />
+                </button>
+              </div>
             </div>
-            <p class="vz-calc__resultado" data-vz-resultado aria-live="polite">
-              Escribe las medidas de tu espacio.
+
+            <p class="vz-escena__pista" aria-hidden="true">
+              <span class="vz-escena__mano"></span> Arrastra para mirar alrededor
             </p>
-          </form>
+
+            <div class="vz-capa vz-capa--abajo">
+              <div class="vz-giro" role="group" aria-label="Girar la vista">
+                <button
+                  type="button"
+                  class="vz-giro__boton"
+                  data-vz-girar="1"
+                  aria-label="Girar a la izquierda"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.izquierda} />
+                </button>
+                <button
+                  type="button"
+                  class="vz-giro__boton vz-giro__boton--centro"
+                  data-vz-reiniciar
+                  aria-label="Volver a la vista inicial"
+                >
+                  <span class="vz-brujula" data-vz-brujula aria-hidden="true"></span>360°
+                </button>
+                <button
+                  type="button"
+                  class="vz-giro__boton"
+                  data-vz-girar="-1"
+                  aria-label="Girar a la derecha"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.derecha} />
+                </button>
+              </div>
+              <p class="vz-escena__etiqueta" data-vz-etiqueta aria-hidden="true"></p>
+            </div>
+
+            <p class="vz-escena__aviso">
+              Simulación ilustrativa · piezas tomadas de baldosarq.com (imágenes externas, propiedad de su
+              titular)
+            </p>
+            <p class="vz-aviso-flotante" data-vz-mensaje role="status" aria-live="polite"></p>
+          </div>
         </div>
 
-        <aside class="vz__catalogo vz-catalogo" aria-labelledby="vz-catalogo-titulo">
-          <div class="vz-catalogo__cabeza">
-            <h2 class="vz-catalogo__titulo" id="vz-catalogo-titulo">
-              Elige tu piso
-            </h2>
-            <p class="vz-catalogo__cuenta" data-vz-cuenta aria-live="polite">
-              {tarjetas.length} modelos
+        <div class="vz-panel">
+          <div class="vz-panel__cabeza">
+            <p class="vz-panel__ante">Estás viendo</p>
+            <p class="vz__modelo" data-vz-nombre aria-live="polite"></p>
+            <p class="vz__datos" data-vz-datos></p>
+            <p class="vz__ayuda" data-vz-ayuda hidden>
+              Comparando: la izquierda es el piso que fijaste. Elige otro para la derecha y arrastra el
+              divisor.
             </p>
           </div>
-          <ul class="vz-filtros" aria-label="Filtrar por apariencia">
-            <li>
-              <button type="button" class="vz-filtro activo" data-filtro-viz="" aria-pressed="true">
-                Todos
-              </button>
-            </li>
-            {apariencias.map((a) => (
-              <li>
-                <button type="button" class="vz-filtro" data-filtro-viz={a} aria-pressed="false">
-                  {a}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div class="vz-modelos" data-vz-modelos role="radiogroup" aria-labelledby="vz-catalogo-titulo">
-            {tarjetas.map((t, i) => (
-              <label class="vz-modelo" data-apariencia={t.apariencia}>
-                <input type="radio" name="piso" value={t.slug} checked={i === 0} />
-                <span class="vz-modelo__muestra">
-                  <img
-                    srcset={t.muestra}
-                    sizes="(min-width: 1060px) 56px, 112px"
-                    width="112"
-                    height="112"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span class="vz-modelo__texto">
-                  <span class="vz-modelo__nombre">{t.nombre}</span>
-                  <span class="vz-modelo__datos">{t.formato}</span>
-                  {t.colores.length > 0 && (
-                    <span class="vz-modelo__colores">
-                      {t.colores.map((c, n) => (
-                        <img
-                          class:list={['vz-modelo__color', { activo: n === 0 }]}
-                          src={c.url}
-                          width="20"
-                          height="20"
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          title={c.nombre}
-                        />
-                      ))}
-                      <span class="visualmente-oculto">{t.colores.length} colores</span>
-                    </span>
-                  )}
-                </span>
-              </label>
-            ))}
+
+          <div class="vz-pestanas" role="tablist" aria-label="Opciones del visualizador">
+            <button
+              type="button"
+              role="tab"
+              id="vz-tab-piso"
+              aria-controls="vz-pane-piso"
+              aria-selected="true"
+            >
+              Piso{' '}
+              <span class="vz-pestanas__cuenta" data-vz-cuenta>
+                {tarjetas.length} modelos
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="vz-tab-ajustes"
+              aria-controls="vz-pane-ajustes"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Ajustes
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="vz-tab-medidas"
+              aria-controls="vz-pane-medidas"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Medidas
+            </button>
           </div>
-        </aside>
+
+          <div class="vz-panel__cuerpo">
+            <div class="vz-pane vz-catalogo" id="vz-pane-piso" role="tabpanel" aria-labelledby="vz-tab-piso">
+              <ul class="vz-filtros" aria-label="Filtrar por apariencia">
+                <li>
+                  <button type="button" class="vz-filtro activo" data-filtro-viz="" aria-pressed="true">
+                    Todos
+                  </button>
+                </li>
+                {apariencias.map((a) => (
+                  <li>
+                    <button type="button" class="vz-filtro" data-filtro-viz={a} aria-pressed="false">
+                      {a}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <div class="vz-modelos" data-vz-modelos role="radiogroup" aria-label="Modelo de piso">
+                {tarjetas.map((t, i) => (
+                  <label class="vz-modelo" data-apariencia={t.apariencia}>
+                    <input type="radio" name="piso" value={t.slug} checked={i === 0} />
+                    <span class="vz-modelo__muestra">
+                      <img
+                        srcset={t.muestra}
+                        sizes="(min-width: 1060px) 64px, 92px"
+                        width="112"
+                        height="112"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <span class="vz-modelo__texto">
+                      <span class="vz-modelo__nombre">{t.nombre}</span>
+                      <span class="vz-modelo__datos">{t.formato}</span>
+                      {t.colores.length > 0 && (
+                        <span class="vz-modelo__colores">
+                          {t.colores.map((c, n) => (
+                            <img
+                              class:list={['vz-modelo__color', { activo: n === 0 }]}
+                              src={c.url}
+                              width="20"
+                              height="20"
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              title={c.nombre}
+                            />
+                          ))}
+                          <span class="visualmente-oculto">{t.colores.length} colores</span>
+                        </span>
+                      )}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div
+              class="vz-pane vz-ajustes"
+              id="vz-pane-ajustes"
+              role="tabpanel"
+              aria-labelledby="vz-tab-ajustes"
+              hidden
+            >
+              <fieldset class="vz-ajuste" data-vz-grupo="vz-variante" hidden>
+                <legend>Color</legend>
+                <div class="segmento" data-vz-variantes></div>
+              </fieldset>
+              <fieldset class="vz-ajuste" data-vz-grupo="vz-acabado" hidden>
+                <legend>Acabado</legend>
+                <div class="segmento" data-vz-acabados></div>
+              </fieldset>
+              {ajustes.map((grupo) => (
+                <fieldset
+                  class="vz-ajuste"
+                  data-vz-grupo={grupo.nombre}
+                  data-solo-rectangular={grupo.soloRectangular}
+                >
+                  <legend>{grupo.titulo}</legend>
+                  <div class="segmento">
+                    {grupo.opciones.map(([valor, texto], i) => (
+                      <label class="segmento__opcion">
+                        <input type="radio" name={grupo.nombre} value={valor} checked={i === 0} />
+                        <span>{texto}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+
+            <div
+              class="vz-pane vz-medidas"
+              id="vz-pane-medidas"
+              role="tabpanel"
+              aria-labelledby="vz-tab-medidas"
+              hidden
+            >
+              <form class="vz-calc" data-vz-calc>
+                <p class="vz-calc__titulo">¿Cuántas piezas necesitas?</p>
+                <div class="vz-calc__campos">
+                  <label class="vz-campo">
+                    <span>Largo (m)</span>
+                    <input
+                      type="number"
+                      name="largo"
+                      min="0"
+                      step="0.01"
+                      inputmode="decimal"
+                      placeholder="5"
+                    />
+                  </label>
+                  <label class="vz-campo">
+                    <span>Ancho (m)</span>
+                    <input
+                      type="number"
+                      name="ancho"
+                      min="0"
+                      step="0.01"
+                      inputmode="decimal"
+                      placeholder="4"
+                    />
+                  </label>
+                </div>
+                <p class="vz-calc__resultado" data-vz-resultado aria-live="polite">
+                  Escribe las medidas de tu espacio.
+                </p>
+              </form>
+            </div>
+          </div>
+
+          <div class="vz-panel__pie">
+            <a class="boton boton--rojo vz-panel__cotizar" data-vz-cotizar href="/cotizar/">
+              Cotizar este piso
+            </a>
+            <a class="vz-boton-claro" data-vz-ficha href="/pisos-y-azulejos/">
+              Ver ficha
+            </a>
+            <button
+              type="button"
+              class="vz-boton-claro vz-boton-claro--icono"
+              data-vz-compartir
+              aria-label="Compartir esta combinación"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONO.compartir} />
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>

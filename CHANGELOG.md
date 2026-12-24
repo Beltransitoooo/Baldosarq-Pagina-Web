@@ -1,11 +1,25 @@
 # Changelog
 
 ## [Sin publicar]
+### Quitado
+- «Pruébalo en tu cuarto» (el piso sobre una foto propia). El visualizador 3D queda como la única herramienta para ver el piso.
+### Cambiado
+- Visualizador 3D rediseñado como estudio oscuro: escena grande con controles flotantes (día/noche, comparar, recorrido, giroscopio, foto y pantalla completa), brújula de giro y panel con pestañas «Piso», «Ajustes» y «Medidas».
+- En celular el giro de 360° sigue al dedo en cualquier dirección sin mover la página; la escena queda fija arriba y los modelos se eligen debajo.
+- La cámara se mueve con suavidad e inercia, y al cambiar de piso el nuevo se extiende desde el centro de la vista.
+- El paso de día a noche es gradual.
+### Añadido
+- Recorrido automático por el espacio, que se detiene al tocar la vista.
+- Giroscopio en celular: mover el teléfono mueve la vista (iPhone pide permiso).
+- Pantalla completa también en iPhone, con el panel como hoja deslizable.
+- Foto del espacio con la marca y el nombre del piso: en celular se comparte (WhatsApp, Fotos) y en computadora se descarga.
+- Enlace para compartir: la dirección guarda modelo, color, acabado, espacio, colocación, dirección, junta y noche, y quien lo abre ve lo mismo.
+- Pruebas automáticas del giro táctil, del enlace compartido, del recorrido, la pantalla completa y la foto.
 ### Añadido
 - «Pruébalo en tu cuarto»: la persona sube una foto de su piso, marca las 4 esquinas y ve cualquier modelo encima, a escala real, con la luz y las sombras de su foto. Pincel para recuperar muebles, ajustes de colocación, dirección y junta, foto de ejemplo, guardar la imagen y cotizar con los m². La foto no sale del teléfono.
 - Guías de compra: «Porcelanato o cerámico», «Cómo leer una ficha técnica», «Cuánto piso necesito» (con calculadora de m², desperdicio y cajas) y «Colocación y junta».
 - Páginas «Pisos para…» sala, recámara, cocina y baño, con consejos y los 8 modelos que más convienen para cada espacio.
-- Submenús en «Inspiración» (ideas, guías y cuestionario) y «Visualizador» (3D y Pruébalo en tu cuarto); enlaces desde la ficha y el visualizador.
+- Submenú en «Inspiración» (ideas, guías y cuestionario).
 - Pruebas automáticas de «Pruébalo en tu cuarto», la calculadora y las páginas por espacio.
 ### Cambiado
 - En iPhone, la barra de «Cotizar por WhatsApp» ya no queda cortada abajo y la orilla superior ya no se ve con un difuminado blanco.

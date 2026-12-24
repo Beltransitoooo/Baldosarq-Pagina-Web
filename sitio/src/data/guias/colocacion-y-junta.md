@@ -59,4 +59,4 @@ El ancho exacto lo indica el fabricante. En sucursal te lo confirman.
 
 ## Siguiente paso
 
-Mira cómo cambia el piso con cada colocación en el [visualizador 3D](/visualizador/). Para verlo en tu propio cuarto, usa [Pruébalo en tu cuarto](/pruebalo-en-tu-cuarto/).
+Mira cómo cambia el piso con cada colocación en el [visualizador 3D](/visualizador/).

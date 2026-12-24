@@ -1,13 +1,16 @@
 /**
  * Visor 3D del visualizador (three.js).
  *
- * - El cuarto completo se recorre en 360°: se arrastra para girar la vista, con inercia;
- *   también con las flechas del teclado y zoom con pellizco o Ctrl + rueda.
+ * - El cuarto completo se recorre en 360°: se arrastra en cualquier dirección (también con un
+ *   dedo en el celular), con inercia y una cámara que sigue al dedo con suavidad; flechas del
+ *   teclado; zoom con pellizco, doble toque, Ctrl + rueda o la rueda en pantalla completa.
+ * - Recorrido automático (la vista gira sola) y, en teléfonos, mirar moviendo el teléfono.
  * - Luz de día: sol que entra por la ventana (con sombras), luz suave de la ventana y del
- *   cielo. De noche: focos del techo y lámparas.
- * - El piso refleja el cuarto de verdad (reflejo plano), más nítido entre más brillante
- *   es el acabado; las juntas no brillan y tienen relieve.
- * - Se dibuja solo cuando algo cambia, para no gastar batería.
+ *   cielo. De noche: focos del techo y lámparas. El cambio entre ambas es gradual.
+ * - El piso refleja el cuarto de verdad (reflejo plano), más nítido entre más brillante es el
+ *   acabado; las juntas no brillan y tienen relieve. Al cambiar de piso, el nuevo se extiende
+ *   desde el punto al que miras, como si se colocara en ese momento.
+ * - Solo dibuja cuando algo se mueve o cambia, y se pausa si la escena no está a la vista.
  */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -22,25 +25,52 @@ export interface Acabado {
   desenfoque: number;
 }
 
+export interface OpcionesVisor {
+  /** Cada vez que se dibuja (para la brújula). */
+  alDibujar?: (vista: { yaw: number; inicial: number }) => void;
+  /** La persona tomó el control de la vista (arrastre, teclado, rueda): se detiene el recorrido. */
+  alInteractuar?: () => void;
+}
+
 const ALTURA_OJOS = 1.6;
-const PITCH = { min: -1.1, max: 0.6 };
-const FOV = { min: 38, max: 80 };
+const PITCH = { min: -1.15, max: 0.75 };
+const FOV = { min: 34, max: 84 };
 /** Capa de lo que va pegado al piso (no se ve en su propio reflejo). */
 const CAPA_PISO = 1;
+/** Qué tan rápido alcanza la cámara su destino (1/s): al arrastrar casi inmediato. */
+const SUAVE = { normal: 7, arrastre: 26, entrada: 2.2 };
+const VELOCIDAD_RECORRIDO = 0.12; // rad/s: una vuelta en ~52 s
+const DURACION_PISO = 1.15; // s
+const DURACION_LUZ = 0.9; // s
 
 interface MaterialPiso {
   material: THREE.MeshStandardMaterial;
   fuerza: { value: number };
   desenfoque: { value: number };
   mascara: { value: THREE.Texture | null };
+  previo: { value: THREE.Texture | null };
+  previoActivo: { value: number };
+  radio: { value: number };
+  origen: { value: THREE.Vector2 };
 }
 
-export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () => {}) {
+interface Transicion {
+  t: number;
+  duracion: number;
+  luz?: boolean;
+  aplicar: (s: number) => void;
+  fin?: () => void;
+}
+
+const suavizar = (p: number) => 1 - (1 - p) ** 3;
+
+export function crearVisor(contenedor: HTMLElement, opciones: OpcionesVisor = {}) {
   const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // En celulares y tabletas se dibuja a menor resolución interna y con sombras más ligeras.
   const tactil = window.matchMedia('(pointer: coarse)').matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tactil ? 1.5 : 1.75));
+  let proporcion = Math.min(window.devicePixelRatio || 1, tactil ? 1.5 : 1.75);
+  renderer.setPixelRatio(proporcion);
   renderer.toneMapping = THREE.NeutralToneMapping; // respeta el color real de las piezas
   renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true;
@@ -68,14 +98,15 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
 
   /* ---------- Luz ---------- */
   const cielo = new THREE.HemisphereLight('#fffaf2', '#b9aa98', 0.55);
-  const sol = new THREE.DirectionalLight('#ffe6c4', 3.2);
+  const sol = new THREE.DirectionalLight('#ffe6c4', 13);
   sol.castShadow = true;
   sol.shadow.mapSize.setScalar(tactil ? 1024 : 2048);
   sol.shadow.bias = -0.0003;
   sol.shadow.normalBias = 0.02;
   sol.shadow.radius = 3;
-  const luzVentana = new THREE.RectAreaLight('#eef4ff', 7, 1, 1);
+  const luzVentana = new THREE.RectAreaLight('#eef4ff', 9, 1, 1);
   escena.add(cielo, sol, sol.target, luzVentana);
+  const COLOR_VENTANA = { dia: new THREE.Color('#eef4ff'), noche: new THREE.Color('#3b4a78') };
 
   /* ---------- Reflejo del piso ---------- */
   const reflejo = new THREE.WebGLRenderTarget(1, 1, {
@@ -92,6 +123,10 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
       fuerza: { value: 0 },
       desenfoque: { value: 0 },
       mascara: { value: null as THREE.Texture | null },
+      previo: { value: null as THREE.Texture | null },
+      previoActivo: { value: 0 },
+      radio: { value: 0 },
+      origen: { value: new THREE.Vector2() },
     };
     const material = new THREE.MeshStandardMaterial({
       roughness: 0.5,
@@ -103,20 +138,52 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
         uFuerza: propio.fuerza,
         uDesenfoque: propio.desenfoque,
         uMascara: propio.mascara,
+        uPrevio: propio.previo,
+        uPrevioActivo: propio.previoActivo,
+        uRadio: propio.radio,
+        uOrigen: propio.origen,
       });
       s.vertexShader = s.vertexShader
         .replace(
           '#include <common>',
-          '#include <common>\nuniform mat4 uMatrizReflejo;\nvarying vec4 vReflejo;',
+          '#include <common>\nuniform mat4 uMatrizReflejo;\nvarying vec4 vReflejo;\nvarying vec2 vMundo;',
         )
         .replace(
           '#include <project_vertex>',
-          '#include <project_vertex>\nvReflejo = uMatrizReflejo * modelMatrix * vec4( transformed, 1.0 );',
+          `#include <project_vertex>
+          vReflejo = uMatrizReflejo * modelMatrix * vec4( transformed, 1.0 );
+          vMundo = ( modelMatrix * vec4( transformed, 1.0 ) ).xz;`,
         );
       s.fragmentShader = s.fragmentShader
         .replace(
           '#include <common>',
-          '#include <common>\nuniform sampler2D uReflejo;\nuniform sampler2D uMascara;\nuniform float uFuerza;\nuniform float uDesenfoque;\nvarying vec4 vReflejo;',
+          `#include <common>
+          uniform sampler2D uReflejo;
+          uniform sampler2D uMascara;
+          uniform sampler2D uPrevio;
+          uniform float uFuerza;
+          uniform float uDesenfoque;
+          uniform float uPrevioActivo;
+          uniform float uRadio;
+          uniform vec2 uOrigen;
+          varying vec4 vReflejo;
+          varying vec2 vMundo;`,
+        )
+        .replace(
+          '#include <map_fragment>',
+          // Transición entre pisos: el nuevo crece en círculo desde el punto al que se mira,
+          // con una orilla de luz cálida.
+          `float orillaPiso = 0.0;
+          #ifdef USE_MAP
+            vec4 sampledDiffuseColor = texture2D( map, vMapUv );
+            if ( uPrevioActivo > 0.5 ) {
+              float dPiso = distance( vMundo, uOrigen );
+              float fuera = smoothstep( uRadio - 0.45, uRadio, dPiso );
+              sampledDiffuseColor = mix( sampledDiffuseColor, texture2D( uPrevio, vMapUv ), fuera );
+              orillaPiso = 1.0 - smoothstep( 0.0, 0.32, abs( dPiso - uRadio + 0.22 ) );
+            }
+            diffuseColor *= sampledDiffuseColor;
+          #endif`,
         )
         .replace(
           '#include <roughnessmap_fragment>',
@@ -132,6 +199,7 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
             float fresnel = 0.22 + 0.78 * pow( 1.0 - ndv, 3.0 );
             float k = uFuerza * fresnel * enPieza;
             outgoingLight = outgoingLight * ( 1.0 - k * 0.55 ) + r * k;
+            outgoingLight += vec3( 1.0, 0.82, 0.55 ) * orillaPiso * 0.28;
           }
           #include <opaque_fragment>`,
         );
@@ -198,11 +266,11 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
     }
     // Rincón oscuro donde el piso se junta con cada muro.
     const borde = new THREE.MeshBasicMaterial({ map: orilla, transparent: true, depthWrite: false });
-    const lados: [number, number, number, number, number][] = [
-      [0, -e.fondo / 2, e.ancho, 0, 0],
-      [0, e.fondo / 2, e.ancho, Math.PI, 0],
-      [e.ancho / 2, 0, e.fondo, -Math.PI / 2, 0],
-      [-e.ancho / 2, 0, e.fondo, Math.PI / 2, 0],
+    const lados: [number, number, number, number][] = [
+      [0, -e.fondo / 2, e.ancho, 0],
+      [0, e.fondo / 2, e.ancho, Math.PI],
+      [e.ancho / 2, 0, e.fondo, -Math.PI / 2],
+      [-e.ancho / 2, 0, e.fondo, Math.PI / 2],
     ];
     for (const [x, z, largo, giro] of lados) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(largo, 0.35), borde);
@@ -218,11 +286,22 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
   /* ---------- Estado ---------- */
   let espacio: Espacio | null = null;
   let contacto: THREE.Group | null = null;
-  let noche = false;
   let comparando = false;
   let divisor = 0.5;
+  /** Lo que se ve ahora (vista) y a dónde va (meta); la vista alcanza a la meta con suavidad. */
   const vista = { yaw: 0, pitch: 0, fov: 62 };
+  const meta = { yaw: 0, pitch: 0, fov: 62 };
+  /** Velocidad de la inercia, en rad/s. */
   const vel = { yaw: 0, pitch: 0 };
+  let suave = SUAVE.normal;
+  let recorrido = false;
+  let inmersivo = false;
+  let visible = true;
+  let primeraVez = true;
+  /** 0 = día, 1 = noche (con valores intermedios durante el cambio). */
+  let noche = 0;
+  let lucesDeNoche: boolean | null = null;
+  const transiciones = new Set<Transicion>();
 
   function liberar(o: THREE.Object3D) {
     o.traverse((h) => {
@@ -260,32 +339,117 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
     sol.shadow.camera.updateProjectionMatrix();
   }
 
-  function aplicarLuz() {
-    sol.visible = !noche;
-    sol.intensity = 13;
-    luzVentana.intensity = noche ? 0.25 : 9;
-    luzVentana.color.set(noche ? '#3b4a78' : '#eef4ff');
-    cielo.intensity = noche ? 0.05 : 0.22;
-    escena.environmentIntensity = noche ? 0.06 : 0.32;
-    renderer.toneMappingExposure = noche ? 1.05 : 1;
-    if (espacio) {
-      espacio.alternar(noche);
-      vistaVentana(espacio.grupo, noche);
+  /** Mezcla la luz entre día (0) y noche (1). Las lámparas se encienden a la mitad del cambio. */
+  function aplicarLuz(f: number) {
+    const mezcla = THREE.MathUtils.lerp;
+    const solVisible = f < 0.98;
+    if (sol.visible !== solVisible) renderer.shadowMap.needsUpdate = true;
+    sol.visible = solVisible;
+    sol.intensity = 13 * (1 - f) ** 1.5;
+    luzVentana.intensity = mezcla(9, 0.25, f);
+    luzVentana.color.lerpColors(COLOR_VENTANA.dia, COLOR_VENTANA.noche, f);
+    cielo.intensity = mezcla(0.22, 0.05, f);
+    escena.environmentIntensity = mezcla(0.32, 0.06, f);
+    renderer.toneMappingExposure = mezcla(1, 1.05, f);
+    const encendidas = f >= 0.5;
+    if (espacio && encendidas !== lucesDeNoche) {
+      lucesDeNoche = encendidas;
+      espacio.alternar(encendidas);
+      vistaVentana(espacio.grupo, encendidas);
+      renderer.shadowMap.needsUpdate = true;
     }
-    renderer.shadowMap.needsUpdate = true;
   }
 
-  /* ---------- Dibujo ---------- */
-  let pedido = false;
+  /* ---------- Bucle de dibujo ---------- */
+  let corriendo = false;
+  let sucio = true;
+  let anterior = 0;
+  const tiempos: number[] = [];
+
+  /** Pide un dibujo; el bucle sigue solo mientras algo se mueva. */
   function pedir() {
-    if (pedido) return;
-    pedido = true;
-    requestAnimationFrame(dibujar);
+    sucio = true;
+    if (corriendo || !visible) return;
+    corriendo = true;
+    anterior = performance.now();
+    requestAnimationFrame(paso);
+  }
+
+  function paso(ahora: number) {
+    const dt = Math.min(0.05, Math.max(0, (ahora - anterior) / 1000));
+    anterior = ahora;
+    if (!visible) {
+      corriendo = false;
+      return;
+    }
+    let activo = false;
+
+    if (recorrido) {
+      meta.yaw -= VELOCIDAD_RECORRIDO * dt;
+      activo = true;
+    }
+    if (!punteros.size && (Math.abs(vel.yaw) > 1e-3 || Math.abs(vel.pitch) > 1e-3)) {
+      meta.yaw += vel.yaw * dt;
+      meta.pitch += vel.pitch * dt;
+      const freno = Math.exp(-dt * 4.2);
+      vel.yaw *= freno;
+      vel.pitch *= freno;
+      activo = true;
+    }
+    meta.pitch = THREE.MathUtils.clamp(meta.pitch, PITCH.min, PITCH.max);
+    meta.fov = THREE.MathUtils.clamp(meta.fov, FOV.min, FOV.max);
+
+    const k = 1 - Math.exp(-dt * suave);
+    let lejos = false;
+    for (const clave of ['yaw', 'pitch', 'fov'] as const) {
+      const d = meta[clave] - vista[clave];
+      if (Math.abs(d) > (clave === 'fov' ? 0.01 : 1e-4)) {
+        vista[clave] += d * k;
+        lejos = true;
+      } else {
+        vista[clave] = meta[clave];
+      }
+    }
+    if (lejos) activo = true;
+    else if (!punteros.size && !giroscopio.activo) suave = SUAVE.normal;
+
+    for (const tr of transiciones) {
+      tr.t = Math.min(1, tr.t + dt / tr.duracion);
+      tr.aplicar(suavizar(tr.t));
+      if (tr.t >= 1) {
+        transiciones.delete(tr);
+        tr.fin?.();
+      }
+      activo = true;
+    }
+
+    if (activo || sucio) {
+      const inicio = performance.now();
+      dibujar();
+      sucio = false;
+      medirRendimiento(performance.now() - inicio, activo);
+    }
+    if (activo) requestAnimationFrame(paso);
+    else corriendo = false;
+  }
+
+  /**
+   * En teléfonos lentos baja la resolución interna para que el giro vaya fluido. Se mide el
+   * tiempo de dibujo de los primeros cuadros en movimiento.
+   */
+  function medirRendimiento(ms: number, enMovimiento: boolean) {
+    if (!enMovimiento || proporcion <= 1 || tiempos.length >= 45) return;
+    tiempos.push(ms);
+    if (tiempos.length < 45) return;
+    const mediana = [...tiempos].sort((a, b) => a - b)[22]!;
+    if (mediana > 22) {
+      proporcion = 1;
+      renderer.setPixelRatio(1);
+      redimensionar();
+    }
   }
 
   function actualizarCamara() {
-    vista.pitch = THREE.MathUtils.clamp(vista.pitch, PITCH.min, PITCH.max);
-    vista.fov = THREE.MathUtils.clamp(vista.fov, FOV.min, FOV.max);
     camara.rotation.set(vista.pitch, vista.yaw, 0);
     camara.fov = vista.fov;
     camara.updateProjectionMatrix();
@@ -318,7 +482,6 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
   }
 
   function dibujar() {
-    pedido = false;
     if (!espacio) return;
     actualizarCamara();
     prepararReflejo();
@@ -344,48 +507,64 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
     } else {
       renderer.render(escena, camara);
     }
-    alCambiar();
+    opciones.alDibujar?.({ yaw: vista.yaw, inicial: espacio.camara.yaw });
   }
+
+  /** En pantallas verticales (celular) se abre un poco el ángulo para que quepa más cuarto. */
+  const ajusteFov = () => (camara.aspect < 1 ? 12 : camara.aspect < 1.3 ? 5 : 0);
 
   function redimensionar() {
     const w = contenedor.clientWidth;
     const h = contenedor.clientHeight;
     if (!w || !h) return;
+    const ajusteAntes = ajusteFov();
     renderer.setSize(w, h, false);
     camara.aspect = w / h;
+    const cambio = ajusteFov() - ajusteAntes;
+    if (cambio) {
+      meta.fov += cambio;
+      vista.fov += cambio;
+    }
     const pr = renderer.getPixelRatio();
     reflejo.setSize(Math.round(w * pr * 0.5), Math.round(h * pr * 0.5));
     pedir();
   }
   new ResizeObserver(redimensionar).observe(contenedor);
 
+  // Pausa cuando la escena no está a la vista o la pestaña está oculta.
+  let enPantalla = true;
+  const revisarVisible = () => {
+    visible = enPantalla && !document.hidden;
+    if (visible) pedir();
+  };
+  new IntersectionObserver(([e]) => {
+    enPantalla = !!e?.isIntersecting;
+    revisarVisible();
+  }).observe(contenedor);
+  document.addEventListener('visibilitychange', revisarVisible);
+
   /* ---------- Vista 360°: arrastre, inercia, teclado y zoom ---------- */
   const punteros = new Map<number, { x: number; y: number }>();
   let distanciaPellizco = 0;
   let ultimo = 0;
-  let girando = false;
   let primerGiro = true;
 
   const radPorPx = () => THREE.MathUtils.degToRad(vista.fov) / contenedor.clientHeight;
 
-  function inercia() {
-    if (punteros.size || (Math.abs(vel.yaw) < 1e-4 && Math.abs(vel.pitch) < 1e-4)) {
-      girando = false;
-      return;
+  function tomarControl() {
+    if (recorrido) {
+      recorrido = false;
+      opciones.alInteractuar?.();
     }
-    vista.yaw += vel.yaw;
-    vista.pitch += vel.pitch;
-    vel.yaw *= 0.92;
-    vel.pitch *= 0.92;
-    pedir();
-    requestAnimationFrame(inercia);
   }
 
   lienzo.addEventListener('pointerdown', (e) => {
     lienzo.setPointerCapture(e.pointerId);
     punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
     vel.yaw = vel.pitch = 0;
+    suave = SUAVE.arrastre;
     ultimo = performance.now();
+    tomarControl();
     if (punteros.size === 2) {
       const [a, b] = [...punteros.values()];
       distanciaPellizco = Math.hypot(a!.x - b!.x, a!.y - b!.y);
@@ -399,85 +578,88 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
     if (punteros.size === 2) {
       const [a, b] = [...punteros.values()];
       const d = Math.hypot(a!.x - b!.x, a!.y - b!.y);
-      vista.fov *= distanciaPellizco / d;
+      if (distanciaPellizco > 0 && d > 0) meta.fov *= distanciaPellizco / d;
       distanciaPellizco = d;
       pedir();
       return;
     }
     const k = radPorPx();
     const dyaw = (e.clientX - antes.x) * k;
-    // En táctil el movimiento vertical lo usa la página (desplazamiento), salvo en pantalla completa.
-    const dpitch = e.pointerType === 'touch' && !document.fullscreenElement ? 0 : (e.clientY - antes.y) * k;
-    vista.yaw += dyaw;
-    vista.pitch += dpitch;
+    const dpitch = (e.clientY - antes.y) * k;
+    if (giroscopio.activo) giroscopio.base += dyaw;
+    else {
+      meta.yaw += dyaw;
+      meta.pitch += dpitch;
+    }
     const ahora = performance.now();
-    const dt = Math.max(1, ahora - ultimo);
+    const dts = Math.max(0.008, (ahora - ultimo) / 1000);
     ultimo = ahora;
-    vel.yaw = (dyaw / dt) * 16;
-    vel.pitch = (dpitch / dt) * 16;
-    if (primerGiro && Math.abs(dyaw) > 0) {
+    // Velocidad suavizada del arrastre, para que la inercia no dependa de un solo evento.
+    vel.yaw = vel.yaw * 0.4 + (dyaw / dts) * 0.6;
+    vel.pitch = giroscopio.activo ? 0 : vel.pitch * 0.4 + (dpitch / dts) * 0.6;
+    if (primerGiro && Math.abs(dyaw) + Math.abs(dpitch) > 0.002) {
       primerGiro = false;
       contenedor.classList.add('vz-girado');
     }
     pedir();
   });
   const soltar = (e: PointerEvent) => {
-    punteros.delete(e.pointerId);
+    if (!punteros.delete(e.pointerId)) return;
+    if (punteros.size === 1) distanciaPellizco = 0;
     if (punteros.size) return;
     contenedor.classList.remove('vz-arrastrando');
-    if (!reducir && performance.now() - ultimo < 80 && !girando) {
-      girando = true;
-      requestAnimationFrame(inercia);
-    }
+    // Si el dedo se detuvo antes de soltar, no hay inercia.
+    if (reducir || giroscopio.activo || performance.now() - ultimo > 90) vel.yaw = vel.pitch = 0;
+    vel.yaw = THREE.MathUtils.clamp(vel.yaw, -6, 6);
+    vel.pitch = THREE.MathUtils.clamp(vel.pitch, -3, 3);
+    pedir();
   };
   lienzo.addEventListener('pointerup', soltar);
   lienzo.addEventListener('pointercancel', soltar);
+  lienzo.addEventListener('lostpointercapture', soltar);
   lienzo.addEventListener(
     'wheel',
     (e) => {
-      // Solo con Ctrl (pellizco en el trackpad) o en pantalla completa: si no, la rueda desplaza la página.
-      if (!e.ctrlKey && !document.fullscreenElement) return;
+      // Con Ctrl (pellizco en el trackpad) o en pantalla completa; si no, la rueda desplaza la página.
+      if (!e.ctrlKey && !inmersivo) return;
       e.preventDefault();
-      vista.fov *= Math.exp(e.deltaY * 0.0015);
+      tomarControl();
+      meta.fov *= Math.exp(e.deltaY * 0.0015);
       pedir();
     },
     { passive: false },
   );
+  // Doble toque o doble clic: acerca la vista; otro doble toque la regresa.
+  lienzo.addEventListener('dblclick', () => {
+    tomarControl();
+    const base = (espacio?.camara.fov ?? 62) + ajusteFov();
+    meta.fov = meta.fov < base - 8 ? base : base - 20;
+    suave = SUAVE.normal;
+    pedir();
+  });
 
-  /** Gira la vista con una animación corta (o de golpe si se pidió menos movimiento). */
-  function girarA(yaw: number, pitch = vista.pitch, fov = vista.fov) {
-    if (reducir) {
-      Object.assign(vista, { yaw, pitch, fov });
-      pedir();
-      return;
-    }
-    const inicio = { ...vista };
-    const t0 = performance.now();
-    const paso = (t: number) => {
-      const p = Math.min(1, (t - t0) / 650);
-      const s = 1 - (1 - p) ** 3;
-      vista.yaw = inicio.yaw + (yaw - inicio.yaw) * s;
-      vista.pitch = inicio.pitch + (pitch - inicio.pitch) * s;
-      vista.fov = inicio.fov + (fov - inicio.fov) * s;
-      pedir();
-      if (p < 1) requestAnimationFrame(paso);
-    };
-    requestAnimationFrame(paso);
+  /** Gira la vista (con suavidad, o de golpe si se pidió menos movimiento). */
+  function girarA(yaw: number, pitch = meta.pitch, fov = meta.fov) {
+    Object.assign(meta, { yaw, pitch, fov });
+    if (reducir) Object.assign(vista, meta);
+    suave = SUAVE.normal;
+    pedir();
   }
 
   lienzo.addEventListener('keydown', (e) => {
     const giros: Record<string, () => void> = {
-      ArrowLeft: () => girarA(vista.yaw + 0.35),
-      ArrowRight: () => girarA(vista.yaw - 0.35),
-      ArrowUp: () => girarA(vista.yaw, vista.pitch + 0.15),
-      ArrowDown: () => girarA(vista.yaw, vista.pitch - 0.15),
-      '+': () => girarA(vista.yaw, vista.pitch, vista.fov * 0.85),
-      '-': () => girarA(vista.yaw, vista.pitch, vista.fov / 0.85),
+      ArrowLeft: () => girarA(meta.yaw + 0.35),
+      ArrowRight: () => girarA(meta.yaw - 0.35),
+      ArrowUp: () => girarA(meta.yaw, meta.pitch + 0.15),
+      ArrowDown: () => girarA(meta.yaw, meta.pitch - 0.15),
+      '+': () => girarA(meta.yaw, meta.pitch, meta.fov * 0.85),
+      '-': () => girarA(meta.yaw, meta.pitch, meta.fov / 0.85),
       Home: () => reiniciar(),
     };
     const accion = giros[e.key];
     if (!accion) return;
     e.preventDefault();
+    tomarControl();
     accion();
   });
 
@@ -485,12 +667,78 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
     if (!espacio) return;
     const c = espacio.camara;
     // Gira por el camino más corto.
-    const vueltas = Math.round((vista.yaw - c.yaw) / (Math.PI * 2));
-    girarA(c.yaw + vueltas * Math.PI * 2, c.pitch, c.fov);
+    const vueltas = Math.round((meta.yaw - c.yaw) / (Math.PI * 2));
+    girarA(c.yaw + vueltas * Math.PI * 2, c.pitch, c.fov + ajusteFov());
+  }
+
+  /* ---------- Mirar moviendo el teléfono ---------- */
+  const giroscopio = {
+    activo: false,
+    base: 0,
+    inicio: true,
+    euler: new THREE.Euler(),
+    q: new THREE.Quaternion(),
+    q1: new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5)), // mira por la parte de atrás
+    qz: new THREE.Quaternion(),
+    z: new THREE.Vector3(0, 0, 1),
+    salida: new THREE.Euler(0, 0, 0, 'YXZ'),
+  };
+  function alOrientar(e: DeviceOrientationEvent) {
+    if (!giroscopio.activo || e.alpha === null || e.beta === null || e.gamma === null) return;
+    const g = giroscopio;
+    const rad = THREE.MathUtils.degToRad;
+    const pantalla = rad(screen.orientation?.angle ?? 0);
+    g.euler.set(rad(e.beta), rad(e.alpha), -rad(e.gamma), 'YXZ');
+    g.q.setFromEuler(g.euler).multiply(g.q1).multiply(g.qz.setFromAxisAngle(g.z, -pantalla));
+    g.salida.setFromQuaternion(g.q, 'YXZ');
+    if (g.inicio) {
+      // Al activarlo, la vista no salta: se conserva hacia dónde se estaba mirando.
+      g.base = meta.yaw - g.salida.y;
+      g.inicio = false;
+    }
+    meta.yaw = g.base + g.salida.y;
+    meta.pitch = g.salida.x;
+    suave = 14;
+    pedir();
+  }
+
+  /* ---------- Cambio de piso ---------- */
+
+  /** Punto del piso al que mira la cámara (o frente a ella si mira hacia arriba). */
+  function puntoDeMira(): THREE.Vector2 {
+    const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camara.quaternion);
+    const pos = camara.position;
+    if (!espacio) return new THREE.Vector2(pos.x, pos.z);
+    const t = dir.y < -0.08 ? Math.min(-pos.y / dir.y, 6) : 1.2;
+    const x = THREE.MathUtils.clamp(pos.x + dir.x * t, -espacio.ancho / 2, espacio.ancho / 2);
+    const z = THREE.MathUtils.clamp(pos.z + dir.z * t, -espacio.fondo / 2, espacio.fondo / 2);
+    return new THREE.Vector2(x, z);
+  }
+
+  let transicionPiso: Transicion | null = null;
+
+  /** Libera una textura si ya no la usa ningún material del piso. */
+  function soltarTextura(t: THREE.Texture | null | undefined) {
+    if (!t) return;
+    const enUso = [
+      pisoActual.material.map,
+      pisoActual.mascara.value,
+      pisoActual.previo.value,
+      pisoFijo.material.map,
+      pisoFijo.mascara.value,
+    ];
+    if (!enUso.includes(t)) t.dispose();
+  }
+
+  function liberarMaterialPiso(p: MaterialPiso) {
+    const enUso = new Set([pisoActual.material.map, pisoActual.mascara.value, pisoActual.previo.value]);
+    if (p.material.map && !enUso.has(p.material.map)) p.material.map.dispose();
+    if (p.mascara.value && !enUso.has(p.mascara.value)) p.mascara.value.dispose();
+    p.material.dispose();
   }
 
   /* ---------- API ---------- */
-  return {
+  const api = {
     lienzo,
     /** Construye el espacio y coloca la cámara en su punto de vista inicial. */
     ponerEspacio(id: IdEscena) {
@@ -509,20 +757,34 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
       piso.scale.set(espacio.ancho, espacio.fondo, 1);
       const c = espacio.camara;
       camara.position.set(c.x, ALTURA_OJOS, c.z);
-      Object.assign(vista, { yaw: c.yaw, pitch: c.pitch, fov: c.fov });
+      Object.assign(meta, { yaw: c.yaw, pitch: c.pitch, fov: c.fov + ajusteFov() });
       vel.yaw = vel.pitch = 0;
-      acomodarLuz(espacio);
-      aplicarLuz();
-      // Un pequeño giro al entrar avisa que la vista se puede mover.
-      if (!reducir && primerGiro) {
-        vista.yaw = c.yaw + 0.25;
-        girarA(c.yaw);
+      if (reducir) Object.assign(vista, meta);
+      else if (primeraVez) {
+        // Entrada: la cámara llega desde un poco más arriba y más abierta, despacio.
+        Object.assign(vista, { yaw: c.yaw + 0.55, pitch: c.pitch + 0.22, fov: meta.fov + 14 });
+        suave = SUAVE.entrada;
+      } else {
+        // Al cambiar de cuarto, un giro corto de llegada.
+        Object.assign(vista, { yaw: c.yaw + 0.25, pitch: c.pitch, fov: meta.fov + 4 });
+        suave = 4;
       }
+      primeraVez = false;
+      if (giroscopio.activo) giroscopio.inicio = true;
+      acomodarLuz(espacio);
+      lucesDeNoche = null;
+      aplicarLuz(noche);
+      renderer.shadowMap.needsUpdate = true;
       pedir();
       return { ancho: espacio.ancho * 100, fondo: espacio.fondo * 100 };
     },
     /** Pone la textura del piso (lado actual) y su acabado. */
-    ponerPiso(t: TexturaPiso, acabado: Acabado) {
+    ponerPiso(t: TexturaPiso, acabado: Acabado, { revelar = true } = {}) {
+      // Si había otra transición a medias, se termina de golpe antes de empezar la nueva.
+      if (transicionPiso) {
+        transiciones.delete(transicionPiso);
+        transicionPiso.fin?.();
+      }
       const anterior = pisoActual.material.map;
       const anteriorMascara = pisoActual.mascara.value;
       const maxAniso = renderer.capabilities.getMaxAnisotropy();
@@ -536,10 +798,47 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
       m.bumpMap = mascara;
       pisoActual.mascara.value = mascara;
       m.needsUpdate = true;
-      this.ponerAcabado(acabado);
-      // Libera las texturas viejas si ya no las usa el lado fijo de la comparación.
-      if (anterior && anterior !== pisoFijo.material.map) anterior.dispose();
-      if (anteriorMascara && anteriorMascara !== pisoFijo.mascara.value) anteriorMascara.dispose();
+      api.ponerAcabado(acabado);
+      soltarTextura(anteriorMascara);
+
+      if (!revelar || reducir || !anterior || !espacio) {
+        soltarTextura(anterior);
+        pedir();
+        return;
+      }
+      // El piso nuevo se extiende desde el punto al que se mira.
+      const origen = puntoDeMira();
+      const e = espacio;
+      const esquinas: [number, number][] = [
+        [-1, -1],
+        [1, -1],
+        [1, 1],
+        [-1, 1],
+      ];
+      const alcance =
+        Math.max(
+          ...esquinas.map(([sx, sz]) =>
+            origen.distanceTo(new THREE.Vector2((sx * e.ancho) / 2, (sz * e.fondo) / 2)),
+          ),
+        ) + 0.6;
+      pisoActual.previo.value = anterior;
+      pisoActual.previoActivo.value = 1;
+      pisoActual.origen.value.copy(origen);
+      pisoActual.radio.value = 0;
+      const tr: Transicion = {
+        t: 0,
+        duracion: DURACION_PISO,
+        aplicar: (s) => (pisoActual.radio.value = s * alcance),
+        fin: () => {
+          pisoActual.previoActivo.value = 0;
+          pisoActual.previo.value = null;
+          soltarTextura(anterior);
+          transicionPiso = null;
+        },
+      };
+      transicionPiso = tr;
+      transiciones.add(tr);
+      pedir();
     },
     ponerAcabado(a: Acabado) {
       pisoActual.material.roughness = a.aspereza;
@@ -551,6 +850,10 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
     comparar(activo: boolean) {
       comparando = activo;
       if (activo) {
+        if (transicionPiso) {
+          transiciones.delete(transicionPiso);
+          transicionPiso.fin?.();
+        }
         const viejo = pisoFijo;
         pisoFijo = crearMaterialPiso();
         const f = pisoFijo.material;
@@ -569,26 +872,86 @@ export function crearVisor(contenedor: HTMLElement, alCambiar: () => void = () =
       divisor = fraccion;
       pedir();
     },
+    /** Cambia entre día y noche de forma gradual. */
     ponerNoche(valor: boolean) {
-      noche = valor;
-      aplicarLuz();
+      const desde = noche;
+      const hasta = valor ? 1 : 0;
+      for (const tr of transiciones) if (tr.luz) transiciones.delete(tr);
+      if (reducir) {
+        noche = hasta;
+        aplicarLuz(noche);
+        pedir();
+        return;
+      }
+      transiciones.add({
+        luz: true,
+        t: 0,
+        duracion: DURACION_LUZ,
+        aplicar: (s) => {
+          noche = desde + (hasta - desde) * s;
+          aplicarLuz(noche);
+        },
+      });
       pedir();
     },
+    /** Recorrido automático: la vista gira sola despacio. Devuelve si quedó activo. */
+    ponerRecorrido(activo: boolean) {
+      recorrido = activo && !reducir;
+      if (recorrido) {
+        vel.yaw = vel.pitch = 0;
+        const c = espacio?.camara;
+        if (c) girarA(meta.yaw, c.pitch, c.fov + ajusteFov());
+      }
+      pedir();
+      return recorrido;
+    },
+    /** Mirar moviendo el teléfono. Devuelve si quedó activo (el navegador puede pedir permiso). */
+    async ponerGiroscopio(activo: boolean): Promise<boolean> {
+      if (!activo) {
+        giroscopio.activo = false;
+        window.removeEventListener('deviceorientation', alOrientar);
+        suave = SUAVE.normal;
+        return false;
+      }
+      const conPermiso = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+      if (typeof conPermiso.requestPermission === 'function') {
+        try {
+          if ((await conPermiso.requestPermission()) !== 'granted') return false;
+        } catch {
+          return false;
+        }
+      }
+      recorrido = false;
+      giroscopio.activo = true;
+      giroscopio.inicio = true;
+      window.addEventListener('deviceorientation', alOrientar);
+      return true;
+    },
+    /** En pantalla completa la rueda del ratón también acerca y aleja. */
+    ponerInmersivo(valor: boolean) {
+      inmersivo = valor;
+    },
     reiniciar,
-    girar: (angulo: number) => girarA(vista.yaw + angulo),
+    girar(angulo: number) {
+      tomarControl();
+      girarA(meta.yaw + angulo);
+    },
+    /** Dibuja ahora y devuelve una copia de la imagen (para guardarla o compartirla). */
+    capturar(): HTMLCanvasElement {
+      dibujar();
+      const copia = document.createElement('canvas');
+      copia.width = lienzo.width;
+      copia.height = lienzo.height;
+      copia.getContext('2d')!.drawImage(lienzo, 0, 0);
+      return copia;
+    },
     /** Lado máximo de la textura del piso según el equipo. */
     ladoTextura() {
       const max = renderer.capabilities.maxTextureSize;
       return Math.min(max, tactil ? 2048 : 4096);
     },
   };
-
-  function liberarMaterialPiso(p: MaterialPiso) {
-    const enUso = new Set([pisoActual.material.map, pisoActual.mascara.value]);
-    if (p.material.map && !enUso.has(p.material.map)) p.material.map.dispose();
-    if (p.mascara.value && !enUso.has(p.mascara.value)) p.mascara.value.dispose();
-    p.material.dispose();
-  }
+  return api;
 }
 
 export type Visor = ReturnType<typeof crearVisor>;
@@ -601,4 +964,9 @@ export function hayWebGL() {
   } catch {
     return false;
   }
+}
+
+/** ¿El equipo tiene sensor de orientación (teléfono o tableta)? */
+export function haySensorOrientacion() {
+  return 'DeviceOrientationEvent' in window && window.matchMedia('(pointer: coarse)').matches;
 }

@@ -1,6 +1,6 @@
 /**
- * Datos de los modelos para las herramientas que arman el piso pieza por pieza
- * (el visualizador 3D y «Pruébalo en tu cuarto»): medida real, acabados y caras de pieza,
+ * Datos de los modelos para el visualizador 3D, que arma el piso pieza por pieza:
+ * medida real, acabados y caras de pieza,
  * más las tarjetas del menú de modelos con su muestra recortada.
  */
 import { getEntry } from 'astro:content';
