@@ -51,14 +51,7 @@ export const NAVEGACION: readonly EnlaceMenu[] = [
       { texto: '¿Qué piso va contigo?', ruta: '/que-piso-va-contigo/' },
     ],
   },
-  {
-    texto: 'Visualizador',
-    ruta: '/visualizador/',
-    submenu: [
-      { texto: 'Visualizador 3D', ruta: '/visualizador/' },
-      { texto: 'Pruébalo en tu cuarto', ruta: '/pruebalo-en-tu-cuarto/' },
-    ],
-  },
+  { texto: 'Visualizador', ruta: '/visualizador/' },
   { texto: 'Servicios', ruta: '/servicios/' },
   { texto: 'Catálogos', ruta: '/catalogos/' },
   { texto: 'Sucursales', ruta: '/sucursales/' },
@@ -81,7 +74,6 @@ export const PIE_COLUMNAS = [
       { texto: 'Servicios', ruta: '/servicios/' },
       { texto: 'Inspiración', ruta: '/inspiracion/' },
       { texto: 'Visualizador', ruta: '/visualizador/' },
-      { texto: 'Pruébalo en tu cuarto', ruta: '/pruebalo-en-tu-cuarto/' },
       { texto: '¿Qué piso va contigo?', ruta: '/que-piso-va-contigo/' },
       { texto: 'Guías y consejos', ruta: '/guias/' },
       { texto: 'Mis favoritos', ruta: '/favoritos/' },
