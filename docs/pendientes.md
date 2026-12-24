@@ -25,3 +25,4 @@
 - [ ] Una foto de la fachada de cada sucursal para su marcador en el mapa (por ahora lleva el logotipo).
 - [ ] Piezas por caja de cada modelo (para que la calculadora del visualizador dé cajas y no solo piezas).
 - [ ] Foto de pieza de Thassos (el visualizador usa por ahora la textura publicada en su ficha).
+- [ ] Revisar las guías de compra y los consejos de «Pisos para…» (información general redactada para el sitio, no tomada del sitio oficial). ¿Manejan tinas? ¿Cotizan material sin instalación? (24/12/2026)
